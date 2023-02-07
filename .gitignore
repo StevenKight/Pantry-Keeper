@@ -39,4 +39,6 @@ buildNumber.properties
 .classpath
 
 # Unneeded Documentation Files
-documentation/~$
+Documentation/[~$]
+.DS_Store
+
