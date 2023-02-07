@@ -45,7 +45,4 @@ buildNumber.properties
 documentation/*/~$$
 Documentation/*/~$
 .DS_Store
-
-# Python
-*.pyc
-_pycache_/
+.DS_Store?
