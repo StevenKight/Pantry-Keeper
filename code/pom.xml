@@ -45,6 +45,12 @@
 		<artifactId>sqlite-jdbc</artifactId>
 		<version>3.39.4.0</version>
 	</dependency>
+	<!-- SQL Builder -->
+	<dependency>
+	    <groupId>com.healthmarketscience.sqlbuilder</groupId>
+	    <artifactId>sqlbuilder</artifactId>
+	    <version>3.0.1</version>
+	</dependency>
   </dependencies>
 
   <build>
