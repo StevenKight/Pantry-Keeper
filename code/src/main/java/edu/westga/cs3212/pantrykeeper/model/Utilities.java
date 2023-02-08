@@ -7,7 +7,7 @@ public class Utilities {
 	 * All App fxml constants
 	 * 
 	 * @author Gavin Coppola
-	 * @version Fall 2022
+	 * @version Spring 2023
 	 */
 	public static final class AppConstants {
 		
@@ -18,7 +18,7 @@ public class Utilities {
 	 * All SQL statements TODO use sql builder instead
 	 * 
 	 * @author Gavin Coppola
-	 * @version Fall 2022
+	 * @version Spring 2023
 	 */
 	public static final class SQLConstants {
 		
@@ -29,7 +29,7 @@ public class Utilities {
 	 * All Error Messages
 	 * 
 	 * @author Gavin Coppola
-	 * @version Fall 2022
+	 * @version Spring 2023
 	 */
 	public static final class ExceptionMessages {
 

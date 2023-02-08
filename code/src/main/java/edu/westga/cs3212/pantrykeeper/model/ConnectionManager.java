@@ -2,12 +2,15 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
+
+import org.sqlite.SQLiteException;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;;
 
@@ -23,6 +26,10 @@ public class ConnectionManager {
 	 * Load the connection to the server.
 	 * 
 	 * @return The connection to the database if available
+	 * 
+	 * @author Steven Kight
+	 * @version Spring 2023
+	 * 
 	 */
 	private static Connection connectDatabase() {
 		String databaseFile = System.getProperty("user.dir") + "/server/sqlite/" + SQLConstants.DATABASE_DB;
@@ -47,8 +54,13 @@ public class ConnectionManager {
 	 * @return A list of rows with the values within being objects.
 	 * 
 	 * @throws SQLException 
+	 * 
+	 * @author Steven Kight
+	 * @version Spring 2023
+	 * 
 	 */
 	public static ArrayList<Object[]> retreiveDataSQL(String sql) throws SQLException {
+		
 		try (Connection connection = connectDatabase()) {
 			
 			Statement stmt = connection.createStatement();
@@ -69,6 +81,33 @@ public class ConnectionManager {
 			return rows;
 		}
 	}
+	
+	/**
+	 * Executes an SQL statement that inserts, deletes, or alters data on the connection.
+	 * 
+	 * @param sql The string SQL statement to execute
+	 * 
+	 * @return True if the operation is completed, false otherwise
+	 * 
+	 * @throws SQLException 
+	 * 
+	 * @author Steven Kight
+	 * @version Spring 2023
+	 * 
+	 */
+	public static boolean alterDataSQL(String sql) throws SQLException {
+	
+		try (Connection connection = connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(sql);) {
+				stmt.executeUpdate();
+				return true;
+		}
+		catch (SQLiteException e)
+		{
+			System.err.print(e);
+			return false;
+		}
+	}
 
 	/*
 	 * Gets the value in the given ResultSet at the given column index and next row.
@@ -79,6 +118,9 @@ public class ConnectionManager {
 	 * @param rs The result set of the query.
 	 * 
 	 * @return The object within the given column.
+	 * 
+	 * @author Steven Kight
+	 * @version Spring 2023
 	 * 
 	 */
 	private static Object getColumn(int columnNumber, ResultSet rs) throws SQLException {
