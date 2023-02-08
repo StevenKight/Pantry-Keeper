@@ -1,7 +1,5 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
-import java.util.HashMap;
-
 public class Utilities {
 	/**
 	 * All App fxml constants
@@ -23,6 +21,9 @@ public class Utilities {
 	public static final class SQLConstants {
 		
 		public static final String DATABASE_DB = "PantryKeeper.db";
+		public static final String SELECT_SPECIFIC_USER = null;
+		public static final String INSERT_USER = null;
+		public static final String SELECT_ALL_USERS = null;
 	}
 
 	/**
