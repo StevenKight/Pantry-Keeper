@@ -11,7 +11,7 @@ public class Ingredient {
 
 	private String name;
 	private int quantity;
-	private String ingredientMeasurementType;
+	private Measument ingredientMeasurementType;
 
 	/**
 	 * Constructor to define a new ingredient object
@@ -28,7 +28,7 @@ public class Ingredient {
 	 * @param quantity       the quantity of the ingredient in the pantry
 	 * @param ingredientType the type of the ingredient
 	 */
-	public Ingredient(String name, int quantity, String ingredientMeasurementType) {
+	public Ingredient(String name, int quantity, Measument ingredientMeasurementType) {
 		if (name.equals(null)) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
@@ -40,9 +40,6 @@ public class Ingredient {
 		}
 		if (ingredientMeasurementType.equals(null)) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
-		}
-		if (ingredientMeasurementType.isBlank() || ingredientMeasurementType.isEmpty()) {
-			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_INGREDIENT_TYPE);
 		}
 		this.name = name;
 		this.quantity = quantity;
@@ -63,7 +60,7 @@ public class Ingredient {
 	 * 
 	 * @return the ingredientMeasurementType
 	 */
-	public String getIngredientMeasurementType() {
+	public Measument getIngredientMeasurementType() {
 		return this.ingredientMeasurementType;
 	}
 
@@ -121,14 +118,10 @@ public class Ingredient {
 	 * 
 	 * @param ingredientMeasurementType the ingredientMeasurementType to set
 	 */
-	public void setIngredientMeasurementType(String ingredientMeasurementType) {
+	public void setIngredientMeasurementType(Measument ingredientMeasurementType) {
 		if (ingredientMeasurementType.equals(null)) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
 		}
-		if (ingredientMeasurementType.isBlank() || ingredientMeasurementType.isEmpty()) {
-			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_INGREDIENT_TYPE);
-		}
-
 		this.ingredientMeasurementType = ingredientMeasurementType;
 	}
 }
