@@ -10,6 +10,7 @@ public class Utilities {
 	public static final class AppConstants {
 		
 		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
+		public static final String LOGIN_FXML = null;
 	}
 
 	/**

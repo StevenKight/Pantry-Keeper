@@ -3,7 +3,13 @@ package edu.westga.cs3212.pantrykeeper.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-
+/**
+ * Base class for the manager classes to derive from.
+ * 
+ * @author Team 3
+ * @version Spring 2023
+ *
+ */
 public class BaseManager {
 
 	/**
