@@ -7,12 +7,12 @@ package edu.westga.cs3212.pantrykeeper.model;
  * @version Spring 2023
  *
  */
-public enum Measument {
+public enum Measurement {
 	OUNCE("oz."), GRAM("gr."), QUANTITY("quant.");
 
 	public final String abbrev;
 
-	Measument(String abbrev) {
+	Measurement(String abbrev) {
 		this.abbrev = abbrev;
 	}
 }

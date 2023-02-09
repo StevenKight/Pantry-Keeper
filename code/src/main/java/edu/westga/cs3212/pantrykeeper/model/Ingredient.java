@@ -11,16 +11,14 @@ public class Ingredient {
 
 	private String name;
 	private int quantity;
-	private Measument ingredientMeasurementType;
+	private Measurement ingredientMeasurementType;
 
 	/**
 	 * Constructor to define a new ingredient object
 	 * 
 	 * @precondition name != null AND !name.isBlank() AND !name.isEmpty() AND
-	 *               quantity >= 0 AND ingredientMeasurementType != null AND
-	 *               !ingredientMeasurementType.isBlank() AND
-	 *               !ingredientMeasurementType.isEmpty()
-	 *
+	 *               quantity >= 0 AND ingredientMeasurementType != null 
+	 *               
 	 * @postcondition this.name == name AND this.quantity == quantity AND
 	 *                this.ingredientMeasurementType == ingredientMeasurementType
 	 * 
@@ -28,7 +26,7 @@ public class Ingredient {
 	 * @param quantity       the quantity of the ingredient in the pantry
 	 * @param ingredientType the type of the ingredient
 	 */
-	public Ingredient(String name, int quantity, Measument ingredientMeasurementType) {
+	public Ingredient(String name, int quantity, Measurement ingredientMeasurementType) {
 		if (name.equals(null)) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
@@ -60,7 +58,7 @@ public class Ingredient {
 	 * 
 	 * @return the ingredientMeasurementType
 	 */
-	public Measument getIngredientMeasurementType() {
+	public Measurement getIngredientMeasurementType() {
 		return this.ingredientMeasurementType;
 	}
 
@@ -111,14 +109,12 @@ public class Ingredient {
 	/**
 	 * sets the measurement type of the ingredient
 	 * 
-	 * @precondition ingredientMeasurementType != null AND
-	 *               !ingredientMeasurementType.isBlank() \ AND
-	 *               !ingredientMeasurementType.isEmpty()
+	 * @precondition ingredientMeasurementType != null
 	 * @postcondition this.ingredientMeasurementType == ingredientMeasurementType
 	 * 
 	 * @param ingredientMeasurementType the ingredientMeasurementType to set
 	 */
-	public void setIngredientMeasurementType(Measument ingredientMeasurementType) {
+	public void setIngredientMeasurementType(Measurement ingredientMeasurementType) {
 		if (ingredientMeasurementType.equals(null)) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
 		}
