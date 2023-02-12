@@ -35,9 +35,6 @@ public class LoginManager {
 			return false;
 		}
 
-		String authorize = Utilities.SQLConstants.SELECT_ALL_USERS.replace("user", inputedUsername).replace("password",
-				inputedPassword);
-
 		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
 			// make sure user is there and then check to see if password matches
 			// if user matches, check password. If password matches, return true
