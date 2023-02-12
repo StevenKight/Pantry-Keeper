@@ -22,9 +22,24 @@ public class Utilities {
 	public static final class SQLConstants {
 		
 		public static final String DATABASE_DB = "PantryKeeper.db";
-		public static final String SELECT_SPECIFIC_USER = null;
-		public static final String INSERT_USER = null;
 		public static final String SELECT_ALL_USERS = null;
+		
+		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = user";
+		
+		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
+		public static final String SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ? AND ID = ?";
+		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (user, password)";
+		public static final String INSERT_GROUP = "INSERT INTO UserGroups(username, groupName) VALUES (?,?)";
+		public static final String INSERT_SPECIFIC_GROUP_COLLECTIBLES = "INSERT INTO UserGroups(username, groupName, ID) VALUES (?,?,?)";
+		public static final String INSERT_COLLECTIBLE = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
+		public static final String DELETE_COLLECTIBLE = "DELETE FROM Collectible WHERE ID = ?";
+		public static final String DELETE_COLLECTIBLE_FROM_GROUP = "DELETE FROM UserGroups WHERE ID = ? AND groupName = ? AND username = ?";
+		public static final String DELETE_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ?;";
+		public static final String DELETE_EMPTY_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ? AND ID is null;";
+		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
+		
+		
+		
 	}
 
 	/**

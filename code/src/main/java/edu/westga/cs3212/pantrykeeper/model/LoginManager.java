@@ -12,7 +12,7 @@ import java.sql.Statement;
  * @author Steven Kight
  * @version Fall 2022
  */
-public class LoginManager extends BaseManager {
+public class LoginManager {
 
 	private static String username;
 
@@ -39,19 +39,12 @@ public class LoginManager extends BaseManager {
 			return false;
 		}
 
-		try (Connection connection = connectDatabase()) {
+//		String authorize = Utilities.SQLConstants.SELECT_ALL_USERS.replace("user", inputedUsername)
+//				.replace("password", inputedPassword);
 
-			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(Utilities.SQLConstants.SELECT_ALL_USERS);
-
-			while (rs.next()) {
-				username = rs.getString("username");
-
-				if (inputedUsername.trim().equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {
-					return true;
-				}
-
-			}
+		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
+			// make sure user is there and then check to see if password matches
+			return true;
 		}
 
 		return false;
@@ -72,6 +65,10 @@ public class LoginManager extends BaseManager {
 		if (inputedUsername.isBlank() || inputedPassword.isBlank()) {
 			return false;
 		}
+
+		String account = Utilities.SQLConstants.INSERT_USER.replace("user", inputedUsername).replace("password",
+				inputedPassword);
+
 		if (containsUsername(inputedUsername)) {
 			return false;
 		}
@@ -100,15 +97,20 @@ public class LoginManager extends BaseManager {
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
 
-		try (Connection connection = connectDatabase();
-				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLConstants.SELECT_SPECIFIC_USER);) {
-			stmt.setString(1, username);
-			ResultSet rs = stmt.executeQuery();
+		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER.replace("user", username);
 
-			if (rs.next()) {
-				return true;
-			}
+		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
+			return true;
 		}
+//		try (Connection connection = connectDatabase();
+//				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLConstants.SELECT_SPECIFIC_USER);) {
+//			stmt.setString(1, username);
+//			ResultSet rs = stmt.executeQuery();
+//
+//			if (rs.next()) {
+//				return true;
+//			}
+//		}
 		return false;
 	}
 
