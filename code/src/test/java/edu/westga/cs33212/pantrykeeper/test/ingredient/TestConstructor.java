@@ -12,49 +12,47 @@ class TestConstructor {
 	@Test
 	void testCreateValidIngredient() {
 		Ingredient newIngredient = new Ingredient("Oil", 2, Measurement.OUNCE);
-		
-		assertAll(
-				() -> assertEquals("Oil", newIngredient.getName()),
+
+		assertAll(() -> assertEquals("Oil", newIngredient.getName()),
 				() -> assertEquals(2, newIngredient.getQuantity()),
-				() -> assertEquals(Measurement.OUNCE, newIngredient.getIngredientMeasurementType())
-				);
+				() -> assertEquals(Measurement.OUNCE, newIngredient.getIngredientMeasurementType()));
 	}
-	
+
 	@Test
 	void testNullIngredientName() {
 		assertThrows(NullPointerException.class, () -> {
 			new Ingredient(null, 2, Measurement.GRAM);
 		});
 	}
-	
+
 	@Test
 	void testEmptyName() {
 		assertThrows(IllegalArgumentException.class, () -> {
-			new Ingredient("",2, Measurement.QUANTITY);
+			new Ingredient("", 2, Measurement.QUANTITY);
 		});
 	}
-	
+
 	@Test
 	void testBlankName() {
 		assertThrows(IllegalArgumentException.class, () -> {
 			new Ingredient(" ", 2, Measurement.GRAM);
 		});
 	}
-	
+
 	@Test
 	void testQuantityBelowZero() {
 		assertThrows(IllegalArgumentException.class, () -> {
 			new Ingredient("Oil", -1, Measurement.GRAM);
 		});
 	}
-	
+
 	@Test
 	void testQuantityAtZero() {
 		Ingredient newIngredient = new Ingredient("Oil", 0, Measurement.OUNCE);
-		
+
 		assertEquals(0, newIngredient.getQuantity());
 	}
-	
+
 	@Test
 	void testNullIngredientMeasurementType() {
 		assertThrows(NullPointerException.class, () -> {

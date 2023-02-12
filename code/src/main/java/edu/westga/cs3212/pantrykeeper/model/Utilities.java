@@ -22,10 +22,8 @@ public class Utilities {
 	public static final class SQLConstants {
 
 		public static final String DATABASE_DB = "PantryKeeper.db";
-		public static final String SELECT_ALL_USERS = null;
-		
+		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
 		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = user";
-		
 		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
 		public static final String SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ? AND ID = ?";
 		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (user, password)";
@@ -37,9 +35,7 @@ public class Utilities {
 		public static final String DELETE_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ?;";
 		public static final String DELETE_EMPTY_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ? AND ID is null;";
 		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
-		
-		
-		
+
 	}
 
 	/**
