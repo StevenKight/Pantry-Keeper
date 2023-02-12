@@ -1,10 +1,6 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 /**
  * Login manager that handles the login system and giving feedback to view.
@@ -39,11 +35,12 @@ public class LoginManager {
 			return false;
 		}
 
-//		String authorize = Utilities.SQLConstants.SELECT_ALL_USERS.replace("user", inputedUsername)
-//				.replace("password", inputedPassword);
+		String authorize = Utilities.SQLConstants.SELECT_ALL_USERS.replace("user", inputedUsername).replace("password",
+				inputedPassword);
 
 		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
 			// make sure user is there and then check to see if password matches
+			// if user matches, check password. If password matches, return true
 			return true;
 		}
 
@@ -73,14 +70,7 @@ public class LoginManager {
 			return false;
 		}
 
-		try (Connection connection = connectDatabase();
-				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLConstants.INSERT_USER);) {
-
-			stmt.setString(1, inputedUsername);
-			stmt.setString(2, inputedPassword);
-			stmt.executeUpdate();
-		}
-
+		ConnectionManager.alterDataSQL(account);
 		return true;
 	}
 
@@ -102,15 +92,7 @@ public class LoginManager {
 		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
 			return true;
 		}
-//		try (Connection connection = connectDatabase();
-//				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLConstants.SELECT_SPECIFIC_USER);) {
-//			stmt.setString(1, username);
-//			ResultSet rs = stmt.executeQuery();
-//
-//			if (rs.next()) {
-//				return true;
-//			}
-//		}
+
 		return false;
 	}
 
