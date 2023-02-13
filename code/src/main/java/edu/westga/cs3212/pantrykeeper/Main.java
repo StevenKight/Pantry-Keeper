@@ -11,6 +11,9 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
+import edu.westga.cs3212.pantrykeeper.model.Ingredient;
+import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
+import edu.westga.cs3212.pantrykeeper.model.Measurement;
 
 
 /**
@@ -31,15 +34,21 @@ public class Main {
 		
 		try {
 			
-			printAllUsers();
+			addUser();
 			
-			if (addUser()) {
-				printAllUsers();
-			}
+			IngredientManager.loadUser("Steven");
+			printUsersIngredients();
 			
-			if (removeUser()) {
-				printAllUsers();
-			}
+			Ingredient testIngredient = new Ingredient("Salsa", 2, Measurement.QUANTITY);
+			Ingredient testIngredient2 = new Ingredient("Salsa", 3, Measurement.QUANTITY);
+			IngredientManager.addIngredient(testIngredient);
+			IngredientManager.addIngredient(testIngredient2);
+			printUsersIngredients();
+			
+			IngredientManager.removeIngredient(testIngredient);
+			printUsersIngredients();
+			
+			removeUser();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -47,20 +56,21 @@ public class Main {
 		
 	}
 
+	private static void printUsersIngredients() {
+		System.out.print("Ingredients: " + IngredientManager.getIngredients().size());
+		for (Ingredient testIngredient : IngredientManager.getIngredients()) {
+			System.out.print(" - " + testIngredient.getName());
+		}
+		System.out.println();
+	}
+
 	/*
 	 * Example of adding information to database.
 	 */
 	private static boolean addUser() throws SQLException {
 
-		System.out.println();
-		Scanner scnr = new Scanner(System.in);
-		
-		System.out.print("Input Username space Password: ");
-		String username = scnr.next();
-		String password = scnr.next();
-		System.out.println();
-		
-		boolean added = ConnectionManager.alterDataSQL("INSERT INTO Users(username, userPassword) Values (\"" +  username + "\", \"" + password + "\")");
+		String query = "INSERT INTO Users(username, userPassword) Values (\"Steven\", \"Kight\")";
+		boolean added = ConnectionManager.alterDataSQL(query);
 		if (added) {
 			System.out.println("Account Added");
 			return true;
@@ -77,16 +87,9 @@ public class Main {
 	 */
 	private static boolean removeUser() throws SQLException {
 		
-		System.out.println();
-		Scanner scnr = new Scanner(System.in);
-		
-		System.out.print("Input Username space Password: ");
-		String username = scnr.next();
-		String password = scnr.next();
-		System.out.println();
-		
-		boolean added = ConnectionManager.alterDataSQL("DELETE FROM Users WHERE username = \"" + username + "\" AND userPassword = \"" + password + "\";");
-		if (added) {
+		String query = "DELETE FROM Users WHERE username = \"Steven\" AND userPassword = \"Kight\";";
+		boolean removed = ConnectionManager.alterDataSQL(query);
+		if (removed) {
 			System.out.println("Account Removed");
 			return true;
 		}
@@ -96,24 +99,4 @@ public class Main {
 		
 		return false;
 	}
-	
-	/*
-	 * Example of getting information to database.
-	 */
-	private static void printAllUsers() throws SQLException {
-		
-		// Data comes back as an ArrayList of rows with each row being an array of Objects
-		ArrayList<Object[]> response = ConnectionManager.retreiveDataSQL("SELECT * FROM Users");
-		
-		System.out.println(response.size() + " Users");
-		
-		for (Object[] row : response) {
-			for (Object value : row) {
-				System.out.print(value + " ");
-			}
-
-			System.out.println();
-		}
-	}
-
 }
