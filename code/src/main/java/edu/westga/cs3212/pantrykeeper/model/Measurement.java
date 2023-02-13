@@ -10,9 +10,18 @@ package edu.westga.cs3212.pantrykeeper.model;
 public enum Measurement {
 	OUNCE("oz."), GRAM("gr."), QUANTITY("quant.");
 
-	public final String abbrev;
+	private final String abbrev;
 
 	Measurement(String abbrev) {
 		this.abbrev = abbrev;
+	}
+
+	/**
+	 * Getter for abbreviation field
+	 * 
+	 * @return String abbreviation
+	 */
+	public String getAbbrev() {
+		return this.abbrev;
 	}
 }
