@@ -36,9 +36,11 @@ public class LoginManager {
 		}
 
 		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
-			// make sure user is there and then check to see if password matches
-			// if user matches, check password. If password matches, return true
-			return true;
+			String usernamePassword = String.valueOf(object);
+			String[] array = usernamePassword.split("");
+			if (array[1].equals(inputedPassword)) {
+				return true;
+			}
 		}
 
 		return false;
