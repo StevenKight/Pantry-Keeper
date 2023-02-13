@@ -38,7 +38,7 @@ public class LoginManager {
 		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
 			String usernamePassword = String.valueOf(object);
 			String[] array = usernamePassword.split("");
-			if (array[1].equals(inputedPassword)) {
+			if (array[0].equals(inputedUsername) && array[1].equals(inputedPassword)) {
 				return true;
 			}
 		}
