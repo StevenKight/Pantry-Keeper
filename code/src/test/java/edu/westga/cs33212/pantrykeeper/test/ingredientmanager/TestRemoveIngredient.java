@@ -2,33 +2,69 @@ package edu.westga.cs33212.pantrykeeper.test.ingredientmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import edu.westga.cs3212.pantrykeeper.model.Ingredient;
+import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
+import edu.westga.cs3212.pantrykeeper.model.Measurement;
+
 class TestRemoveIngredient {
 
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
-
-	@AfterAll
-	static void tearDownAfterClass() throws Exception {
-	}
-
 	@BeforeEach
-	void setUp() throws Exception {
+	void setUpBeforeClass() throws Exception {
+		IngredientManager.loadUser("Test");
 	}
 
 	@AfterEach
 	void tearDown() throws Exception {
+		IngredientManager.clear();
+	}
+	
+	@Test
+	void testNullIngredient() {
+		assertFalse(IngredientManager.removeIngredient(null));
+		assertEquals(0, IngredientManager.getIngredients().size());
 	}
 
 	@Test
-	void test() {
-		fail("Not yet implemented");
+	void testRemoveOneIngredient() {
+		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
+		IngredientManager.addIngredient(testOne);
+		
+		assertTrue(IngredientManager.removeIngredient(testOne));
+		assertEquals(0, IngredientManager.getIngredients().size());
+	}
+	
+	@Test
+	void testRemoveTwoIngredients() {
+		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
+		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
+		IngredientManager.addIngredient(testOne);
+		IngredientManager.addIngredient(testTwo);
+		
+		assertTrue(IngredientManager.removeIngredient(testOne));
+		assertTrue(IngredientManager.removeIngredient(testTwo));
+		assertEquals(0, IngredientManager.getIngredients().size());
+	}
+	
+	@Test
+	void testRemoveFourIngredients() {
+		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
+		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
+		Ingredient testThree = new Ingredient("Test", 3, Measurement.QUANTITY);
+		Ingredient testFour = new Ingredient("Test", 3, Measurement.QUANTITY);
+		IngredientManager.addIngredient(testOne);
+		IngredientManager.addIngredient(testTwo);
+		IngredientManager.addIngredient(testThree);
+		IngredientManager.addIngredient(testFour);
+		
+		assertTrue(IngredientManager.removeIngredient(testOne));
+		assertTrue(IngredientManager.removeIngredient(testTwo));
+		assertTrue(IngredientManager.removeIngredient(testThree));
+		assertTrue(IngredientManager.removeIngredient(testFour));
+		assertEquals(0, IngredientManager.getIngredients().size());
 	}
 
 }

@@ -27,7 +27,15 @@ public class IngredientManager {
 	}
 	
 	/**
-	 * Loads ingredients for a given username.
+	 * Clears user data for logout.
+	 */
+	public static void clear() {
+		username = "";
+		ingredients = new ArrayList<Ingredient>();
+	}
+	
+	/**
+	 * Loads ingredients for a given user.
 	 * 
 	 * @param username The username of the user to load.
 	 * @return The list of ingredients for the user.
@@ -70,40 +78,64 @@ public class IngredientManager {
 
 	private static Measurement loadMeasurement(String abbrev) {
 		for (Measurement measure : Measurement.values()) {
-			if (measure.abbrev.equals(abbrev)) {
+			if (measure.getAbbrev().equals(abbrev)) {
 				return measure;
 			}
 		}
 		return null;
 	}
-
+	
+	/**
+	 * Adds a new ingredient to the user.
+	 * 
+	 * @pre none
+	 * @post ingredients.size() = @pre ingredients.size() + 1
+	 * 
+	 * @param newIngredient The ingredient to add for the user.
+	 * @return true (as specified by {@link java.util.Collection#add() Collection.add})
+	 */
 	public static boolean addIngredient(Ingredient newIngredient) {
+		
+		if (newIngredient == null) {
+			throw new NullPointerException("New ingredient cannot be null.");
+		}
 		
 		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_USER;
 		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(), 
-				newIngredient.getIngredientMeasurementType().abbrev, username);
+				newIngredient.getIngredientMeasurementType().getAbbrev(), username);
 		
 		try {
 			ConnectionManager.alterDataSQL(query);
-			loadAllIngredients();
-			return true;
+			return ingredients.add(newIngredient);
 		} catch (SQLException e) {
 			// TODO Give error message
 			return false;
 		}
 	}
 	
+	/**
+	 * Removes an ingredient to the user.
+	 * 
+	 * @pre none
+	 * @post ingredients.size() = @pre ingredients.size() - 1
+	 * 
+	 * @param removeIngredient The ingredient to remove for the user.
+	 * @return true if this list contained the specified element
+	 */
 	public static boolean removeIngredient(Ingredient removeIngredient) {
+		
+		if (removeIngredient == null) {
+			return false;
+		}
 		
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
 		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(), 
-						removeIngredient.getIngredientMeasurementType().abbrev, username);
+						removeIngredient.getIngredientMeasurementType().getAbbrev(), username);
 		
 		try {
 			ConnectionManager.alterDataSQL(query);
 			resetSequencing();
-			loadAllIngredients();
-			return true;
+			return ingredients.remove(removeIngredient);
 		} catch (SQLException e) {
 			// TODO Give error message
 			return false;
