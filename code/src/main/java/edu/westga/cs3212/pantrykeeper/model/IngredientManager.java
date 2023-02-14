@@ -56,7 +56,7 @@ public class IngredientManager {
 			ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
 			formatIngredients(rows);
 		} catch (SQLException e) {
-			// TODO Give error message
+			System.err.print(e);
 			return;
 		}
 	}
@@ -108,7 +108,7 @@ public class IngredientManager {
 			ConnectionManager.alterDataSQL(query);
 			return ingredients.add(newIngredient);
 		} catch (SQLException e) {
-			// TODO Give error message
+			System.err.print(e);
 			return false;
 		}
 	}
@@ -137,7 +137,7 @@ public class IngredientManager {
 			resetSequencing();
 			return ingredients.remove(removeIngredient);
 		} catch (SQLException e) {
-			// TODO Give error message
+			System.err.print(e);
 			return false;
 		}
 	}
@@ -148,7 +148,7 @@ public class IngredientManager {
 		try {
 			ConnectionManager.alterDataSQL(query);
 		} catch (SQLException e) {
-			// TODO Give error message
+			System.err.print(e);
 			return;
 		}
 	}
