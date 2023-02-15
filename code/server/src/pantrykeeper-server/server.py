@@ -2,7 +2,6 @@ import json
 import time
 import zmq
 
-
 def runServer():
     context = zmq.Context()
     socket = context.socket(zmq.REP)
