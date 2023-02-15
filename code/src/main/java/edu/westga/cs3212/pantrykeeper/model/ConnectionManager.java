@@ -136,56 +136,12 @@ public class ConnectionManager {
                 result = rs.getString(columnNumber);
                 break;
 
-            case Types.NUMERIC:
-            case Types.DECIMAL:
-                result = rs.getBigDecimal(columnNumber);
-                break;
-
-            case Types.BIT:
-                result = rs.getBoolean(columnNumber);
-                break;
-
-            case Types.TINYINT:
-                result = rs.getByte(columnNumber);
-                break;
-
-            case Types.SMALLINT:
-                result = rs.getShort(columnNumber);
-                break;
-
             case Types.INTEGER:
                 result = rs.getInt(columnNumber);
                 break;
 
-            case Types.BIGINT:
-                result = rs.getLong(columnNumber);
-                break;
-
-            case Types.REAL:
-            case Types.FLOAT:
-                result = rs.getFloat(columnNumber);
-                break;
-
             case Types.DOUBLE:
                 result = rs.getDouble(columnNumber);
-                break;
-
-            case Types.BINARY:
-            case Types.VARBINARY:
-            case Types.LONGVARBINARY:
-                result = rs.getBytes(columnNumber);
-                break;
-
-            case Types.DATE:
-                result = rs.getDate(columnNumber);
-                break;
-
-            case Types.TIME:
-                result = rs.getTime(columnNumber);
-                break;
-
-            case Types.TIMESTAMP:
-                result = rs.getTimestamp(columnNumber);
                 break;
         }
 

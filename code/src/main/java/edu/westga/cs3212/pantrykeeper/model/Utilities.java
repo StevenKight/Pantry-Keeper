@@ -10,6 +10,7 @@ public class Utilities {
 	public static final class AppConstants {
 
 		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
+		public static final String LOGIN_FXML = null;
 	}
 
 	/**
@@ -20,7 +21,17 @@ public class Utilities {
 	 */
 	public static final class SQLConstants {
 		
-		// TODO move to below
+		// Local DB File
+		public static final String DATABASE_DB = "PantryKeeper.db";
+		
+		// Login system
+		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
+		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = user";
+		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
+		public static final String SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ? AND ID = ?";
+		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (user, password)";
+		
+		// Ingredients system
 		public static final String SELECT_INGREDIENTS_FOR_USER = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = \"%s\"";
 		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String REMOVE_INGREDIENTS_FOR_USER = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND username=\"%4$s\"";
@@ -29,7 +40,6 @@ public class Utilities {
 		// For Testing
 		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"Test\"";
 
-		public static final String DATABASE_DB = "PantryKeeper.db";
 	}
 
 	/**
