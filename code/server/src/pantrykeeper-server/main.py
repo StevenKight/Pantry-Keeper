@@ -8,14 +8,13 @@ from threading import Thread
 
 
 def main():
-    # ROOT_DIR = os.path.
+    dbH = database_handler.DatabaseHandler()
+    conn = database_handler.DatabaseHandler().connect_to_database()
     ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname( __file__ ), '../../..', 'server/sqlite/'))
-    print(ROOT_DIR)
     db = ROOT_DIR + "/PantryKeeper.db"
-    try:
-        sqlite3.connect(db)
-    except:
-        print("Something")
+
+    print(dbH.select_all_users(conn, json_str=True))
+
     # server = Thread(target=runServer)
     # client = Thread(target=runClient)
     # print("main - starting server")

@@ -1,19 +1,37 @@
 import sqlite3
+from sqlite3 import Error
 import os
+import json
 
-DATABASE_CONNECTION = os.path.abspath(os.path.join(os.path.dirname( __file__ ), '../../..', 'server/sqlite/')) + "/PantryKeeper.db"
+DATABASE_CONNECTION = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), '../../..', 'server/sqlite/')) + "/PantryKeeper.db"
 SELECT_ALL_USERS = "SELECT * FROM Users";
 SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?"
 SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?"
 INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?, ?)"
 
+
 class DatabaseHandler():
 
-    def connect_to_database(self):
+    @staticmethod
+    def connect_to_database():
         try:
-            sqlite3.connect(DATABASE_CONNECTION)
+            return sqlite3.connect(DATABASE_CONNECTION)
         except sqlite3.Error as e:
             print(e)
 
-    # def select_all(self,type):
+    @staticmethod
+    def select_all_users(conn, json_str=False):
+        try:
+            conn.row_factory = sqlite3.Row  # This enables column access by name: row['column_name']
+            db = conn.cursor()
+            rows = db.execute("""SELECT * FROM Users""").fetchall()
 
+            conn.commit()
+            conn.close()
+            if json_str:
+                return json.dumps([dict(ix) for ix in rows])  # CREATE JSON
+            return rows
+
+        except Error as e:
+            print(e)
