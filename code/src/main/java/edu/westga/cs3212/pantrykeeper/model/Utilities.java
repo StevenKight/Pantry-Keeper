@@ -20,21 +20,23 @@ public class Utilities {
 	 * @version Spring 2023
 	 */
 	public static final class SQLConstants {
-
+		
+		// Local DB File
 		public static final String DATABASE_DB = "PantryKeeper.db";
+		
+		// Login system
 		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
 		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = user";
 		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
 		public static final String SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ? AND ID = ?";
 		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (user, password)";
-		public static final String INSERT_GROUP = "INSERT INTO UserGroups(username, groupName) VALUES (?,?)";
-		public static final String INSERT_SPECIFIC_GROUP_COLLECTIBLES = "INSERT INTO UserGroups(username, groupName, ID) VALUES (?,?,?)";
-		public static final String INSERT_COLLECTIBLE = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
-		public static final String DELETE_COLLECTIBLE = "DELETE FROM Collectible WHERE ID = ?";
-		public static final String DELETE_COLLECTIBLE_FROM_GROUP = "DELETE FROM UserGroups WHERE ID = ? AND groupName = ? AND username = ?";
-		public static final String DELETE_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ?;";
-		public static final String DELETE_EMPTY_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ? AND ID is null;";
-		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
+		
+		// Ingredients system
+		public static final String SELECT_INGREDIENTS_FOR_USER = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = \"%s\"";
+		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
+
+		// For Testing
+		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"Test\"";
 
 	}
 
