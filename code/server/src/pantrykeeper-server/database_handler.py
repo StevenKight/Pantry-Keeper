@@ -23,15 +23,30 @@ class DatabaseHandler():
     @staticmethod
     def select_all_users(conn, json_str=False):
         try:
-            conn.row_factory = sqlite3.Row  # This enables column access by name: row['column_name']
+            conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute("""SELECT * FROM Users""").fetchall()
-
             conn.commit()
             conn.close()
+
             if json_str:
-                return json.dumps([dict(ix) for ix in rows])  # CREATE JSON
+                return json.dumps([dict(ix) for ix in rows])
             return rows
 
+        except Error as e:
+            print(e)
+
+    @staticmethod
+    def select_all_ingredients_for_user(conn, username, json_str=False):
+        try:
+            conn.row_factory = sqlite3.Row
+            db = conn.cursor()
+            rows = db.execute("""SELECT * FROM Ingredients where username = (?)""", (username,)).fetchall()
+            conn.commit()
+            conn.close()
+
+            if json_str:
+                return json.dumps([dict(ix) for ix in rows])
+            return rows
         except Error as e:
             print(e)
