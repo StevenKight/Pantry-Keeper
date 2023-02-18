@@ -3,10 +3,15 @@ package edu.westga.cs3212.pantrykeeper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.IOException;
 
 import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
-import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * Main class for Pantry Keeper application
@@ -15,32 +20,30 @@ import edu.westga.cs3212.pantrykeeper.model.Utilities;
  * @version Spring 2023
  *
  */
-public class Main {
+public class Main extends Application {
+
+	private static final String WINDOW_TITLE = "Pantry keeper";
 
 	/**
 	 * Main method for main class
 	 * 
-	 * @param args args for main method
+	 * @param args arguments for main method
 	 */
 	public static void main(String[] args) {
+		launch(args);
+	}
 
+	@Override
+	public void start(Stage primaryStage) {
 		try {
-
-			printAllUsers();
-
-			if (addUser()) {
-				printAllUsers();
-
-			}
-
-			if (removeUser()) {
-				printAllUsers();
-			}
-
-		} catch (SQLException e) {
-			e.printStackTrace();
+			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
+			Scene scene = new Scene(root);
+			primaryStage.setScene(scene);
+			primaryStage.setTitle(WINDOW_TITLE);
+			primaryStage.show();
+		} catch (IllegalStateException | IOException anException) {
+			 anException.printStackTrace();
 		}
-
 	}
 
 	/*
@@ -60,7 +63,7 @@ public class Main {
 				"INSERT INTO Users(username, userPassword) Values (\"" + username + "\", \"" + password + "\")");
 		if (added) {
 			System.out.println("Account Added");
-			
+
 			System.out.println(ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS));
 			return true;
 		} else {
