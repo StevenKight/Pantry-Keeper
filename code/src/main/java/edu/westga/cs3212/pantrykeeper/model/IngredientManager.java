@@ -4,19 +4,18 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 /**
- * Class to define storage of ingredients
- * for a logged in user.
+ * Class to define storage of ingredients for a logged in user.
  * 
  * @author Steven Kight
  * @version Spring 2023
  *
  */
 public class IngredientManager {
-	
+
 	private static ArrayList<Ingredient> ingredients;
-	
+
 	private static String username;
-	
+
 	/**
 	 * returns the list of ingredients for the current user.
 	 * 
@@ -25,7 +24,7 @@ public class IngredientManager {
 	public static ArrayList<Ingredient> getIngredients() {
 		return ingredients;
 	}
-	
+
 	/**
 	 * Clears user data for logout.
 	 */
@@ -33,7 +32,7 @@ public class IngredientManager {
 		username = "";
 		ingredients = new ArrayList<Ingredient>();
 	}
-	
+
 	/**
 	 * Loads ingredients for a given user.
 	 * 
@@ -43,15 +42,15 @@ public class IngredientManager {
 	public static ArrayList<Ingredient> loadUser(String loadUser) {
 		username = loadUser;
 		loadAllIngredients();
-		
+
 		return ingredients;
 	}
-	
+
 	private static void loadAllIngredients() {
 		String query = String.format(Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER, username);
-		
+
 		ingredients = new ArrayList<Ingredient>();
-		
+
 		try {
 			ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
 			formatIngredients(rows);
@@ -60,20 +59,20 @@ public class IngredientManager {
 			return;
 		}
 	}
-	
+
 	// TODO Modify to new server response format
 	private static void formatIngredients(ArrayList<Object[]> rows) {
-		
+
 		for (Object[] row : rows) {
 			String name = (String) row[0];
 			int quantity = (int) row[1];
 			String abbrev = (String) row[2];
-			
+
 			Measurement measure = loadMeasurement(abbrev);
-			
+
 			ingredients.add(new Ingredient(name, quantity, measure));
 		}
-		
+
 	}
 
 	private static Measurement loadMeasurement(String abbrev) {
@@ -84,7 +83,7 @@ public class IngredientManager {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * Adds a new ingredient to the user.
 	 * 
@@ -92,18 +91,19 @@ public class IngredientManager {
 	 * @post ingredients.size() = @pre ingredients.size() + 1
 	 * 
 	 * @param newIngredient The ingredient to add for the user.
-	 * @return true (as specified by {@link java.util.Collection#add() Collection.add})
+	 * @return true (as specified by {@link java.util.Collection#add()
+	 *         Collection.add})
 	 */
 	public static boolean addIngredient(Ingredient newIngredient) {
-		
+
 		if (newIngredient == null) {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
-		
+
 		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_USER;
-		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(), 
+		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
 				newIngredient.getIngredientMeasurementType().getAbbrev(), username);
-		
+
 		try {
 			ConnectionManager.alterDataSQL(query);
 			return ingredients.add(newIngredient);
@@ -112,7 +112,7 @@ public class IngredientManager {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * Removes an ingredient to the user.
 	 * 
@@ -123,15 +123,15 @@ public class IngredientManager {
 	 * @return true if this list contained the specified element
 	 */
 	public static boolean removeIngredient(Ingredient removeIngredient) {
-		
+
 		if (removeIngredient == null) {
 			return false;
 		}
-		
+
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
-		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(), 
-						removeIngredient.getIngredientMeasurementType().getAbbrev(), username);
-		
+		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
+				removeIngredient.getIngredientMeasurementType().getAbbrev(), username);
+
 		try {
 			ConnectionManager.alterDataSQL(query);
 			resetSequencing();
@@ -141,10 +141,10 @@ public class IngredientManager {
 			return false;
 		}
 	}
-	
+
 	private static void resetSequencing() {
 		String query = Utilities.SQLConstants.RESET_INGREDIENTS_SEQUENCE;
-		
+
 		try {
 			ConnectionManager.alterDataSQL(query);
 		} catch (SQLException e) {

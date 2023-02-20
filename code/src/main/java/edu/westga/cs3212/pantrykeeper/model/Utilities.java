@@ -1,5 +1,12 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
+/**
+ * The Utilities class
+ * 
+ * @author Garrett Brenner, Gavin Coppola, Steven Kight
+ * @version Spring 2023
+ *
+ */
 public class Utilities {
 	/**
 	 * All App fxml constants
@@ -10,7 +17,9 @@ public class Utilities {
 	public static final class AppConstants {
 
 		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
-		public static final String LOGIN_FXML = null;
+		public static final String LOGIN_FXML = "view/Login.fxml";
+		public static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
+		public static final String CREATE_ACCOUNT_FXML = "../view/CreateAccountPage.fxml";
 	}
 
 	/**
@@ -36,10 +45,9 @@ public class Utilities {
 		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String REMOVE_INGREDIENTS_FOR_USER = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND username=\"%4$s\"";
 		public static final String RESET_INGREDIENTS_SEQUENCE = "UPDATE SQLITE_SEQUENCE SET SEQ=0 WHERE NAME='Ingredients'";
-
+    
 		// For Testing
 		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"Test\"";
-
 	}
 
 	/**
