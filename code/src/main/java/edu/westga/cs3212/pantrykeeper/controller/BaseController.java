@@ -25,7 +25,7 @@ public class BaseController {
 	 * @throws IOException
 	 */
 	public void changeScene(Control control, String fxml) throws IOException {
-		Parent root = FXMLLoader.load(getClass().getResource(fxml));
+		Parent root = FXMLLoader.load(getClass().getResource("../" + fxml));
 		Scene scene = new Scene(root);
 
 		Stage stage = (Stage) control.getScene().getWindow();

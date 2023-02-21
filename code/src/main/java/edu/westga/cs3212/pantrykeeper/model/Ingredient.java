@@ -24,7 +24,7 @@ public class Ingredient {
 	 * 
 	 * @param name           the name of the ingredient
 	 * @param quantity       the quantity of the ingredient in the pantry
-	 * @param ingredientType the type of the ingredient
+	 * @param ingredientMeasurementType the type of the ingredient
 	 */
 	public Ingredient(String name, int quantity, Measurement ingredientMeasurementType) {
 		if (name.equals(null)) {

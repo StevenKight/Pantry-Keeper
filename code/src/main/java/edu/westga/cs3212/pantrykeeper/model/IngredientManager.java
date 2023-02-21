@@ -36,7 +36,7 @@ public class IngredientManager {
 	/**
 	 * Loads ingredients for a given user.
 	 * 
-	 * @param username The username of the user to load.
+	 * @param loadUser The username of the user to load.
 	 * @return The list of ingredients for the user.
 	 */
 	public static ArrayList<Ingredient> loadUser(String loadUser) {
@@ -60,7 +60,6 @@ public class IngredientManager {
 		}
 	}
 
-	// TODO Modify to new server response format
 	private static void formatIngredients(ArrayList<Object[]> rows) {
 
 		for (Object[] row : rows) {

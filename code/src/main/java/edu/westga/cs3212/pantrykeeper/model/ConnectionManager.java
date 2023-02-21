@@ -99,11 +99,9 @@ public class ConnectionManager {
 	
 		try (Connection connection = connectDatabase();
 				PreparedStatement stmt = connection.prepareStatement(sql);) {
-				stmt.executeUpdate();
-				return true;
-		}
-		catch (SQLiteException e)
-		{
+			stmt.executeUpdate();
+			return true;
+		} catch (SQLiteException e) {
 			System.err.print(e);
 			return false;
 		}
@@ -143,6 +141,8 @@ public class ConnectionManager {
             case Types.DOUBLE:
                 result = rs.getDouble(columnNumber);
                 break;
+            default:
+            	throw new SQLException("Unknown datatype.");
         }
 
         return result;
