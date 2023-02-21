@@ -12,6 +12,7 @@ import java.util.ArrayList;
 
 import org.sqlite.SQLiteException;
 
+import edu.westga.cs3212.pantrykeeper.client.Server;
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;;
 
 /**
@@ -21,6 +22,14 @@ import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;;
  * @version Spring 2023
  */
 public class ConnectionManager {
+	private Server server;
+
+	/**
+	 * ConnectionManger constructor
+	 */
+	public ConnectionManager() {
+		this.server = new Server();
+	}
 
 	/**
 	 * Load the connection to the server.
@@ -40,6 +49,10 @@ public class ConnectionManager {
 		}
 
 		return connection;
+	}
+
+	public boolean authorize(String user, String password) {
+
 	}
 
 	/**

@@ -1,7 +1,10 @@
 package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
+import edu.westga.cs3212.pantrykeeper.client.Server;
+import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -40,8 +43,11 @@ public class Main extends Application {
 	 * @post none
 	 * 
 	 * @param args not used
+	 * @throws SQLException
 	 */
-	public static void main(String[] args) {
+	public static void main(String[] args) throws SQLException {
+		Server client = new Server();
+		client.runServer();
 		launch(args);
 	}
 //
