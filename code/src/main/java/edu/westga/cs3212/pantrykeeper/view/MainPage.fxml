@@ -9,39 +9,40 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Pane prefHeight="658.0" prefWidth="910.0">
-         <children>
-            <Button id="logoutButton" layoutX="842.0" layoutY="14.0" mnemonicParsing="false" text="Logout" />
-            <Label id="welcomeUserLabel" layoutX="404.0" layoutY="11.0" text="Welcome ,">
-               <font>
-                  <Font size="22.0" />
-               </font>
-            </Label>
-            <TabPane layoutY="48.0" prefHeight="614.0" prefWidth="910.0" tabClosingPolicy="UNAVAILABLE">
-              <tabs>
-                <Tab id="recipesTab" text="Recipes">
-                  <content>
-                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-                  </content>
-                </Tab>
-                <Tab id="ingredientsTab" text="Ingredients">
-                  <content>
-                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                           <children>
-                              <ListView id="ingredientsListView" prefHeight="581.0" prefWidth="910.0" />
-                           </children></AnchorPane>
-                  </content>
-                </Tab>
-                <Tab id="shoppingListTab" text="Shopping List">
-                  <content>
-                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-                  </content>
-                </Tab>
-              </tabs>
-            </TabPane>
-         </children>
-      </Pane>
-   </children>
+<AnchorPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainPageController">
+	<children>
+		<Pane prefHeight="658.0" prefWidth="910.0">
+			<children>
+				<Button fx:id="logoutButton" layoutX="842.0" layoutY="14.0" mnemonicParsing="false" text="Logout" />
+				<Label fx:id="welcomeUserLabel" layoutX="404.0" layoutY="11.0" text="Welcome ,">
+					<font>
+						<Font size="22.0" />
+					</font>
+				</Label>
+				<TabPane layoutY="48.0" prefHeight="614.0" prefWidth="910.0" tabClosingPolicy="UNAVAILABLE">
+					<tabs>
+						<Tab fx:id="recipesTab" text="Recipes">
+							<content>
+								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+							</content>
+						</Tab>
+						<Tab fx:id="ingredientsTab" text="Ingredients">
+							<content>
+								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+									<children>
+										<ListView fx:id="ingredientsListView" prefHeight="581.0" prefWidth="910.0" />
+									</children>
+								</AnchorPane>
+							</content>
+						</Tab>
+						<Tab fx:id="shoppingListTab" text="Shopping List">
+							<content>
+								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+							</content>
+						</Tab>
+					</tabs>
+				</TabPane>
+			</children>
+		</Pane>
+	</children>
 </AnchorPane>
