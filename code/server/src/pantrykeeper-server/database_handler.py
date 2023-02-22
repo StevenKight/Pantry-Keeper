@@ -26,9 +26,8 @@ class DatabaseHandler:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute("""SELECT * FROM Users""").fetchall()
-
             for creds in rows:
-                if creds["username"] == user and creds["userPassword" == password]:
+                if creds["username"] == user and creds["userPassword"] == password:
                     return True
             return False
 

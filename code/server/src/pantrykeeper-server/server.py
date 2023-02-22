@@ -15,26 +15,18 @@ def runServer():
         print("waiting for message...")
         json_message = socket.recv_string()
         message = json.loads(json_message)
-
+        print(json_message)
         # Gets message. Gets type. Depending on type, handles data correctly.
         # Sends proper content and/or code for data
-        print("Received request: %s" % message['content'])
         if message["type"] == "authorize":
-            auth = request_handler.AuthorizeRequest(message)
+            print("Processing Authentication")
+            auth = request_handler.AuthorizeRequest(json_message)
             socket.send_string(auth.format_response())
+            print("Sent auth code")
 
         # if message["type"] == "getIngredients":
         #     ingredients = request_handler.IngredientsRequest(message)
         #     socket.send_string(ingredients.format_response)
-
-        if message['content'] == "exit":
-            return
-        #  Do some 'work'
-        time.sleep(1)
-
-        # #  Send reply back to client
-        # json_response = json.dumps("World")
-        # socket.send_string(json_response)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-package edu.westga.cs3212.pantrykeeper.client;
+package edu.westga.cs3212.pantrykeeper.server;
 
 /**
  * Class for client's content
@@ -9,7 +9,7 @@ package edu.westga.cs3212.pantrykeeper.client;
 public class AuthorizationRequest {
 
 	private String type;
-	private String user;
+	private String username;
 	private String password;
 
 	/**
@@ -36,7 +36,7 @@ public class AuthorizationRequest {
 	 * @return String user of creds
 	 */
 	public String getUser() {
-		return this.user;
+		return this.username;
 	}
 
 	/**
@@ -45,7 +45,7 @@ public class AuthorizationRequest {
 	 * @param user user to set
 	 */
 	public void setUser(String user) {
-		this.user = user;
+		this.username = user;
 	}
 
 	/**
