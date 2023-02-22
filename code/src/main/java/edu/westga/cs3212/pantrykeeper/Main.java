@@ -3,6 +3,13 @@ package edu.westga.cs3212.pantrykeeper;
 import java.io.IOException;
 import java.sql.SQLException;
 
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.IOException;
+
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
+import edu.westga.cs3212.pantrykeeper.model.Utilities;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,20 +25,59 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
+
 	private static final String WINDOW_TITLE = "Pantry Keeper";
 	private static final String GUI_FXML = "view/CreateAccountPage.fxml";
+
+	/**
+	 * Main method for main class
+	 * 
+	 * @param args arguments for main method
+	 */
+	public static void main(String[] args) {
+		launch(args);
+	}
+
 
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			Parent root = FXMLLoader.load(getClass().getResource(Main.GUI_FXML));
+
+			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
 			Scene scene = new Scene(root);
 			primaryStage.setScene(scene);
 			primaryStage.setTitle(WINDOW_TITLE);
 			primaryStage.show();
 		} catch (IllegalStateException | IOException anException) {
-			anException.printStackTrace();
+			 anException.printStackTrace();
 		}
+	}
+
+	/*
+	 * Example of adding information to database.
+	 */
+	private static boolean addUser() throws SQLException {
+
+		System.out.println();
+		Scanner scnr = new Scanner(System.in);
+
+		System.out.print("Input Username space Password: ");
+		String username = scnr.next();
+		String password = scnr.next();
+		System.out.println();
+
+		boolean added = ConnectionManager.alterDataSQL(
+				"INSERT INTO Users(username, userPassword) Values (\"" + username + "\", \"" + password + "\")");
+		if (added) {
+			System.out.println("Account Added");
+
+			System.out.println(ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS));
+			return true;
+		} else {
+			System.out.println("Invalid Account");
+		}
+
+		return false;
 	}
 
 	/**
