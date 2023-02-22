@@ -35,10 +35,10 @@ public class LoginManager {
 			return false;
 		}
 
-		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
-			String usernamePassword = String.valueOf(object);
-			String[] array = usernamePassword.split("");
-			if (array[0].equals(inputedUsername) && array[1].equals(inputedPassword)) {
+        for (Object[] object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
+            String username = (String) object[0];
+            String password = (String) object[1];
+            if (username.equals(inputedUsername) && password.equals(inputedPassword)) {
 				return true;
 			}
 		}
@@ -62,8 +62,8 @@ public class LoginManager {
 			return false;
 		}
 
-		String account = Utilities.SQLConstants.INSERT_USER.replace("user", inputedUsername).replace("password",
-				inputedPassword);
+        String account = Utilities.SQLConstants.INSERT_USER;
+        account = String.format(account, inputedUsername, inputedPassword);
 
 		if (containsUsername(inputedUsername)) {
 			return false;
@@ -86,7 +86,8 @@ public class LoginManager {
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
 
-		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER.replace("user", username);
+        String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
+        check = String.format(check, username);
 
 		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
 			return true;

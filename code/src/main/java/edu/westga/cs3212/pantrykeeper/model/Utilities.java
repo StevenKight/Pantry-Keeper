@@ -18,8 +18,9 @@ public class Utilities {
 
 		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
 		public static final String LOGIN_FXML = "view/Login.fxml";
-		public static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
-		public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
+
+        public static final String MAIN_GUI_FXML = "view/MainPage.fxml";
+        public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
 	}
 
 	/**
@@ -35,10 +36,8 @@ public class Utilities {
 		
 		// Login system
 		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
-		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = user";
-		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
-		public static final String SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ? AND ID = ?";
-		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (user, password)";
+        public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = \"%s\"";
+        public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (\"%1$s\", \"%2$s\")";
 		
 		// Ingredients system
 		public static final String SELECT_INGREDIENTS_FOR_USER = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = \"%s\"";
