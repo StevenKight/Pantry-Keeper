@@ -12,13 +12,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.sqlite.SQLiteException;
+import org.zeromq.ZMQ.Socket;
 
 import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
 import edu.westga.cs3212.pantrykeeper.server.AuthorizationRequest;
 import edu.westga.cs3212.pantrykeeper.server.Response;
-import edu.westga.cs3212.pantrykeeper.server.Server;;
+import edu.westga.cs3212.pantrykeeper.server.Server;
 
 /**
  * Class for managing the connection to the server.
@@ -27,14 +28,6 @@ import edu.westga.cs3212.pantrykeeper.server.Server;;
  * @version Spring 2023
  */
 public class ConnectionManager {
-	private Server server;
-
-	/**
-	 * ConnectionManger constructor
-	 */
-	public ConnectionManager() {
-		this.server = new Server();
-	}
 
 	/**
 	 * Load the connection to the server.
@@ -76,16 +69,15 @@ public class ConnectionManager {
 		Gson gson = new Gson();
 		String json = gson.toJson(content);
 
-		Server.sendRequest(json);
-		String returnMessage = Server.receiveRequest();
+		Socket socket = Server.sendRequest(json);
+		String returnMessage = Server.receiveRequest(socket);
 
 		Response response = gson.fromJson(returnMessage, Response.class);
 
-		if (response.getCode().equals("200")) {
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.AUTHORIZED) {
 			return true;
 		}
 		return false;
-
 	}
 
 	/**

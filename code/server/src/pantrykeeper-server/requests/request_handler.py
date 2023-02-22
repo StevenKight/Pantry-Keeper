@@ -1,7 +1,6 @@
 import json
-import utilities.response_code
 
-import database_handler
+from database import database_handler
 
 RESPONSE_CODES = {
     "authorized": 200,
@@ -10,7 +9,6 @@ RESPONSE_CODES = {
     "info_not_found": 404,
     "server_error": 500,
 }
-
 
 class AuthorizeRequest:
     def __init__(self, json_file):
@@ -25,15 +23,15 @@ class AuthorizeRequest:
 
     def _process_request(self):
         if database_handler.DatabaseHandler().is_user_authorized(self.databaseConnection, self.username, self.password):
-            print("authed")
             return RESPONSE_CODES["authorized"]
-        print("unauthed")
         return RESPONSE_CODES["unauthorized"]
 
     def format_response(self):
         responseDictionairy = {
             "code": f"{self._process_request()}",
-            "content": "none",
+            "content": {
+                "none": "none",
+            },
         }
         print(responseDictionairy)
         return json.dumps(responseDictionairy)

@@ -1,8 +1,7 @@
 import json
-import time
 import zmq
 
-import request_handler
+from requests import request_handler
 
 
 def runServer():

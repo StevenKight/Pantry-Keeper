@@ -64,19 +64,17 @@ public class CreateAccountController extends BaseController {
 
 	@FXML
 	void submitAccountCreation(ActionEvent event) throws SQLException, IOException {
-//		if (LoginManager.containsUsername(this.usernameTextField.getText())) {
-//			this.showInfo(Utilities.ExceptionMessages.USERNAME_ERROR_HEADER,
-//					Utilities.ExceptionMessages.USERNAME_ERROR_TITLE,
-//					Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
-//			return;
-//		}
-//		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase().trim(),
-//				this.secondPasswordTextField.getText())) {
-//			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
-//		}
+		if (LoginManager.containsUsername(this.usernameTextField.getText())) {
+			this.showInfo(Utilities.ExceptionMessages.USERNAME_ERROR_HEADER,
+					Utilities.ExceptionMessages.USERNAME_ERROR_TITLE,
+					Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
+			return;
+		}
+		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase().trim(),
+				this.secondPasswordTextField.getText())) {
+			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
+		}
 
-		System.out.println(LoginManager.authorizeUser(this.usernameTextField.getText().trim(),
-				this.secondPasswordTextField.getText()));
 	}
 
 	private void setupButtonEnabling() {

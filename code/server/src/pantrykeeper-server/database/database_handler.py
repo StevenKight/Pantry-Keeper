@@ -4,7 +4,7 @@ import os
 import json
 
 DATABASE_CONNECTION = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), '../../..', 'server/sqlite/')) + "/PantryKeeper.db"
+    os.path.join(os.path.dirname(__file__), '../../../..', 'server/sqlite/')) + "/PantryKeeper.db"
 SELECT_ALL_USERS = "SELECT * FROM Users";
 SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?"
 SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?"
@@ -55,8 +55,6 @@ class DatabaseHandler:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute("""SELECT * FROM Users""").fetchall()
-            # conn.commit()
-            # conn.close()
 
             if json_str:
                 return json.dumps([dict(ix) for ix in rows])
