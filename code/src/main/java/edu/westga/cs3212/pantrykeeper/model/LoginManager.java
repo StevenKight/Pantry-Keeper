@@ -27,23 +27,14 @@ public class LoginManager {
 	 * @param inputedUsername The user-name to verify.
 	 * @param inputedPassword The password given to check.
 	 * @return true if the user-name and password are valid or false otherwise.
-	 * @throws SQLException
+	 * @throws IllegalArgumentException
 	 */
-	public static boolean authorize(String inputedUsername, String inputedPassword) throws SQLException {
-
+	public static boolean authorizeUser(String inputedUsername, String inputedPassword) {
 		if (inputedUsername == null || inputedPassword == null) {
-			return false;
+			throw new IllegalArgumentException("Username and password cannot be null");
 		}
+		return ConnectionManager.authorize(inputedUsername, inputedPassword);
 
-		for (Object object : ConnectionManager.retreiveDataSQL(Utilities.SQLConstants.SELECT_ALL_USERS)) {
-			String usernamePassword = String.valueOf(object);
-			String[] array = usernamePassword.split("");
-			if (array[0].equals(inputedUsername) && array[1].equals(inputedPassword)) {
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	/**
