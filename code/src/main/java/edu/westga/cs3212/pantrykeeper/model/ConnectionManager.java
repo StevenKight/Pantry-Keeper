@@ -9,10 +9,17 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import org.sqlite.SQLiteException;
+import org.zeromq.ZMQ.Socket;
 
-import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;;
+import com.google.gson.Gson;
+
+import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
+import edu.westga.cs3212.pantrykeeper.server.AuthorizationRequest;
+import edu.westga.cs3212.pantrykeeper.server.Response;
+import edu.westga.cs3212.pantrykeeper.server.Server;
 
 /**
  * Class for managing the connection to the server.
@@ -46,6 +53,37 @@ public class ConnectionManager {
 		return connection;
 	}
 	
+	/**
+	 * Checks if user is authorized
+	 * 
+	 * @param user     username of user
+	 * @param password password of user
+	 * @return boolean true if authorized false if not
+	 */
+	public static boolean authorize(String user, String password) {
+
+		HashMap<String, String> credentials = new HashMap<String, String>();
+		credentials.put("username", user);
+		credentials.put("password", password);
+
+		AuthorizationRequest content = new AuthorizationRequest();
+		content.setType("authorize");
+		content.setUser(user);
+		content.setPassword(password);
+		Gson gson = new Gson();
+		String json = gson.toJson(content);
+
+		Socket socket = Server.sendRequest(json);
+		String returnMessage = Server.receiveRequest(socket);
+
+		Response response = gson.fromJson(returnMessage, Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.AUTHORIZED) {
+			return true;
+		}
+		return false;
+	}
+
 	/**
 	 * Executes an SQL statement on the connection
 	 * 

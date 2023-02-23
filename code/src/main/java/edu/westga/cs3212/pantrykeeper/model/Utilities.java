@@ -50,6 +50,22 @@ public class Utilities {
 	}
 
 	/**
+	 * All response codes
+	 * 
+	 * @author Gavin Coppola
+	 * @version Spring 2023
+	 */
+
+	public static final class ResponseCodes {
+		public static final int AUTHORIZED = 200;
+		public static final int SUCCESS = 201;
+		public static final int UNAUTHORIZED = 401;
+		public static final int INFO_NOT_FOUND = 404;
+		public static final int SERVER_ERROR = 500;
+
+	}
+
+	/**
 	 * All Error Messages
 	 * 
 	 * @author Gavin Coppola

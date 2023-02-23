@@ -3,6 +3,7 @@ package edu.westga.cs3212.pantrykeeper;
 import java.io.IOException;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,7 +19,9 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
-	private static final String WINDOW_TITLE = "Pantry keeper";
+
+	private static final String WINDOW_TITLE = "Pantry Keeper";
+	private static final String GUI_FXML = "view/CreateAccountPage.fxml";
 
 	/**
 	 * Main method for main class
@@ -29,9 +32,11 @@ public class Main extends Application {
 		launch(args);
 	}
 
+
 	@Override
 	public void start(Stage primaryStage) {
 		try {
+
 			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
 			Scene scene = new Scene(root);
 			primaryStage.setScene(scene);
@@ -41,5 +46,4 @@ public class Main extends Application {
 			 anException.printStackTrace();
 		}
 	}
-
 }

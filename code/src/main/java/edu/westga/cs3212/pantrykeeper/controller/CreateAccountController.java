@@ -74,6 +74,7 @@ public class CreateAccountController extends BaseController {
 				this.secondPasswordTextField.getText())) {
 			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
 		}
+
 	}
 
 	private void setupButtonEnabling() {

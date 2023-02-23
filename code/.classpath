@@ -25,5 +25,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
+	<classpathentry kind="lib" path="/Users/gavincoppola/eclipse/java-2022-06/Eclipse.app/Contents/Eclipse/javafx-sdk-18.0.2/lib/jeromq-0.3.4.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>
