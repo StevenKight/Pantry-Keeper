@@ -120,4 +120,19 @@ public class Ingredient {
 		}
 		this.ingredientMeasurementType = ingredientMeasurementType;
 	}
+	
+	@Override
+	public String toString() {
+		
+		if (this.ingredientMeasurementType == Measurement.QUANTITY) {
+			String ingredientString = String.valueOf(this.quantity) + " " + this.name;
+			if (this.quantity > 1) {
+				return ingredientString + "'s";
+			}
+			
+			return ingredientString;
+		}
+		
+		return String.valueOf(this.quantity) + this.ingredientMeasurementType.getAbbrev() + " of " + this.name;
+	}
 }

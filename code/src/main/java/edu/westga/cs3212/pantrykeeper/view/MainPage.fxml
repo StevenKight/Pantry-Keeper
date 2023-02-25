@@ -9,36 +9,64 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3212.pantrykeeper.controller.MainPageController">
+<AnchorPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3212.pantrykeeper.controller.MainPageController">
 	<children>
 		<Pane prefHeight="658.0" prefWidth="910.0">
 			<children>
-				<Button fx:id="logoutButton" layoutX="842.0" layoutY="14.0" mnemonicParsing="false" text="Logout" />
-				<Label fx:id="welcomeUserLabel" layoutX="404.0" layoutY="11.0" text="Welcome ,">
+				<Label fx:id="welcomeUserLabel" alignment="CENTER" layoutX="-1.0" layoutY="-1.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="910.0" text="Welcome ," textAlignment="CENTER">
 					<font>
 						<Font size="22.0" />
 					</font>
 				</Label>
+				<Button fx:id="logoutButton" layoutX="833.0" layoutY="14.0" mnemonicParsing="false" onAction="#logUserOut" text="Logout" />
 				<TabPane layoutY="48.0" prefHeight="614.0" prefWidth="910.0" tabClosingPolicy="UNAVAILABLE">
 					<tabs>
-						<Tab fx:id="recipesTab" text="Recipes">
-							<content>
-								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-							</content>
+						<Tab text="Recipes">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="welcomeUserLabel12" alignment="CENTER" layoutX="3.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="910.0" text="Recipes" textAlignment="CENTER">
+                                 <font>
+                                    <Font size="22.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="773.0" layoutY="14.0" mnemonicParsing="false" onAction="#addRecipeClicked" text="Add" />
+                              <Button fx:id="removeRecipe" layoutX="825.0" layoutY="14.0" mnemonicParsing="false" onAction="#removeRecipeClicked" text="Remove" />
+                           </children>
+                        </AnchorPane>
+                     </content>
 						</Tab>
-						<Tab fx:id="ingredientsTab" text="Ingredients">
+						<Tab text="Pantry">
 							<content>
 								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
 									<children>
-										<ListView fx:id="ingredientsListView" prefHeight="581.0" prefWidth="910.0" />
+                              <Label fx:id="welcomeUserLabel1" alignment="CENTER" layoutX="3.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="910.0" text="Pantry" textAlignment="CENTER">
+                                 <font>
+                                    <Font size="22.0" />
+                                 </font>
+                              </Label>
+                              <ListView fx:id="ingredientsListView" layoutX="1.0" layoutY="50.0" prefHeight="532.0" prefWidth="910.0" />
+                              <Button layoutX="773.0" layoutY="14.0" mnemonicParsing="false" onAction="#addIngredientClicked" text="Add" />
+                              <Button fx:id="removeIngredient" layoutX="825.0" layoutY="14.0" mnemonicParsing="false" onAction="#removeIngredientClicked" text="Remove" />
 									</children>
 								</AnchorPane>
 							</content>
 						</Tab>
-						<Tab fx:id="shoppingListTab" text="Shopping List">
-							<content>
-								<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-							</content>
+						<Tab text="Shopping List">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="welcomeUserLabel11" alignment="CENTER" layoutX="3.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="910.0" text="Shopping List" textAlignment="CENTER">
+                                 <font>
+                                    <Font size="22.0" />
+                                 </font>
+                              </Label>
+                              <ListView fx:id="shoppingListView" layoutX="1.0" layoutY="50.0" prefHeight="532.0" prefWidth="910.0" />
+                              <Button layoutX="773.0" layoutY="14.0" mnemonicParsing="false" onAction="#addShoppingItemClicked" text="Add" />
+                              <Button fx:id="removeShoppingItem" layoutX="825.0" layoutY="14.0" mnemonicParsing="false" onAction="#removeShoppingItemClicked" text="Remove" />
+                           </children>
+                        </AnchorPane>
+                     </content>
 						</Tab>
 					</tabs>
 				</TabPane>

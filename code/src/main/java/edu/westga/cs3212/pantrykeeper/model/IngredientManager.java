@@ -67,20 +67,11 @@ public class IngredientManager {
 			int quantity = (int) row[1];
 			String abbrev = (String) row[2];
 
-			Measurement measure = loadMeasurement(abbrev);
+			Measurement measure = Measurement.of(abbrev);
 
 			ingredients.add(new Ingredient(name, quantity, measure));
 		}
 
-	}
-
-	private static Measurement loadMeasurement(String abbrev) {
-		for (Measurement measure : Measurement.values()) {
-			if (measure.getAbbrev().equals(abbrev)) {
-				return measure;
-			}
-		}
-		return null;
 	}
 
 	/**
