@@ -45,11 +45,11 @@
 		<artifactId>sqlite-jdbc</artifactId>
 		<version>3.39.4.0</version>
 	</dependency>
-	<!-- SQL Builder -->
+	<!-- JeroMQ -->
 	<dependency>
-	    <groupId>com.healthmarketscience.sqlbuilder</groupId>
-	    <artifactId>sqlbuilder</artifactId>
-	    <version>3.0.1</version>
+		<groupId>org.zeromq</groupId>
+		<artifactId>jeromq</artifactId>
+		<version>0.3.1</version>
 	</dependency>
   	<!-- GSON -->
     <dependency>     

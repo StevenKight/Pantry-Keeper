@@ -1,7 +1,7 @@
 import json
 import zmq
 
-from requests import request_handler
+from request import request_handler
 
 
 def runServer():
