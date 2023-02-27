@@ -33,7 +33,7 @@ class TestLoadUser {
 	void testLoadInvalidMeasurementIngredients() throws SQLException {
 		ConnectionManager.alterDataSQL(this.invalidInsertQuery);
 		
-		assertThrows(NullPointerException.class, 
+		assertThrows(IllegalArgumentException.class, 
 				() -> IngredientManager.loadUser("Test"));
 	}
 
