@@ -5,7 +5,7 @@ import json
 
 DATABASE_CONNECTION = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '../../../..', 'server/sqlite/')) + "/PantryKeeper.db"
-SELECT_ALL_USERS = "SELECT * FROM Users";
+SELECT_ALL_USERS = "SELECT * FROM Users"
 SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?"
 SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?"
 INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?, ?)"
@@ -35,16 +35,15 @@ class DatabaseHandler:
             print(e)
             
     @staticmethod
-    def does_user_exist(conn, user) -> bool:
+    def does_user_exist(conn, username) -> bool:
         try:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
-            rows = db.execute("""SELECT * FROM Users""").fetchall()
+            rows = db.execute("""SELECT * FROM Users where username = (?)""", (username,)).fetchall()
 
-            for creds in rows:
-                if creds["username"] == user:
-                    return True
-            return False
+            if len(rows) == 0:
+                return False
+            return True
 
         except Error as e:
             print(e)

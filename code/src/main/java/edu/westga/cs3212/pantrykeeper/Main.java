@@ -2,14 +2,10 @@ package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
 import java.sql.SQLException;
-
-import java.util.ArrayList;
 import java.util.Scanner;
-import java.io.IOException;
 
 import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -25,19 +21,8 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
-
 	private static final String WINDOW_TITLE = "Pantry Keeper";
 	private static final String GUI_FXML = "view/CreateAccountPage.fxml";
-
-	/**
-	 * Main method for main class
-	 * 
-	 * @param args arguments for main method
-	 */
-	public static void main(String[] args) {
-		launch(args);
-	}
-
 
 	@Override
 	public void start(Stage primaryStage) {
@@ -49,7 +34,7 @@ public class Main extends Application {
 			primaryStage.setTitle(WINDOW_TITLE);
 			primaryStage.show();
 		} catch (IllegalStateException | IOException anException) {
-			 anException.printStackTrace();
+			anException.printStackTrace();
 		}
 	}
 

@@ -1,7 +1,8 @@
 import json
 import zmq
 
-from requests import request_handler
+
+from request import request_handler
 
 
 def runServer():
@@ -22,7 +23,11 @@ def runServer():
             auth = request_handler.AuthorizeRequest(json_message)
             socket.send_string(auth.format_response())
             print("Sent auth code")
-
+        if message["type"] == "checkuser":
+            print("Checking for user")
+            req = request_handler.CheckUserRequest(json_message)
+            socket.send_string(req.format_response())
+            print("Sent checkUser code")
         # if message["type"] == "getIngredients":
         #     ingredients = request_handler.IngredientsRequest(message)
         #     socket.send_string(ingredients.format_response)

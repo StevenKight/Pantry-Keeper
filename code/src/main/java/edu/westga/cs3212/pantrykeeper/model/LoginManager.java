@@ -76,14 +76,16 @@ public class LoginManager {
 	 * @return boolean true if exists, false if not
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
-
-		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER.replace("user", username);
-
-		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
-			return true;
-		}
-
-		return false;
+		
+		return ConnectionManager.checkIfUserExists(username);
+//
+//		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER.replace("user", username);
+//
+//		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
+//			return true;
+//		}
+//
+//		return false;
 	}
 
 	/**
