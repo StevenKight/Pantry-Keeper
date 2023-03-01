@@ -10,8 +10,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
-//TODO Implement in Sprint 2 (use fake database separate from server)
-
 class TestAuthorize {
 	
 	@ParameterizedTest

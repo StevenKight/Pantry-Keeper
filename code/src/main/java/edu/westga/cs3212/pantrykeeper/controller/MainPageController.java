@@ -103,12 +103,12 @@ public class MainPageController extends BaseController {
 	
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
-		// TODO Implement in Sprint 2
+		System.out.print("Not yet Implemented");
 	}
 	
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
-		// TODO Implement in Sprint 2
+		System.out.print("Not yet Implemented");
 	}
 	
 	@FXML
@@ -130,12 +130,12 @@ public class MainPageController extends BaseController {
 	
 	@FXML
 	void addShoppingItemClicked(ActionEvent event) throws IOException {
-		// TODO Implement in Sprint 3
+		System.out.print("Not yet Implemented");
 	}
 	
 	@FXML
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
-		// TODO Implement in Sprint 3
+		System.out.print("Not yet Implemented");
 	}
 
 }
