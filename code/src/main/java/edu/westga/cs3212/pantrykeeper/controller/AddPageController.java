@@ -43,7 +43,7 @@ public class AddPageController extends BaseController {
 	}
 
 	@FXML
-	private void addIngredient() throws IOException {
+	private void addIngredient() throws IOException, SQLException {
 
 		boolean validInputs = this.validateInput();
 

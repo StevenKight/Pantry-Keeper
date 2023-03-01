@@ -36,19 +36,15 @@ public class ConnectionManager {
 	 * 
 	 * @author Steven Kight
 	 * @version Spring 2023
+	 * @throws SQLException 
 	 * 
 	 */
-	private static Connection connectDatabase() {
+	private static Connection connectDatabase() throws SQLException {
 		String databaseFile = System.getProperty("user.dir") + "/server/sqlite/" + SQLConstants.DATABASE_DB;
 
 		Connection connection = null;
 
-		try {
-			connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
-		} catch (Exception exception) {
-			System.err.println(exception.getClass().getName() + ": " + exception.getMessage());
-			System.exit(0);
-		}
+		connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
 
 		return connection;
 	}
@@ -139,9 +135,6 @@ public class ConnectionManager {
 				PreparedStatement stmt = connection.prepareStatement(sql);) {
 			stmt.executeUpdate();
 			return true;
-		} catch (SQLiteException e) {
-			System.err.print(e);
-			return false;
 		}
 	}
 
@@ -175,10 +168,7 @@ public class ConnectionManager {
             case Types.INTEGER:
                 result = rs.getInt(columnNumber);
                 break;
-
-            case Types.DOUBLE:
-                result = rs.getDouble(columnNumber);
-                break;
+                
             default:
             	throw new SQLException("Unknown datatype.");
         }

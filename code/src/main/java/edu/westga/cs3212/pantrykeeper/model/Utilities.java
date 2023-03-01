@@ -27,7 +27,7 @@ public class Utilities {
 	}
 
 	/**
-	 * All SQL statements TODO use sql builder instead
+	 * All SQL statements
 	 * 
 	 * @author Gavin Coppola
 	 * @version Spring 2023

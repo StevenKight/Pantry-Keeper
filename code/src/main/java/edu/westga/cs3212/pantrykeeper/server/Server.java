@@ -22,13 +22,10 @@ public class Server extends Thread {
 		Context context = ZMQ.context(1);
 
 		// Socket to talk to server
-		System.out.println("Connecting to server");
-
 		Socket socket = context.socket(ZMQ.REQ);
 		socket.connect("tcp://127.0.0.1:5555");
 
 		socket.send(message);
-		System.out.println("Sending message");
 
 		return socket;
 	}
@@ -42,13 +39,10 @@ public class Server extends Thread {
 	public static String receiveRequest(Socket socket) {
 		String message = "";
 
-		System.out.println("Attempting to receive");
 		while (!Thread.currentThread().isInterrupted()) {
 			// Block until a message is received
 			byte[] reply = socket.recv(0);
-			System.out.println("Received");
 			message = new String(reply, ZMQ.CHARSET);
-			System.out.println(message);
 			break;
 		}
 		socket.close();

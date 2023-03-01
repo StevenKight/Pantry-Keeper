@@ -1,6 +1,7 @@
 package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
@@ -55,8 +56,9 @@ public class MainPageController extends BaseController {
 	
 	/**
 	 * Initializes the controller
+	 * @throws SQLException 
 	 */
-	public void initialize() {
+	public void initialize() throws SQLException {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
 		
@@ -101,12 +103,12 @@ public class MainPageController extends BaseController {
 	
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Recipe added");
+		// TODO Implement in Sprint 2
 	}
 	
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Recipe removed");
+		// TODO Implement in Sprint 2
 	}
 	
 	@FXML
@@ -115,7 +117,7 @@ public class MainPageController extends BaseController {
 	}
 	
 	@FXML
-	void removeIngredientClicked(ActionEvent event) throws IOException {
+	void removeIngredientClicked(ActionEvent event) throws IOException, SQLException {
 		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
 		
 		if (selected == null) {
@@ -128,12 +130,12 @@ public class MainPageController extends BaseController {
 	
 	@FXML
 	void addShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.println("Shopping item added");
+		// TODO Implement in Sprint 3
 	}
 	
 	@FXML
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.println("Shopping item removed");
+		// TODO Implement in Sprint 3
 	}
 
 }

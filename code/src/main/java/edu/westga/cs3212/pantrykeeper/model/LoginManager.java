@@ -62,7 +62,7 @@ public class LoginManager {
 		if (containsUsername(inputedUsername)) {
 			return false;
 		}
-
+		
 		ConnectionManager.alterDataSQL(account);
 		return true;
 	}
@@ -92,6 +92,8 @@ public class LoginManager {
 
 	/**
 	 * Logs the user out and removes all data.
+	 * 
+	 * @postcondition username = ""
 	 */
 	public static void loggout() {
 		username = "";

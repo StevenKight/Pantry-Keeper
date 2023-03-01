@@ -30,7 +30,7 @@ public class Ingredient {
 		if (name == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
-		if (name.isBlank() || name.isEmpty()) {
+		if (name.isBlank() | name.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_NAME);
 		}
 		if (quantity < 0) {
@@ -83,7 +83,7 @@ public class Ingredient {
 		if (name == null) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
-		if (name.isBlank() || name.isEmpty()) {
+		if (name.isBlank() | name.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_NAME);
 		}
 

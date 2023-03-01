@@ -1,4 +1,4 @@
-package edu.westga.cs33212.pantrykeeper.test.ingredient;
+package edu.westga.cs3212.pantrykeeper.test.ingredient;
 
 import static org.junit.jupiter.api.Assertions.*;
 
