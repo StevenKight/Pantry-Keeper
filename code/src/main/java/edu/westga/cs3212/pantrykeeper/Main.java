@@ -19,10 +19,6 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
-
-	private static final String WINDOW_TITLE = "Pantry Keeper";
-	private static final String GUI_FXML = "view/CreateAccountPage.fxml";
-
 	/**
 	 * Main method for main class
 	 * 
@@ -36,11 +32,10 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-
 			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
 			Scene scene = new Scene(root);
 			primaryStage.setScene(scene);
-			primaryStage.setTitle(WINDOW_TITLE);
+			primaryStage.setTitle(Utilities.AppConstants.WINDOW_TITLE);
 			primaryStage.show();
 		} catch (IllegalStateException | IOException anException) {
 			 anException.printStackTrace();

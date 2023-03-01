@@ -38,7 +38,7 @@ public class LoginController extends BaseController {
 	}
 
 	private boolean crossreferenceCredentials() throws SQLException {
-		return LoginManager.authorize(this.user.getText(), this.password.getText());
+		return LoginManager.authorizeUser(this.user.getText(), this.password.getText());
 	}
 
 	@FXML

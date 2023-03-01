@@ -1,4 +1,4 @@
-package edu.westga.cs33212.pantrykeeper.test.ingredientmanager;
+package edu.westga.cs3212.pantrykeeper.test.ingredientmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +33,7 @@ class TestLoadUser {
 	void testLoadInvalidMeasurementIngredients() throws SQLException {
 		ConnectionManager.alterDataSQL(this.invalidInsertQuery);
 		
-		assertThrows(NullPointerException.class, 
+		assertThrows(IllegalArgumentException.class, 
 				() -> IngredientManager.loadUser("Test"));
 	}
 

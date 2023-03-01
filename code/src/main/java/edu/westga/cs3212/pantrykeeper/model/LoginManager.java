@@ -33,7 +33,11 @@ public class LoginManager {
 		if (inputedUsername == null || inputedPassword == null) {
 			throw new IllegalArgumentException("Username and password cannot be null");
 		}
-		return ConnectionManager.authorize(inputedUsername, inputedPassword);
+		if (ConnectionManager.authorize(inputedUsername, inputedPassword)) {
+			username = inputedUsername;
+			return true;
+		}
+		return false;
 	}
 
 	/**
@@ -52,13 +56,13 @@ public class LoginManager {
 			return false;
 		}
 
-        String account = Utilities.SQLConstants.INSERT_USER;
-        account = String.format(account, inputedUsername, inputedPassword);
+		String account = Utilities.SQLConstants.INSERT_USER;
+		account = String.format(account, inputedUsername, inputedPassword);
 
 		if (containsUsername(inputedUsername)) {
 			return false;
 		}
-
+		
 		ConnectionManager.alterDataSQL(account);
 		return true;
 	}
@@ -76,8 +80,8 @@ public class LoginManager {
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
 
-        String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
-        check = String.format(check, username);
+		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
+		check = String.format(check, username);
 
 		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
 			return true;
@@ -88,6 +92,8 @@ public class LoginManager {
 
 	/**
 	 * Logs the user out and removes all data.
+	 * 
+	 * @postcondition username = ""
 	 */
 	public static void loggout() {
 		username = "";
