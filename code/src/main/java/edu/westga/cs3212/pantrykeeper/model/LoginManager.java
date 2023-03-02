@@ -60,8 +60,8 @@ public class LoginManager {
 			return false;
 		}
 
-		ConnectionManager.alterDataSQL(account);
-		return true;
+		return ConnectionManager.insertUser(inputedUsername, inputedPassword);
+		
 	}
 
 	/**
@@ -76,16 +76,8 @@ public class LoginManager {
 	 * @return boolean true if exists, false if not
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
-		
+
 		return ConnectionManager.checkIfUserExists(username);
-//
-//		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER.replace("user", username);
-//
-//		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
-//			return true;
-//		}
-//
-//		return false;
 	}
 
 	/**

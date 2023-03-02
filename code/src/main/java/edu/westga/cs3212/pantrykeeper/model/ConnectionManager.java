@@ -18,6 +18,7 @@ import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
 import edu.westga.cs3212.pantrykeeper.server.AuthorizationRequest;
+import edu.westga.cs3212.pantrykeeper.server.CreateUserRequest;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
 
@@ -84,6 +85,12 @@ public class ConnectionManager {
 		return false;
 	}
 
+	/**
+	 * Checks if user exists
+	 * 
+	 * @param username username of user
+	 * @return boolean true if exists false if not
+	 */
 	public static boolean checkIfUserExists(String username) {
 		HashMap<String, String> userData = new HashMap<String, String>();
 
@@ -94,6 +101,39 @@ public class ConnectionManager {
 		content.setType("checkuser");
 		content.setUser(username);
 		content.setPassword("");
+
+		Gson gson = new Gson();
+		String json = gson.toJson(content);
+
+		Socket socket = Server.sendRequest(json);
+		String returnMessage = Server.receiveRequest(socket);
+
+		Response response = gson.fromJson(returnMessage, Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
+			return true;
+		}
+		return false;
+
+	}
+
+	/**
+	 * Creates a user
+	 * 
+	 * @param username username of user
+	 * @param password password of user
+	 * @return boolean true if added false if not
+	 */
+	public static boolean insertUser(String username, String password) {
+		HashMap<String, String> userData = new HashMap<String, String>();
+
+		userData.put("username", username);
+		userData.put("password", password);
+
+		CreateUserRequest content = new CreateUserRequest();
+		content.setType("createuser");
+		content.setUser(username);
+		content.setPassword(password);
 
 		Gson gson = new Gson();
 		String json = gson.toJson(content);

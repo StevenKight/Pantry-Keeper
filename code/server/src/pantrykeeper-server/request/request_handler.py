@@ -63,6 +63,31 @@ class CheckUserRequest:
         print(responseDictionairy)
         return json.dumps(responseDictionairy)
 
+class AddUserRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+        self.password = data["password"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler().add_user(self.databaseConnection, self.username, self.password):
+            return RESPONSE_CODES["success"]
+        return RESPONSE_CODES["info_not_found"]
+
+    def format_response(self):
+        responseDictionairy = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        print(responseDictionairy)
+        return json.dumps(responseDictionairy)
 
 class IngredientsRequest:
     pass

@@ -33,7 +33,7 @@ class DatabaseHandler:
 
         except Error as e:
             print(e)
-            
+
     @staticmethod
     def does_user_exist(conn, username) -> bool:
         try:
@@ -91,3 +91,17 @@ class DatabaseHandler:
             return rows
         except Error as e:
             print(e)
+
+    @staticmethod
+    def add_user(conn, user, password):
+        try:
+            sql = """INSERT INTO Users(username, userPassword) VALUES (?, ?)"""
+            cur = conn.cursor()
+            cur.execute(sql, (user, password))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
