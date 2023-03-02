@@ -53,8 +53,8 @@ public class LoginManager {
 			return false;
 		}
 
-		String account = Utilities.SQLConstants.INSERT_USER.replace("user", inputedUsername).replace("password",
-				inputedPassword);
+//		String account = Utilities.SQLConstants.INSERT_USER.replace("user", inputedUsername).replace("password",
+//				inputedPassword);
 
 		if (containsUsername(inputedUsername)) {
 			return false;
