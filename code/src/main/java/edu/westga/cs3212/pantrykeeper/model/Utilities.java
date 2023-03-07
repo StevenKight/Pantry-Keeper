@@ -24,6 +24,12 @@ public class Utilities {
 		public static final String MAIN_GUI_FXML = "view/MainPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
 		public static final String ADD_GUI_FXML = "view/AddPage.fxml";
+
+		public static final String RECIPE_CONTROL_FXML = "../view/RecipeControl.fxml";
+		
+		public static final double RECIPE_ROW_HEIGHT = 300.0;
+		public static final double RECIPE_SPACING = 35.0;
+		public static final double RECIPES_PER_ROW = 3.0;
 	}
 
 	/**
