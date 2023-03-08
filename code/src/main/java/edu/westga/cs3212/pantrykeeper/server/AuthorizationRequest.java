@@ -14,7 +14,7 @@ public class AuthorizationRequest {
 
 	/**
 	 * Getter for Type
-	 * 
+	 *
 	 * @return String type
 	 */
 	public String getType() {
