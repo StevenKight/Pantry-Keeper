@@ -1,4 +1,4 @@
-package edu.westga.cs33212.pantrykeeper.test.ingredient;
+package edu.westga.cs3212.pantrykeeper.test.ingredient;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,7 +20,7 @@ class TestConstructor {
 
 	@Test
 	void testNullIngredientName() {
-		assertThrows(NullPointerException.class, () -> {
+		assertThrows(IllegalArgumentException.class, () -> {
 			new Ingredient(null, 2, Measurement.GRAM);
 		});
 	}
@@ -55,7 +55,7 @@ class TestConstructor {
 
 	@Test
 	void testNullIngredientMeasurementType() {
-		assertThrows(NullPointerException.class, () -> {
+		assertThrows(IllegalArgumentException.class, () -> {
 			new Ingredient("Oil", 2, null);
 		});
 	}

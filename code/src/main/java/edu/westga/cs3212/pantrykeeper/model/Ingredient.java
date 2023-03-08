@@ -24,20 +24,20 @@ public class Ingredient {
 	 * 
 	 * @param name           the name of the ingredient
 	 * @param quantity       the quantity of the ingredient in the pantry
-	 * @param ingredientType the type of the ingredient
+	 * @param ingredientMeasurementType the type of the ingredient
 	 */
 	public Ingredient(String name, int quantity, Measurement ingredientMeasurementType) {
-		if (name.equals(null)) {
-			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
+		if (name == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
-		if (name.isBlank() || name.isEmpty()) {
+		if (name.isBlank() | name.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_NAME);
 		}
 		if (quantity < 0) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.QUANTITY_BELOW_ZERO);
 		}
-		if (ingredientMeasurementType.equals(null)) {
-			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
+		if (ingredientMeasurementType == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
 		}
 		this.name = name;
 		this.quantity = quantity;
@@ -80,10 +80,10 @@ public class Ingredient {
 	 * @param name the name to set
 	 */
 	public void setName(String name) {
-		if (name.equals(null)) {
+		if (name == null) {
 			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_NAME);
 		}
-		if (name.isBlank() || name.isEmpty()) {
+		if (name.isBlank() | name.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_INGREDIENT_NAME);
 		}
 
@@ -115,9 +115,24 @@ public class Ingredient {
 	 * @param ingredientMeasurementType the ingredientMeasurementType to set
 	 */
 	public void setIngredientMeasurementType(Measurement ingredientMeasurementType) {
-		if (ingredientMeasurementType.equals(null)) {
-			throw new NullPointerException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
+		if (ingredientMeasurementType == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
 		}
 		this.ingredientMeasurementType = ingredientMeasurementType;
+	}
+	
+	@Override
+	public String toString() {
+		
+		if (this.ingredientMeasurementType == Measurement.QUANTITY) {
+			String ingredientString = String.valueOf(this.quantity) + " " + this.name;
+			if (this.quantity > 1) {
+				return ingredientString + "'s";
+			}
+			
+			return ingredientString;
+		}
+		
+		return String.valueOf(this.quantity) + this.ingredientMeasurementType.getAbbrev() + " of " + this.name;
 	}
 }

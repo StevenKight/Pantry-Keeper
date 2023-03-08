@@ -10,7 +10,10 @@ RESPONSE_CODES = {
     "server_error": 500,
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
 class AuthorizeRequest:
     def __init__(self, json_file):
         if json_file is None:
@@ -38,6 +41,7 @@ class AuthorizeRequest:
         return json.dumps(responseDictionairy)
 
 
+<<<<<<< HEAD
 class CheckUserRequest:
     def __init__(self, json_file):
         if json_file is None:
@@ -89,5 +93,7 @@ class AddUserRequest:
         print(responseDictionairy)
         return json.dumps(responseDictionairy)
 
+=======
+>>>>>>> main
 class IngredientsRequest:
     pass

@@ -1,0 +1,141 @@
+package edu.westga.cs3212.pantrykeeper.controller;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+import edu.westga.cs3212.pantrykeeper.model.Ingredient;
+import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
+import edu.westga.cs3212.pantrykeeper.model.LoginManager;
+import edu.westga.cs3212.pantrykeeper.model.Utilities;
+import javafx.beans.binding.Bindings;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.Tab;
+
+/**
+ * The controller to handle the main application page
+ * 
+ * @author Garrett Brenner
+ * @version Spring 2023
+ *
+ */
+public class MainPageController extends BaseController {
+
+	@FXML
+	private Button logoutButton;
+	
+	@FXML
+	private Button removeIngredient;
+	
+	@FXML
+	private Button removeRecipe;
+	
+	@FXML
+	private Button removeShoppingItem;
+
+	@FXML
+	private Label welcomeUserLabel;
+
+	@FXML
+	private Tab recipesTab;
+
+	@FXML
+	private Tab ingredientsTab;
+
+	@FXML
+	private ListView<Ingredient> ingredientsListView;
+	
+	@FXML
+	private ListView<Ingredient> shoppingListView;
+	
+	/**
+	 * Initializes the controller
+	 * @throws SQLException 
+	 */
+	public void initialize() throws SQLException {
+		String welcomeText = "Welcome " + LoginManager.getUsername();
+		this.welcomeUserLabel.setText(welcomeText);
+		
+		IngredientManager.loadUser(LoginManager.getUsername());
+		this.loadDisplay();
+		
+		this.setupButtonBindings();
+	}
+	
+	private void loadDisplay() {
+		this.clearDisplay();
+		
+		this.loadIngredients();
+	}
+
+	private void loadIngredients() {
+		ArrayList<Ingredient> userIngredients = IngredientManager.getIngredients();
+		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
+		this.ingredientsListView.setItems(items);
+	}
+	
+	private void clearDisplay() {
+		this.ingredientsListView.getItems().clear();
+		this.shoppingListView.getItems().clear();
+	}
+
+	private void setupButtonBindings() {
+		this.removeIngredient.disableProperty().bind(
+					Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
+		this.removeShoppingItem.disableProperty().bind(
+				Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
+	}
+	
+	@FXML
+	void logUserOut(ActionEvent event) throws IOException {
+		this.clearDisplay();
+		IngredientManager.clear();
+		LoginManager.loggout();
+		
+		this.changeScene(this.welcomeUserLabel, Utilities.AppConstants.LOGIN_FXML);
+	}
+	
+	@FXML
+	void addRecipeClicked(ActionEvent event) throws IOException {
+		System.out.print("Not yet Implemented");
+	}
+	
+	@FXML
+	void removeRecipeClicked(ActionEvent event) throws IOException {
+		System.out.print("Not yet Implemented");
+	}
+	
+	@FXML
+	void addIngredientClicked(ActionEvent event) throws IOException {
+		this.changeScene(this.welcomeUserLabel, Utilities.AppConstants.ADD_GUI_FXML);
+	}
+	
+	@FXML
+	void removeIngredientClicked(ActionEvent event) throws IOException, SQLException {
+		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
+		
+		if (selected == null) {
+			throw new NullPointerException("No ingredient selected");
+		}
+		
+		IngredientManager.removeIngredient(selected);
+		this.loadIngredients();
+	}
+	
+	@FXML
+	void addShoppingItemClicked(ActionEvent event) throws IOException {
+		System.out.print("Not yet Implemented");
+	}
+	
+	@FXML
+	void removeShoppingItemClicked(ActionEvent event) throws IOException {
+		System.out.print("Not yet Implemented");
+	}
+
+}

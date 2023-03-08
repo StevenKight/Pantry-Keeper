@@ -37,19 +37,15 @@ public class ConnectionManager {
 	 * 
 	 * @author Steven Kight
 	 * @version Spring 2023
+	 * @throws SQLException 
 	 * 
 	 */
-	private static Connection connectDatabase() {
+	private static Connection connectDatabase() throws SQLException {
 		String databaseFile = System.getProperty("user.dir") + "/server/sqlite/" + SQLConstants.DATABASE_DB;
 
 		Connection connection = null;
 
-		try {
-			connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
-		} catch (Exception exception) {
-			System.err.println(exception.getClass().getName() + ": " + exception.getMessage());
-			System.exit(0);
-		}
+		connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
 
 		return connection;
 	}
@@ -202,12 +198,12 @@ public class ConnectionManager {
 	 */
 	public static boolean alterDataSQL(String sql) throws SQLException {
 
-		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+	
+		try (Connection connection = connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(sql);) {
 			stmt.executeUpdate();
 			return true;
-		} catch (SQLiteException e) {
-			System.err.print(e);
-			return false;
+
 		}
 	}
 
@@ -233,6 +229,7 @@ public class ConnectionManager {
 		ResultSetMetaData rsmd = rs.getMetaData();
 		int type = rsmd.getColumnType(columnNumber);
 
+<<<<<<< HEAD
 		switch (type) {
 		case Types.CHAR:
 		case Types.VARCHAR:
@@ -243,6 +240,15 @@ public class ConnectionManager {
 		case Types.INTEGER:
 			result = rs.getInt(columnNumber);
 			break;
+=======
+            case Types.INTEGER:
+                result = rs.getInt(columnNumber);
+                break;
+                
+            default:
+            	throw new SQLException("Unknown datatype.");
+        }
+>>>>>>> main
 
 		case Types.DOUBLE:
 			result = rs.getDouble(columnNumber);

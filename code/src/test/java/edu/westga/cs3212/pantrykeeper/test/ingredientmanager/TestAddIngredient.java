@@ -1,6 +1,8 @@
-package edu.westga.cs33212.pantrykeeper.test.ingredientmanager;
+package edu.westga.cs3212.pantrykeeper.test.ingredientmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.sql.SQLException;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,9 +38,13 @@ class TestAddIngredient {
 		
 		Ingredient test = new Ingredient("Test", 3, Measurement.QUANTITY);
 		
-		assertTrue(IngredientManager.addIngredient(test));
-		assertEquals(1, IngredientManager.getIngredients().size());
-		assertEquals(test, IngredientManager.getIngredients().get(0));
+		try {
+			assertTrue(IngredientManager.addIngredient(test));
+			assertEquals(1, IngredientManager.getIngredients().size());
+			assertEquals(test, IngredientManager.getIngredients().get(0));
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
 	}
 	
 	@Test
@@ -46,11 +52,15 @@ class TestAddIngredient {
 		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
 		
-		assertTrue(IngredientManager.addIngredient(testOne));
-		assertTrue(IngredientManager.addIngredient(testTwo));
-		assertEquals(2, IngredientManager.getIngredients().size());
-		assertEquals(testOne, IngredientManager.getIngredients().get(0));
-		assertEquals(testTwo, IngredientManager.getIngredients().get(1));
+		try {
+			assertTrue(IngredientManager.addIngredient(testOne));
+			assertTrue(IngredientManager.addIngredient(testTwo));
+			assertEquals(2, IngredientManager.getIngredients().size());
+			assertEquals(testOne, IngredientManager.getIngredients().get(0));
+			assertEquals(testTwo, IngredientManager.getIngredients().get(1));
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
 	}
 	
 	@Test
@@ -60,15 +70,19 @@ class TestAddIngredient {
 		Ingredient testThree = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testFour = new Ingredient("Test", 3, Measurement.QUANTITY);
 		
-		assertTrue(IngredientManager.addIngredient(testOne));
-		assertTrue(IngredientManager.addIngredient(testTwo));
-		assertTrue(IngredientManager.addIngredient(testThree));
-		assertTrue(IngredientManager.addIngredient(testFour));
-		assertEquals(4, IngredientManager.getIngredients().size());
-		assertEquals(testOne, IngredientManager.getIngredients().get(0));
-		assertEquals(testTwo, IngredientManager.getIngredients().get(1));
-		assertEquals(testThree, IngredientManager.getIngredients().get(2));
-		assertEquals(testFour, IngredientManager.getIngredients().get(3));
+		try {
+			assertTrue(IngredientManager.addIngredient(testOne));
+			assertTrue(IngredientManager.addIngredient(testTwo));
+			assertTrue(IngredientManager.addIngredient(testThree));
+			assertTrue(IngredientManager.addIngredient(testFour));
+			assertEquals(4, IngredientManager.getIngredients().size());
+			assertEquals(testOne, IngredientManager.getIngredients().get(0));
+			assertEquals(testTwo, IngredientManager.getIngredients().get(1));
+			assertEquals(testThree, IngredientManager.getIngredients().get(2));
+			assertEquals(testFour, IngredientManager.getIngredients().get(3));
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
 	}
 
 }

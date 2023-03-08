@@ -1,0 +1,22 @@
+Create Account
+
+Context: None
+
+Primary Flow
+
+	1. User selects to create account.
+	2. User enters username and password.
+	3. User selects to create account with credentials.
+	4. System verifies username is not in use.
+	5. System adds account with specified credentials.
+	6. System goes back to login display.
+
+Alternative Flow(s)
+
+	Username already in use
+
+		A4.	System identifies username is already in use.
+		A5.	System prompts user to select a new username.
+		A6.	Return to step 2.
+
+
