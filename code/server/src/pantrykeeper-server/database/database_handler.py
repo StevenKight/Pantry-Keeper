@@ -63,17 +63,18 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def select_all_ingredients_for_user(conn, username, json_str=False):
+    def select_all_ingredients_for_user(conn, username):
         try:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
-            rows = db.execute("""SELECT * FROM Ingredients where username = (?)""", (username,)).fetchall()
+            rows = db.execute(
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?)""",
+                (username,)).fetchall()
             conn.commit()
             conn.close()
 
-            if json_str:
-                return json.dumps([dict(ix) for ix in rows])
-            return rows
+            return json.dumps([dict(ix) for ix in rows])
+
         except Error as e:
             print(e)
 

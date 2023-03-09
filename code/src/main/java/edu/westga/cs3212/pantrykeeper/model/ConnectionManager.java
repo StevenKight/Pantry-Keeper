@@ -37,7 +37,7 @@ public class ConnectionManager {
 	 * 
 	 * @author Steven Kight
 	 * @version Spring 2023
-	 * @throws SQLException 
+	 * @throws SQLException
 	 * 
 	 */
 	private static Connection connectDatabase() throws SQLException {
@@ -159,28 +159,28 @@ public class ConnectionManager {
 	 * @version Spring 2023
 	 * 
 	 */
-	public static ArrayList<Object[]> retreiveDataSQL(String sql) throws SQLException {
-
-		try (Connection connection = connectDatabase()) {
-
-			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(sql);
-
-			int columnCount = rs.getMetaData().getColumnCount();
-			ArrayList<Object[]> rows = new ArrayList<Object[]>();
-
-			while (rs.next()) {
-				Object[] row = new Object[columnCount];
-				for (int i = 1; i <= columnCount; i++) {
-					row[i - 1] = getColumn(i, rs);
-				}
-
-				rows.add(row);
-			}
-
-			return rows;
-		}
-	}
+//	public static ArrayList<Object[]> retreiveDataSQL(String sql) throws SQLException {
+//
+//		try (Connection connection = connectDatabase()) {
+//
+//			Statement stmt = connection.createStatement();
+//			ResultSet rs = stmt.executeQuery(sql);
+//
+//			int columnCount = rs.getMetaData().getColumnCount();
+//			ArrayList<Object[]> rows = new ArrayList<Object[]>();
+//
+//			while (rs.next()) {
+//				Object[] row = new Object[columnCount];
+//				for (int i = 1; i <= columnCount; i++) {
+//					row[i - 1] = getColumn(i, rs);
+//				}
+//
+//				rows.add(row);
+//			}
+//
+//			return rows;
+//		}
+//	}
 
 	/**
 	 * Executes an SQL statement that inserts, deletes, or alters data on the
@@ -198,9 +198,7 @@ public class ConnectionManager {
 	 */
 	public static boolean alterDataSQL(String sql) throws SQLException {
 
-	
-		try (Connection connection = connectDatabase();
-				PreparedStatement stmt = connection.prepareStatement(sql);) {
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 			stmt.executeUpdate();
 			return true;
 
@@ -223,39 +221,39 @@ public class ConnectionManager {
 	 * @version Spring 2023
 	 * 
 	 */
-	private static Object getColumn(int columnNumber, ResultSet rs) throws SQLException {
-		Object result = null;
-
-		ResultSetMetaData rsmd = rs.getMetaData();
-		int type = rsmd.getColumnType(columnNumber);
-
-<<<<<<< HEAD
-		switch (type) {
-		case Types.CHAR:
-		case Types.VARCHAR:
-		case Types.LONGVARCHAR:
-			result = rs.getString(columnNumber);
-			break;
-
-		case Types.INTEGER:
-			result = rs.getInt(columnNumber);
-			break;
-=======
-            case Types.INTEGER:
-                result = rs.getInt(columnNumber);
-                break;
-                
-            default:
-            	throw new SQLException("Unknown datatype.");
-        }
->>>>>>> main
-
-		case Types.DOUBLE:
-			result = rs.getDouble(columnNumber);
-			break;
-		}
-
-		return result;
-	}
+//	private static Object getColumn(int columnNumber, ResultSet rs) throws SQLException {
+//		Object result = null;
+//
+//		ResultSetMetaData rsmd = rs.getMetaData();
+//		int type = rsmd.getColumnType(columnNumber);
+//
+//
+//		switch (type) {
+//		case Types.CHAR:
+//		case Types.VARCHAR:
+//		case Types.LONGVARCHAR:
+//			result = rs.getString(columnNumber);
+//			break;
+//
+//		case Types.INTEGER:
+//			result = rs.getInt(columnNumber);
+//			break;
+//
+//            case Types.INTEGER:
+//                result = rs.getInt(columnNumber);
+//                break;
+//                
+//            default:
+//            	throw new SQLException("Unknown datatype.");
+//        }
+//
+//
+//		case Types.DOUBLE:
+//			result = rs.getDouble(columnNumber);
+//			break;
+//		}
+//
+//	return result;
+//}
 
 }
