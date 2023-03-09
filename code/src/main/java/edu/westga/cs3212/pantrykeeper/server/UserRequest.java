@@ -7,28 +7,27 @@ package edu.westga.cs3212.pantrykeeper.server;
  * @version Spring 2023
  *
  */
-public class CreateUserRequest {
-	private String type;
+public class UserRequest extends Request {
 	private String username;
 	private String password;
-
-	/**
-	 * Getter for Type
-	 *
-	 * @return String type
-	 */
-	public String getType() {
-		return this.type;
-	}
-
-	/**
-	 * Setter for type
-	 * 
-	 * @param type type to set
-	 */
-	public void setType(String type) {
-		this.type = type;
-	}
+//
+//	/**
+//	 * Getter for Type
+//	 *
+//	 * @return String type
+//	 */
+//	public String getType() {
+//		return this.type;
+//	}
+//
+//	/**
+//	 * Setter for type
+//	 * 
+//	 * @param type type to set
+//	 */
+//	public void setType(String type) {
+//		this.type = type;
+//	}
 
 	/**
 	 * Getter for content
