@@ -55,16 +55,21 @@ public class LoginManager {
 		if (inputedUsername.isBlank() || inputedPassword.isBlank()) {
 			return false;
 		}
+//
+//		String account = Utilities.SQLConstants.INSERT_USER;
+//		account = String.format(account, inputedUsername, inputedPassword);
 
-		String account = Utilities.SQLConstants.INSERT_USER;
-		account = String.format(account, inputedUsername, inputedPassword);
 
 		if (containsUsername(inputedUsername)) {
 			return false;
 		}
+
+
+		return ConnectionManager.insertUser(inputedUsername, inputedPassword);
 		
-		ConnectionManager.alterDataSQL(account);
-		return true;
+//
+//		ConnectionManager.alterDataSQL(account);
+//		return true;
 	}
 
 	/**
@@ -79,15 +84,7 @@ public class LoginManager {
 	 * @return boolean true if exists, false if not
 	 */
 	public static boolean containsUsername(String username) throws SQLException {
-
-		String check = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
-		check = String.format(check, username);
-
-		if (!ConnectionManager.retreiveDataSQL(check).isEmpty()) {
-			return true;
-		}
-
-		return false;
+		return ConnectionManager.checkIfUserExists(username);
 	}
 
 	/**

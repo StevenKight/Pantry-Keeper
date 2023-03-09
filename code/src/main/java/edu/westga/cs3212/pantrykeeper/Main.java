@@ -1,9 +1,7 @@
 package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
-
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -38,7 +36,7 @@ public class Main extends Application {
 			primaryStage.setTitle(Utilities.AppConstants.WINDOW_TITLE);
 			primaryStage.show();
 		} catch (IllegalStateException | IOException anException) {
-			 anException.printStackTrace();
+			anException.printStackTrace();
 		}
 	}
 }
