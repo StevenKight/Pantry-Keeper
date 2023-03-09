@@ -3,6 +3,16 @@ package edu.westga.cs3212.pantrykeeper.model;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import org.zeromq.ZMQ.Socket;
+
+import com.google.gson.Gson;
+
+import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
+import edu.westga.cs3212.pantrykeeper.server.Request;
+import edu.westga.cs3212.pantrykeeper.server.Response;
+import edu.westga.cs3212.pantrykeeper.server.Server;
+import edu.westga.cs3212.pantrykeeper.server.UserRequest;
+
 /**
  * Class to define storage of ingredients for a logged in user.
  * 
@@ -38,26 +48,48 @@ public class IngredientManager {
 	 * 
 	 * @param loadUser The username of the user to load.
 	 * @return The list of ingredients for the user.
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static ArrayList<Ingredient> loadUser(String loadUser) throws SQLException {
 		username = loadUser;
+		ingredients = new ArrayList<Ingredient>();
 		loadAllIngredients();
 
 		return ingredients;
 	}
 
-	private static void loadAllIngredients() throws SQLException {
-		String query = String.format(Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER, username);
+	private static boolean loadAllIngredients() throws SQLException {
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.GET_INGREDIENTS);
+		content.setUser(username);
+		
+		Gson gson = new Gson();
 
-		ingredients = new ArrayList<Ingredient>();
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
-		ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
-		formatIngredients(rows);
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
+			formatIngredients(response);
+			return true;
+		}
+		return false;
+
+//		ingredients = new ArrayList<Ingredient>();
+//
+//		ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
+//		formatIngredients(rows);
+	}
+
+	private static String createJson(Request request, Gson gson) {
+		String json = gson.toJson(request);
+
+		return json;
+
 	}
 
 	private static void formatIngredients(ArrayList<Object[]> rows) {
 
+		
+		
 		for (Object[] row : rows) {
 			String name = (String) row[0];
 			int quantity = (int) row[1];
@@ -70,6 +102,13 @@ public class IngredientManager {
 
 	}
 
+	private static String sendAndRecieve(String json) {
+		Socket socket = Server.sendRequest(json);
+		String returnMessage = Server.receiveRequest(socket);
+
+		return returnMessage;
+	}
+
 	/**
 	 * Adds a new ingredient to the user.
 	 * 
@@ -79,7 +118,7 @@ public class IngredientManager {
 	 * @param newIngredient The ingredient to add for the user.
 	 * @return true (as specified by {@link java.util.Collection#add()
 	 *         Collection.add})
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static boolean addIngredient(Ingredient newIngredient) throws SQLException {
 
@@ -103,7 +142,7 @@ public class IngredientManager {
 	 * 
 	 * @param removeIngredient The ingredient to remove for the user.
 	 * @return true if this list contained the specified element
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static boolean removeIngredient(Ingredient removeIngredient) throws SQLException {
 

@@ -69,6 +69,20 @@ public class Utilities {
 	}
 
 	/**
+	 * All response codes
+	 * 
+	 * @author Gavin Coppola
+	 * @version Spring 2023
+	 */
+
+	public static final class RequestTypes {
+		public static final String AUTHORIZE = "authorize";
+		public static final String CHECK_USER = "checkuser";
+		public static final String CREATE_USER = "createuser";
+		public static final String GET_INGREDIENTS = "getingredients";
+
+	}
+	/**
 	 * All Error Messages
 	 * 
 	 * @author Gavin Coppola

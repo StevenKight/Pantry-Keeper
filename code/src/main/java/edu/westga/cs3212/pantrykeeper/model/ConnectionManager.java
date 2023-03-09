@@ -57,7 +57,7 @@ public class ConnectionManager {
 //		credentials.put("password", password);
 
 		UserRequest content = new UserRequest();
-		content.setType("authorize");
+		content.setType(Utilities.RequestTypes.AUTHORIZE);
 		content.setUser(user);
 		content.setPassword(password);
 
@@ -96,7 +96,7 @@ public class ConnectionManager {
 //		userData.put("password", "");
 
 		UserRequest content = new UserRequest();
-		content.setType("checkuser");
+		content.setType(Utilities.RequestTypes.CHECK_USER);
 		content.setUser(username);
 		content.setPassword("");
 
@@ -129,7 +129,7 @@ public class ConnectionManager {
 //		userData.put("password", password);
 
 		UserRequest content = new UserRequest();
-		content.setType("createuser");
+		content.setType(Utilities.RequestTypes.CREATE_USER);
 		content.setUser(username);
 		content.setPassword(password);
 
