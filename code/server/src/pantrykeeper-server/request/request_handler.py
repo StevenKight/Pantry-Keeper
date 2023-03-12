@@ -101,22 +101,14 @@ class GetIngredientsRequest:
             raise Exception("JSON data does not have required information")
         self.username = data["username"]
 
-    def test_db(self):
+    def _process_request(self):
         return database_handler.DatabaseHandler().select_all_ingredients_for_user(self.databaseConnection,
                                                                                   self.username)
 
-    def _process_request(self):
-        if database_handler.DatabaseHandler().select_all_ingredients_for_user(self.databaseConnection,
-                                                                              self.username):
-            return RESPONSE_CODES["success"]
-        return RESPONSE_CODES["info_not_found"]
-
     def format_response(self):
-        responseDictionairy = {
-            "code": f"{self._process_request()}",
-            "content": {
-                "none": "none",
-            },
+        response_dictionary = {
+            "code": f"{RESPONSE_CODES['success']}",
+            "content": self._process_request(),
         }
-        print(responseDictionairy)
-        return json.dumps(responseDictionairy)
+        return json.dumps(response_dictionary)
+

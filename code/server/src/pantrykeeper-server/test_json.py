@@ -2,7 +2,7 @@ import json
 
 dictionary = {
     "type": "getingredients",
-    "username": "Gavin",
+    "username": "t",
 }
 
 json_string = json.dumps(dictionary)

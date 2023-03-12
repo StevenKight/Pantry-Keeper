@@ -31,9 +31,10 @@ def runServer():
             print("Adding user")
             req = request_handler.AddUserRequest(json_message)
             socket.send_string(req.format_response())
-        # if message["type"] == "getIngredients":
-        #     ingredients = request_handler.IngredientsRequest(message)
-        #     socket.send_string(ingredients.format_response)
+        if message["type"] == "getingredients":
+            print("Getting ingredients")
+            ingredients = request_handler.GetIngredientsRequest(json_message)
+            socket.send_string(ingredients.format_response())
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ def main():
     print("main - waiting for server to start")
 
     # rh = request_handler.GetIngredientsRequest(json_string)
-    # pprint.pprint(rh.test())
+    # pprint.pprint(rh.format_response())
 
 if __name__ == "__main__":
     main()

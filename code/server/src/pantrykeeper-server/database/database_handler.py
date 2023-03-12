@@ -73,7 +73,7 @@ class DatabaseHandler:
             conn.commit()
             conn.close()
 
-            return json.dumps([dict(ix) for ix in rows])
+            return [dict(ix) for ix in rows]
 
         except Error as e:
             print(e)

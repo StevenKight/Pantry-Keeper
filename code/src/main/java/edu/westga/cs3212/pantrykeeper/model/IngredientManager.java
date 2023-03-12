@@ -8,6 +8,7 @@ import org.zeromq.ZMQ.Socket;
 import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
+import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
 import edu.westga.cs3212.pantrykeeper.server.Request;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
@@ -58,25 +59,17 @@ public class IngredientManager {
 		return ingredients;
 	}
 
-	private static boolean loadAllIngredients() throws SQLException {
+	private static void loadAllIngredients() throws SQLException {
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.GET_INGREDIENTS);
 		content.setUser(username);
-		
+
 		Gson gson = new Gson();
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+				IngredientResponse.class);
 
-		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
-			formatIngredients(response);
-			return true;
-		}
-		return false;
-
-//		ingredients = new ArrayList<Ingredient>();
-//
-//		ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
-//		formatIngredients(rows);
+		formatIngredients(response);
 	}
 
 	private static String createJson(Request request, Gson gson) {
@@ -86,26 +79,17 @@ public class IngredientManager {
 
 	}
 
-	private static void formatIngredients(ArrayList<Object[]> rows) {
-
-		
-		
-		for (Object[] row : rows) {
-			String name = (String) row[0];
-			int quantity = (int) row[1];
-			String abbrev = (String) row[2];
-
-			Measurement measure = Measurement.of(abbrev);
-
-			ingredients.add(new Ingredient(name, quantity, measure));
-		}
-
+	private static void formatIngredients(IngredientResponse ingredientResponse) {
+		ingredients.addAll(ingredientResponse.getIngredients());
 	}
 
 	private static String sendAndRecieve(String json) {
+		System.out.println("Sending");
 		Socket socket = Server.sendRequest(json);
+		System.out.println("Receiving");
 		String returnMessage = Server.receiveRequest(socket);
 
+		System.out.println(returnMessage);
 		return returnMessage;
 	}
 
