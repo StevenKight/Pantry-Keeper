@@ -42,6 +42,8 @@ public class IngredientManager {
 	 */
 	public static ArrayList<Ingredient> loadUser(String loadUser) throws SQLException {
 		username = loadUser;
+		ingredients = new ArrayList<Ingredient>();
+
 		loadAllIngredients();
 
 		return ingredients;
@@ -49,8 +51,6 @@ public class IngredientManager {
 
 	private static void loadAllIngredients() throws SQLException {
 		String query = String.format(Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER, username);
-
-		ingredients = new ArrayList<Ingredient>();
 
 		ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
 		formatIngredients(rows);
