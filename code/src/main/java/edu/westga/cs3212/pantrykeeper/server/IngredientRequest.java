@@ -1,5 +1,7 @@
 package edu.westga.cs3212.pantrykeeper.server;
 
+import edu.westga.cs3212.pantrykeeper.model.Ingredient;
+
 /**
  * Request for ingredients
  * 
@@ -10,6 +12,7 @@ package edu.westga.cs3212.pantrykeeper.server;
 
 public class IngredientRequest extends Request {
 	private String username;
+	private Ingredient ingredient;
 
 	/**
 	 * Getter for content
@@ -27,5 +30,23 @@ public class IngredientRequest extends Request {
 	 */
 	public void setUser(String user) {
 		this.username = user;
+	}
+
+	/**
+	 * Getter for ingredient
+	 * 
+	 * @return the ingredient
+	 */
+	public Ingredient getIngredient() {
+		return this.ingredient;
+	}
+
+	/**
+	 * Setter for ingredient
+	 * 
+	 * @param ingredient the ingredient to set
+	 */
+	public void setIngredient(Ingredient ingredient) {
+		this.ingredient = ingredient;
 	}
 }

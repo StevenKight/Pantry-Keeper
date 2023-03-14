@@ -12,7 +12,6 @@ import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
 import edu.westga.cs3212.pantrykeeper.server.Request;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
-import edu.westga.cs3212.pantrykeeper.server.UserRequest;
 
 /**
  * Class to define storage of ingredients for a logged in user.
@@ -110,12 +109,46 @@ public class IngredientManager {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
 
-		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_USER;
-		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
-				newIngredient.getIngredientMeasurementType().getAbbrev(), username);
+		if (doesIngredientExist(newIngredient)) {
+			return false;
+		}
 
-		ConnectionManager.alterDataSQL(query);
-		return ingredients.add(newIngredient);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.ADD_INGREDIENT);
+		content.setUser(username);
+		content.setIngredient(newIngredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
+			loadAllIngredients();
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Checks if an item exists in the database
+	 * 
+	 * @param ingredient the ingredient to check
+	 * @return boolean true if it exists false if not
+	 */
+	public static boolean doesIngredientExist(Ingredient ingredient) {
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.CHECK_INGREDIENT);
+		content.setUser(username);
+		content.setIngredient(ingredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS) {
+			return true;
+		}
+		return false;
 	}
 
 	/**

@@ -4,13 +4,13 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.HashMap;
 
 import org.zeromq.ZMQ.Socket;
 
 import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
+import edu.westga.cs3212.pantrykeeper.server.Request;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
 import edu.westga.cs3212.pantrykeeper.server.UserRequest;
@@ -51,24 +51,14 @@ public class ConnectionManager {
 	 * @return boolean true if authorized false if not
 	 */
 	public static boolean authorize(String user, String password) {
-
-//		HashMap<String, String> credentials = new HashMap<String, String>();
-//		credentials.put("username", user);
-//		credentials.put("password", password);
-
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.AUTHORIZE);
 		content.setUser(user);
 		content.setPassword(password);
 
 		Gson gson = new Gson();
-		String json = gson.toJson(content);
 
-//		Socket socket = Server.sendRequest(json);
-//		String returnMessage = Server.receiveRequest(socket);
-		
-		
-		Response response = gson.fromJson(sendAndRecieve(json), Response.class);
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
 		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.AUTHORIZED) {
 			return true;
@@ -90,10 +80,6 @@ public class ConnectionManager {
 	 * @return boolean true if exists false if not
 	 */
 	public static boolean checkIfUserExists(String username) {
-//		HashMap<String, String> userData = new HashMap<String, String>();
-//
-//		userData.put("username", username);
-//		userData.put("password", "");
 
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CHECK_USER);
@@ -101,12 +87,8 @@ public class ConnectionManager {
 		content.setPassword("");
 
 		Gson gson = new Gson();
-		String json = gson.toJson(content);
-//
-//		Socket socket = Server.sendRequest(json);
-//		String returnMessage = Server.receiveRequest(socket);
 
-		Response response = gson.fromJson(sendAndRecieve(json), Response.class);
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
 		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
 			return true;
@@ -123,28 +105,26 @@ public class ConnectionManager {
 	 * @return boolean true if added false if not
 	 */
 	public static boolean insertUser(String username, String password) {
-//		HashMap<String, String> userData = new HashMap<String, String>();
-//
-//		userData.put("username", username);
-//		userData.put("password", password);
-
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CREATE_USER);
 		content.setUser(username);
 		content.setPassword(password);
 
 		Gson gson = new Gson();
-		String json = gson.toJson(content);
-//
-//		Socket socket = Server.sendRequest(json);
-//		String returnMessage = Server.receiveRequest(socket);
 
-		Response response = gson.fromJson(sendAndRecieve(json), Response.class);
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
 		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
 			return true;
 		}
 		return false;
+
+	}
+
+	private static String createJson(Request request, Gson gson) {
+		String json = gson.toJson(request);
+
+		return json;
 
 	}
 

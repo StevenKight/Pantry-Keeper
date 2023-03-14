@@ -4,7 +4,7 @@ import zmq
 from request import request_handler
 
 
-def runServer():
+def run_server():
     context = zmq.Context()
     socket = context.socket(zmq.REP)
     socket.bind("tcp://127.0.0.1:5555")
@@ -21,12 +21,10 @@ def runServer():
             print("Processing Authentication")
             auth = request_handler.AuthorizeRequest(json_message)
             socket.send_string(auth.format_response())
-            print("Sent auth code")
         if message["type"] == "checkuser":
             print("Checking for user")
             req = request_handler.CheckUserRequest(json_message)
             socket.send_string(req.format_response())
-            print("Sent checkUser code")
         if message["type"] == "createuser":
             print("Adding user")
             req = request_handler.AddUserRequest(json_message)
@@ -35,7 +33,15 @@ def runServer():
             print("Getting ingredients")
             ingredients = request_handler.GetIngredientsRequest(json_message)
             socket.send_string(ingredients.format_response())
+        if message["type"] == "addingredient":
+            print("Adding ingredient")
+            ingredient = request_handler.AddIngredientRequest(json_message)
+            socket.send_string(ingredient.format_response())
+        if message["type"] == "checkingredient":
+            print("Checking for ingredient")
+            ingredient = request_handler.CheckIngredientRequest(json_message)
+            socket.send_string(ingredient.format_response())
 
 
 if __name__ == "__main__":
-    runServer()
+    run_server()

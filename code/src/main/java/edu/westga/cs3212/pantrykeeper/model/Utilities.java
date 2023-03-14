@@ -62,6 +62,8 @@ public class Utilities {
 	public static final class ResponseCodes {
 		public static final int AUTHORIZED = 200;
 		public static final int SUCCESS = 201;
+		public static final int EXISTS = 300;
+		public static final int FAILURE = 400;
 		public static final int UNAUTHORIZED = 401;
 		public static final int INFO_NOT_FOUND = 404;
 		public static final int SERVER_ERROR = 500;
@@ -80,8 +82,11 @@ public class Utilities {
 		public static final String CHECK_USER = "checkuser";
 		public static final String CREATE_USER = "createuser";
 		public static final String GET_INGREDIENTS = "getingredients";
+		public static final String ADD_INGREDIENT = "addingredient";
+		public static final String CHECK_INGREDIENT = "checkingredient";
 
 	}
+
 	/**
 	 * All Error Messages
 	 * 
