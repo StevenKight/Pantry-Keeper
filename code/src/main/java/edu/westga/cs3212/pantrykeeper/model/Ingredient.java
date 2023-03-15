@@ -15,8 +15,11 @@ public class Ingredient {
 	private String name;
 	@SerializedName("quantity")
 	private int quantity;
-	@SerializedName("ingredientType")
+	
 	private Measurement ingredientMeasurementType;
+	
+	@SerializedName("ingredientType")
+	private String ingredientMeasurementString;
 
 	/**
 	 * Constructor to define a new ingredient object
@@ -47,6 +50,7 @@ public class Ingredient {
 		this.name = name;
 		this.quantity = quantity;
 		this.ingredientMeasurementType = ingredientMeasurementType;
+		this.ingredientMeasurementString = ingredientMeasurementType.getAbbrev();
 	}
 
 	/**
@@ -124,6 +128,22 @@ public class Ingredient {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MESUMENT_TYPE);
 		}
 		this.ingredientMeasurementType = ingredientMeasurementType;
+	}
+	
+	/**
+	 * Updates the measurement type after serialize.
+	 * 
+	 * @precondition none
+	 * @postcondition this.ingredientMeasurementType == Measurement 
+	 * 					if Measurement.getAbbrev() == ingredientMeasurementString
+	 * 
+	 */
+	public void updateIngredientMeasurementType() {
+		for (Measurement measure : Measurement.values()) {
+			if (measure.getAbbrev().equals(this.ingredientMeasurementString)) {
+				this.ingredientMeasurementType = measure;
+			}
+		}
 	}
 
 	@Override

@@ -2,6 +2,7 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.zeromq.ZMQ.Socket;
 
@@ -79,7 +80,14 @@ public class IngredientManager {
 	}
 
 	private static void formatIngredients(IngredientResponse ingredientResponse) {
-		ingredients.addAll(ingredientResponse.getIngredients());
+		
+		List<Ingredient> ingredientsResponse = ingredientResponse.getIngredients();
+		
+		for (Ingredient curr : ingredientsResponse) {
+			curr.updateIngredientMeasurementType();
+		}
+		
+		ingredients.addAll(ingredientsResponse);
 	}
 
 	private static String sendAndRecieve(String json) {
@@ -170,16 +178,8 @@ public class IngredientManager {
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
 		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
 				removeIngredient.getIngredientMeasurementType().getAbbrev(), username);
-
-		ConnectionManager.alterDataSQL(query);
-		resetSequencing();
-		return ingredients.remove(removeIngredient);
-	}
-
-	private static void resetSequencing() throws SQLException {
-		String query = Utilities.SQLConstants.RESET_INGREDIENTS_SEQUENCE;
-
-		ConnectionManager.alterDataSQL(query);
+		
+		return ConnectionManager.alterDataSQL(query);
 	}
 
 }
