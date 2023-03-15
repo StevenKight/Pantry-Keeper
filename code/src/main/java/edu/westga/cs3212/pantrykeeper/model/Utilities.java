@@ -91,5 +91,9 @@ public class Utilities {
 		public static final String BLANK_OR_EMPTY_INGREDIENT_NAME = "Ingredient name cannot be empty or blank";
 		public static final String QUANTITY_BELOW_ZERO = "Ingredient quantity cannot be below zero.";
 		public static final String NULL_INGREDIENT_MESUMENT_TYPE = "Ingredient type cannot be null.";
+		public static final String NULL_RECIPE_NAME = "Recipe name cannot be null.";
+		public static final String BLANK_OR_EMPTY_RECIPE_NAME = "Recipe name cannot be empty.";
+		public static final String NULL_RECIPE_DESCRIPTION = "Recipe description cannot be null.";
+		public static final String NULL_RECIPE_STEPS = "Recipe steps cannot be null.";
 	}
 }
