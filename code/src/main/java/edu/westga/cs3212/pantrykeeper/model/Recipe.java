@@ -15,12 +15,15 @@ public class Recipe {
 	private ArrayList<String> recipeSteps;
 
 	/**
-	 * Creates a new recipe
+	 * Creates a new recipe object
 	 * 
-	 * @param recipeName
-	 * @param recipeDesc
-	 * @param recipeHours
-	 * @param recipeMins
+	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty() && recipeDesc != null
+	 * @postconditions none
+	 * 
+	 * @param recipeName the name of the recipe
+	 * @param recipeDesc the description of the recipe
+	 * @param recipeHours the hours it takes to make the recipe
+	 * @param recipeMins the minutes it takes to make the recipe
 	 */
 	public Recipe(String recipeName, String recipeDesc, String recipeHours, String recipeMins) {
 		if (recipeName == null) {
@@ -52,6 +55,9 @@ public class Recipe {
 	/**
 	 * Sets the recipe name.
 	 * 
+	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty()
+	 * @postconditions none
+	 * 
 	 * @param recipeName the recipeName to set
 	 */
 	public void setRecipeName(String recipeName) {
@@ -75,6 +81,9 @@ public class Recipe {
 
 	/**
 	 * Sets the recipeDescription.
+	 * 
+	 * @preconditions recipeDescription !- null
+	 * @postconditions none
 	 * 
 	 * @param recipeDescription the recipeDescription to set
 	 */
@@ -103,9 +112,9 @@ public class Recipe {
 	public void setRecipeTotalTime(String recipeHours, String recipeMins) {
 		if (recipeHours != null && recipeMins != null) {
 			this.recipeTotalTime = recipeHours + ":" + recipeMins;
-		} else if (recipeHours == null) {
+		} else if (recipeHours == null && recipeMins != null) {
 			this.recipeTotalTime = "00:" + recipeMins;
-		} else if (recipeMins == null) {
+		} else if (recipeMins == null && recipeHours != null) {
 			this.recipeTotalTime = recipeHours + ":00";
 		} else {
 			this.recipeTotalTime = "00:00";
