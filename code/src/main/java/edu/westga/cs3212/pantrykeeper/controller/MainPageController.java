@@ -17,6 +17,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Tab;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 /**
  * The controller to handle the main application page
@@ -41,6 +43,9 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private Label welcomeUserLabel;
+	
+	@FXML
+	private VBox recipeDisplayBox;
 
 	@FXML
 	private Tab recipesTab;
@@ -66,6 +71,39 @@ public class MainPageController extends BaseController {
 		this.loadDisplay();
 		
 		this.setupButtonBindings();
+		
+		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
+		recipes.add(new RecipeControl("Cake", "blue"));
+		recipes.add(new RecipeControl("Rolls", "red"));
+		recipes.add(new RecipeControl("Mashed Potatoes", "green"));
+		recipes.add(new RecipeControl("Cupcakes", "green"));
+		recipes.add(new RecipeControl("Tacos", "blue"));
+		
+		this.displayRecipes(recipes);
+	}
+
+	private void displayRecipes(ArrayList<RecipeControl> recipes) {
+		double vboxWidth = this.recipeDisplayBox.getWidth();
+		
+		int numberRows = (int)Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
+		
+		int recipeIndex = 0;
+		for (int i = 0; i < numberRows; i++) {
+			HBox row = new HBox(Utilities.AppConstants.RECIPE_SPACING);
+			row.setMinSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
+			row.setMaxSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
+			row.setPrefSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
+			
+			for (int j = 0; j <  Utilities.AppConstants.RECIPES_PER_ROW; j++) {
+				if (recipeIndex >= recipes.size()) {
+					break;
+				}
+				
+				row.getChildren().add(recipes.get(recipeIndex++));
+			}
+			
+			this.recipeDisplayBox.getChildren().add(row);
+		}
 	}
 	
 	private void loadDisplay() {

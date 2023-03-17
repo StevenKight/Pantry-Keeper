@@ -24,6 +24,12 @@ public class Utilities {
 		public static final String MAIN_GUI_FXML = "view/MainPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
 		public static final String ADD_GUI_FXML = "view/AddPage.fxml";
+
+		public static final String RECIPE_CONTROL_FXML = "../view/RecipeControl.fxml";
+		
+		public static final double RECIPE_ROW_HEIGHT = 300.0;
+		public static final double RECIPE_SPACING = 35.0;
+		public static final double RECIPES_PER_ROW = 3.0;
 	}
 
 	/**
@@ -85,5 +91,9 @@ public class Utilities {
 		public static final String BLANK_OR_EMPTY_INGREDIENT_NAME = "Ingredient name cannot be empty or blank";
 		public static final String QUANTITY_BELOW_ZERO = "Ingredient quantity cannot be below zero.";
 		public static final String NULL_INGREDIENT_MESUMENT_TYPE = "Ingredient type cannot be null.";
+		public static final String NULL_RECIPE_NAME = "Recipe name cannot be null.";
+		public static final String BLANK_OR_EMPTY_RECIPE_NAME = "Recipe name cannot be empty.";
+		public static final String NULL_RECIPE_DESCRIPTION = "Recipe description cannot be null.";
+		public static final String NULL_RECIPE_STEPS = "Recipe steps cannot be null.";
 	}
 }

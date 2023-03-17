@@ -1,14 +1,6 @@
 package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
-<<<<<<< HEAD
-import java.sql.SQLException;
-import java.util.Scanner;
-
-import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
-=======
-
->>>>>>> main
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

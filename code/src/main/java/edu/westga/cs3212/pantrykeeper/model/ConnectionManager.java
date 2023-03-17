@@ -229,31 +229,19 @@ public class ConnectionManager {
 		ResultSetMetaData rsmd = rs.getMetaData();
 		int type = rsmd.getColumnType(columnNumber);
 
-<<<<<<< HEAD
 		switch (type) {
-		case Types.CHAR:
-		case Types.VARCHAR:
-		case Types.LONGVARCHAR:
-			result = rs.getString(columnNumber);
-			break;
-
-		case Types.INTEGER:
-			result = rs.getInt(columnNumber);
-			break;
-=======
-            case Types.INTEGER:
-                result = rs.getInt(columnNumber);
-                break;
+			case Types.CHAR:
+			case Types.VARCHAR:
+			case Types.LONGVARCHAR:
+				result = rs.getString(columnNumber);
+				break;
+			case Types.INTEGER:
+				result = rs.getInt(columnNumber);
+				break;
                 
             default:
             	throw new SQLException("Unknown datatype.");
         }
->>>>>>> main
-
-		case Types.DOUBLE:
-			result = rs.getDouble(columnNumber);
-			break;
-		}
 
 		return result;
 	}

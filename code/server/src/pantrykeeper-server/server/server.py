@@ -1,10 +1,6 @@
 import json
 import zmq
 
-<<<<<<< HEAD
-
-=======
->>>>>>> main
 from request import request_handler
 
 
