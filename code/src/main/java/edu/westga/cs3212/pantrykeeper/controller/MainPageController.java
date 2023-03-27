@@ -163,6 +163,7 @@ public class MainPageController extends BaseController {
 		}
 		
 		IngredientManager.removeIngredient(selected);
+		IngredientManager.getIngredients().clear();
 		this.loadIngredients();
 	}
 	

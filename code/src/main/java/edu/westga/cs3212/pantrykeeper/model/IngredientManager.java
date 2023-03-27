@@ -2,6 +2,17 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
+
+import org.zeromq.ZMQ.Socket;
+
+import com.google.gson.Gson;
+
+import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
+import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
+import edu.westga.cs3212.pantrykeeper.server.Request;
+import edu.westga.cs3212.pantrykeeper.server.Response;
+import edu.westga.cs3212.pantrykeeper.server.Server;
 
 /**
  * Class to define storage of ingredients for a logged in user.
@@ -38,7 +49,7 @@ public class IngredientManager {
 	 * 
 	 * @param loadUser The username of the user to load.
 	 * @return The list of ingredients for the user.
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static ArrayList<Ingredient> loadUser(String loadUser) throws SQLException {
 		username = loadUser;
@@ -50,24 +61,44 @@ public class IngredientManager {
 	}
 
 	private static void loadAllIngredients() throws SQLException {
-		String query = String.format(Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER, username);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.GET_INGREDIENTS);
+		content.setUser(username);
 
-		ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(String.format(query, username));
-		formatIngredients(rows);
+		Gson gson = new Gson();
+
+		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+				IngredientResponse.class);
+
+		formatIngredients(response);
 	}
 
-	private static void formatIngredients(ArrayList<Object[]> rows) {
+	private static String createJson(Request request, Gson gson) {
+		String json = gson.toJson(request);
 
-		for (Object[] row : rows) {
-			String name = (String) row[0];
-			int quantity = (int) row[1];
-			String abbrev = (String) row[2];
+		return json;
 
-			Measurement measure = Measurement.of(abbrev);
+	}
 
-			ingredients.add(new Ingredient(name, quantity, measure));
+	private static void formatIngredients(IngredientResponse ingredientResponse) {
+		
+		List<Ingredient> ingredientsResponse = ingredientResponse.getIngredients();
+		
+		for (Ingredient curr : ingredientsResponse) {
+			curr.updateIngredientMeasurementType();
 		}
+		
+		ingredients.addAll(ingredientsResponse);
+	}
 
+	private static String sendAndRecieve(String json) {
+		System.out.println("Sending");
+		Socket socket = Server.sendRequest(json);
+		System.out.println("Receiving");
+		String returnMessage = Server.receiveRequest(socket);
+
+		System.out.println(returnMessage);
+		return returnMessage;
 	}
 
 	/**
@@ -79,7 +110,7 @@ public class IngredientManager {
 	 * @param newIngredient The ingredient to add for the user.
 	 * @return true (as specified by {@link java.util.Collection#add()
 	 *         Collection.add})
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static boolean addIngredient(Ingredient newIngredient) throws SQLException {
 
@@ -87,12 +118,46 @@ public class IngredientManager {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
 
-		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_USER;
-		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
-				newIngredient.getIngredientMeasurementType().getAbbrev(), username);
+		if (doesIngredientExist(newIngredient)) {
+			return false;
+		}
 
-		ConnectionManager.alterDataSQL(query);
-		return ingredients.add(newIngredient);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.ADD_INGREDIENT);
+		content.setUser(username);
+		content.setIngredient(newIngredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
+			loadAllIngredients();
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Checks if an item exists in the database
+	 * 
+	 * @param ingredient the ingredient to check
+	 * @return boolean true if it exists false if not
+	 */
+	public static boolean doesIngredientExist(Ingredient ingredient) {
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.CHECK_INGREDIENT);
+		content.setUser(username);
+		content.setIngredient(ingredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS) {
+			return true;
+		}
+		return false;
 	}
 
 	/**
@@ -103,7 +168,7 @@ public class IngredientManager {
 	 * 
 	 * @param removeIngredient The ingredient to remove for the user.
 	 * @return true if this list contained the specified element
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	public static boolean removeIngredient(Ingredient removeIngredient) throws SQLException {
 
@@ -114,16 +179,8 @@ public class IngredientManager {
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
 		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
 				removeIngredient.getIngredientMeasurementType().getAbbrev(), username);
-
-		ConnectionManager.alterDataSQL(query);
-		resetSequencing();
-		return ingredients.remove(removeIngredient);
-	}
-
-	private static void resetSequencing() throws SQLException {
-		String query = Utilities.SQLConstants.RESET_INGREDIENTS_SEQUENCE;
-
-		ConnectionManager.alterDataSQL(query);
+		
+		return ConnectionManager.alterDataSQL(query);
 	}
 
 }
