@@ -11,8 +11,8 @@ class TestLoggout {
 	@Test
 	void test() {
 		assertNull(LoginManager.getUsername());
-		LoginManager.authorizeUser("Test", "test");
-		assertEquals("Test", LoginManager.getUsername());
+		LoginManager.authorizeUser("t", "t");
+		assertEquals("t", LoginManager.getUsername());
 		LoginManager.loggout();
 		assertEquals("", LoginManager.getUsername());
 	}

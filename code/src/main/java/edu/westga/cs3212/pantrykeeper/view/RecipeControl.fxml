@@ -67,7 +67,7 @@
          </Pane>
          <Pane>
             <children>
-                <Button layoutX="25.0" layoutY="25.0" maxHeight="250.0" maxWidth="200.0" minHeight="250.0" minWidth="200.0" onAction="#doSomething" opacity="0.1" prefHeight="250.0" prefWidth="200.0">
+                <Button layoutX="25.0" layoutY="25.0" maxHeight="250.0" maxWidth="200.0" minHeight="250.0" minWidth="200.0" onAction="#recipeControlonClick" opacity="0.1" prefHeight="250.0" prefWidth="200.0">
                   <effect>
                      <InnerShadow />
                   </effect>

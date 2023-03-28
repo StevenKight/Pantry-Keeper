@@ -32,7 +32,7 @@ class TestAuthorize {
 	
 	@Test
 	void testValidCrednetials() throws SQLException {
-		assertTrue(LoginManager.authorizeUser("Test", "test"));
+		assertTrue(LoginManager.authorizeUser("t", "t"));
 	}
 
 }
