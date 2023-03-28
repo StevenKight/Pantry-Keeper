@@ -7,18 +7,25 @@ import java.util.ArrayList;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
+import edu.westga.cs3212.pantrykeeper.model.Recipe;
+import edu.westga.cs3212.pantrykeeper.model.RecipeManager;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * The controller to handle the main application page
@@ -28,6 +35,8 @@ import javafx.scene.layout.VBox;
  *
  */
 public class MainPageController extends BaseController {
+	
+	private IngredientManager usersPantry;
 
 	@FXML
 	private Button logoutButton;
@@ -67,17 +76,19 @@ public class MainPageController extends BaseController {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
 		
-		IngredientManager.loadUser(LoginManager.getUsername());
+		this.usersPantry = new IngredientManager(LoginManager.getUsername());
+		
+		// TODO: Remove this
+		RecipeManager test = new RecipeManager();
+		
 		this.loadDisplay();
 		
 		this.setupButtonBindings();
 		
 		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
-		recipes.add(new RecipeControl("Cake", "blue"));
-		recipes.add(new RecipeControl("Rolls", "red"));
-		recipes.add(new RecipeControl("Mashed Potatoes", "green"));
-		recipes.add(new RecipeControl("Cupcakes", "green"));
-		recipes.add(new RecipeControl("Tacos", "blue"));
+		for(Recipe current : test.getRecipes()) {
+			recipes.add(new RecipeControl(current, "red"));
+		}
 		
 		this.displayRecipes(recipes);
 	}
@@ -109,11 +120,11 @@ public class MainPageController extends BaseController {
 	private void loadDisplay() {
 		this.clearDisplay();
 		
-		this.loadIngredients();
+		this.loadPantryIngredients();
 	}
 
-	private void loadIngredients() {
-		ArrayList<Ingredient> userIngredients = IngredientManager.getIngredients();
+	private void loadPantryIngredients() {
+		ArrayList<Ingredient> userIngredients = this.usersPantry.getIngredients();
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
 	}
@@ -133,7 +144,7 @@ public class MainPageController extends BaseController {
 	@FXML
 	void logUserOut(ActionEvent event) throws IOException {
 		this.clearDisplay();
-		IngredientManager.clear();
+		this.usersPantry = null;
 		LoginManager.loggout();
 		
 		this.changeScene(this.welcomeUserLabel, Utilities.AppConstants.LOGIN_FXML);
@@ -151,7 +162,19 @@ public class MainPageController extends BaseController {
 	
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
-		this.changeScene(this.welcomeUserLabel, Utilities.AppConstants.ADD_GUI_FXML);
+		Stage dialog = new Stage();
+	    Parent root = FXMLLoader.load(
+	        AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+	    dialog.setScene(new Scene(root));
+	    dialog.setTitle("Add Ingredient");
+	    dialog.initModality(Modality.WINDOW_MODAL);
+	    dialog.initOwner((Stage) this.welcomeUserLabel.getScene().getWindow());
+	    dialog.showAndWait();
+	    
+	    Ingredient newIngredient = (Ingredient)dialog.getUserData();
+	    this.usersPantry.addIngredient(newIngredient);
+	    
+	    this.loadDisplay();
 	}
 	
 	@FXML
@@ -162,9 +185,8 @@ public class MainPageController extends BaseController {
 			throw new NullPointerException("No ingredient selected");
 		}
 		
-		IngredientManager.removeIngredient(selected);
-		IngredientManager.getIngredients().clear();
-		this.loadIngredients();
+		this.usersPantry.removeIngredient(selected);
+		this.loadDisplay();
 	}
 	
 	@FXML

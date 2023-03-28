@@ -102,6 +102,7 @@ class GetIngredientsRequest:
         self.username = data["username"]
 
     def _process_request(self):
+        # TODO: If recipe name is given, return all ingredients for that recipe and user
         return database_handler.DatabaseHandler().select_all_ingredients_for_user(self.databaseConnection,
                                                                                   self.username)
 
@@ -131,6 +132,7 @@ class AddIngredientRequest:
         if database_handler.DatabaseHandler.does_ingredient_exist(self.databaseConnection, self.username,
                                                                   self.ingredient_name):
             return RESPONSE_CODES["unauthorized"]
+        # TODO: If recipe name is given, add ingredients for that recipe and user
         elif database_handler.DatabaseHandler().add_ingredient(self.databaseConnection,
                                                                self.username, self.ingredient_name,
                                                                self.ingredient_quantity, self.ingredient_type):

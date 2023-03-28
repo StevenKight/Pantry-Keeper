@@ -4,13 +4,20 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.sql.SQLException;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
 class TestAuthorize {
+	
+	@BeforeAll
+	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.enableTesting();
+	}
 	
 	@ParameterizedTest
 	@CsvSource (value = {"null, null, 'both null'", "null, 'Kight', 'null username'"
@@ -32,7 +39,7 @@ class TestAuthorize {
 	
 	@Test
 	void testValidCrednetials() throws SQLException {
-		assertTrue(LoginManager.authorizeUser("Test", "test"));
+		assertTrue(LoginManager.authorizeUser("t", "t"));
 	}
 
 }

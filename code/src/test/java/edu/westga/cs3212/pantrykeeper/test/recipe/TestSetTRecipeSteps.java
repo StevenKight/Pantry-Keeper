@@ -12,7 +12,7 @@ class TestSetTRecipeSteps {
 
 	@Test
 	void testValidRecipeSteps() {
-		Recipe recipe = new Recipe("Name", "desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "desc", "1", "00", true);
 		ArrayList<String> steps = new ArrayList<String>();
 		steps.add("NewStep");
 		recipe.setRecipeSteps(steps);
@@ -21,7 +21,7 @@ class TestSetTRecipeSteps {
 	
 	@Test
 	void testNullRecipeSteps() {
-		Recipe recipe = new Recipe("Name", "desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "desc", "1", "00", true);
 		assertThrows(IllegalArgumentException.class, ()-> {
 			recipe.setRecipeSteps(null);
 		});

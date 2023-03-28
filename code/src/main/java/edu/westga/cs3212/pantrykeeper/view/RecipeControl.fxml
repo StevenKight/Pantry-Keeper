@@ -42,7 +42,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<fx:root type="javafx.scene.layout.VBox" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/18.0.2">
+<fx:root type="javafx.scene.layout.VBox" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1">
    <StackPane prefHeight="150.0" prefWidth="200.0">
       <children>
          <Pane maxHeight="300.0" maxWidth="250.0" minHeight="300.0" minWidth="250.0" prefHeight="300.0" prefWidth="224.0">
@@ -52,12 +52,12 @@
                      <Font size="24.0" />
                   </font>
                </Label>
-               <Label layoutX="36.0" layoutY="92.0" prefHeight="16.0" prefWidth="173.0" text="Time" wrapText="true">
+               <Label fx:id="recipeTime" layoutX="36.0" layoutY="92.0" prefHeight="16.0" prefWidth="173.0" text="Time" wrapText="true">
                   <font>
                      <Font size="20.0" />
                   </font>
                </Label>
-               <Label layoutX="36.0" layoutY="134.0" prefHeight="16.0" prefWidth="173.0" text="Ingredients" wrapText="true">
+               <Label fx:id="recipeIngredientSize" layoutX="36.0" layoutY="134.0" prefHeight="16.0" prefWidth="173.0" text="Ingredients" wrapText="true">
                   <font>
                      <Font size="20.0" />
                   </font>

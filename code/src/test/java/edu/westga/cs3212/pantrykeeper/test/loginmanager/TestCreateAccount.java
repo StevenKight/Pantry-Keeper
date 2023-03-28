@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.sql.SQLException;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -13,6 +14,11 @@ import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
 class TestCreateAccount {
+	
+	@BeforeAll
+	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.enableTesting();
+	}
 	
 	@AfterEach
 	void removeUser() throws SQLException {

@@ -34,6 +34,7 @@ package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
 
+import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -50,6 +51,12 @@ public class RecipeControl extends VBox {
 	private Label recipeName;
 	
 	@FXML
+	private Label recipeTime;
+	
+	@FXML
+	private Label recipeIngredientSize;
+	
+	@FXML
 	private Pane color;
 
 	/**
@@ -58,7 +65,7 @@ public class RecipeControl extends VBox {
 	 * @param name Name of the recipe.
 	 * @param color Color of bottom box.
 	 */
-    public RecipeControl(String name, String color) {
+    public RecipeControl(Recipe recipe, String color) {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
@@ -66,7 +73,11 @@ public class RecipeControl extends VBox {
         try {
             fxmlLoader.load();  
             
-            this.recipeName.setText(name);
+            this.recipeName.setText(recipe.getRecipeName());
+            this.recipeTime.setText(recipe.getRecipeTotalTime());
+            int recipeSize = recipe.getIngredients().size();
+            String size = Integer.toString(recipeSize) + " ingredients";
+            this.recipeIngredientSize.setText(size);
             
             this.color.setStyle(String.format("-fx-background-color: %s;", color));
             this.color.setOpacity(0.5);

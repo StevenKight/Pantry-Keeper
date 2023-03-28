@@ -72,6 +72,13 @@ public class Ingredient {
 	}
 
 	/**
+	 * @param ingredientMeasurementString the ingredientMeasurementString to set
+	 */
+	public void setIngredientMeasurementString(String ingredientMeasurementString) {
+		this.ingredientMeasurementString = ingredientMeasurementString;
+	}
+
+	/**
 	 * returns the quantity of the ingredient
 	 * 
 	 * @return the quantity
@@ -132,6 +139,7 @@ public class Ingredient {
 	
 	/**
 	 * Updates the measurement type after serialize.
+	 * TODO: Test
 	 * 
 	 * @precondition none
 	 * @postcondition this.ingredientMeasurementType == Measurement 
@@ -142,8 +150,11 @@ public class Ingredient {
 		for (Measurement measure : Measurement.values()) {
 			if (measure.getAbbrev().equals(this.ingredientMeasurementString)) {
 				this.ingredientMeasurementType = measure;
+				return;
 			}
 		}
+		
+		throw new IllegalArgumentException(this.ingredientMeasurementString + " is not a valid measurement.");
 	}
 
 	@Override

@@ -5,15 +5,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
-import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
 import edu.westga.cs3212.pantrykeeper.model.Measurement;
-import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * Controller for the add collectible page.
@@ -23,6 +22,8 @@ import javafx.scene.control.TextField;
  */
 public class AddPageController extends BaseController {
 
+	private Ingredient newIngredient;
+	
 	@FXML
 	private Button submitButton;
 	@FXML
@@ -52,16 +53,20 @@ public class AddPageController extends BaseController {
 			int quantity = Integer.parseInt(this.quantity.getText());
 			String abbrev = this.measurements.getValue();
 
-			Ingredient newCollectible = new Ingredient(name, quantity, Measurement.of(abbrev));
-
-			IngredientManager.addIngredient(newCollectible);
-			this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
+			this.newIngredient = new Ingredient(name, quantity, Measurement.of(abbrev));
+			
+			Stage currentStage = (Stage)this.submitButton.getScene().getWindow();
+			currentStage.setUserData(this.newIngredient);
+			
+			currentStage.close();
+			// TODO: return ingredient from dialog
+//			this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
 		}
 	}
 
 	@FXML
 	private void cancelAdd() throws IOException {
-		this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
+//		this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
 	}
 
 	private void setupConditionComboBox() {

@@ -13,6 +13,7 @@ public class Recipe {
 	private String recipeDescription;
 	private String recipeTotalTime;
 	private ArrayList<String> recipeSteps;
+	private IngredientManager ingredients;
 
 	/**
 	 * Creates a new recipe object
@@ -26,6 +27,22 @@ public class Recipe {
 	 * @param recipeMins the minutes it takes to make the recipe
 	 */
 	public Recipe(String recipeName, String recipeDesc, String recipeHours, String recipeMins) {
+		this(recipeName, recipeDesc, recipeHours, recipeMins, false);
+		this.ingredients = new IngredientManager(recipeName);
+	}
+	
+	/**
+	 * Creates a new recipe object
+	 * 
+	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty() && recipeDesc != null
+	 * @postconditions none
+	 * 
+	 * @param recipeName the name of the recipe
+	 * @param recipeDesc the description of the recipe
+	 * @param recipeHours the hours it takes to make the recipe
+	 * @param recipeMins the minutes it takes to make the recipe
+	 */
+	public Recipe(String recipeName, String recipeDesc, String recipeHours, String recipeMins, boolean test) {
 		if (recipeName == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_NAME);
 		}
@@ -140,5 +157,12 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_STEPS);
 		}
 		this.recipeSteps = recipeSteps;
+	}
+
+	/**
+	 * @return the ingredients
+	 */
+	public ArrayList<Ingredient> getIngredients() {
+		return ingredients.getIngredients();
 	}
 }

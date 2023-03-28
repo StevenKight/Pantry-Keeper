@@ -10,28 +10,28 @@ class TestSetRecipeTotalTime {
 
 	@Test
 	void testSetValidHoursAndMinutes() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		recipe.setRecipeTotalTime("2", "20");
 		assertEquals("2:20", recipe.getRecipeTotalTime());
 	}
 
 	@Test
 	void testSetInvalidHoursAndValidMinutes() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		recipe.setRecipeTotalTime(null, "20");
 		assertEquals("00:20", recipe.getRecipeTotalTime());
 	}
 	
 	@Test
 	void testSetValidHoursAndInvalidMinutes() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		recipe.setRecipeTotalTime("2", null);
 		assertEquals("2:00", recipe.getRecipeTotalTime());
 	}
 	
 	@Test
 	void testSetInvalidHoursAndInvalidMinutes() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "10");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "10", true);
 		recipe.setRecipeTotalTime(null, null);
 		assertEquals("00:00", recipe.getRecipeTotalTime());
 	}

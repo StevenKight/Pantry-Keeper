@@ -10,14 +10,14 @@ class TestSetRecipeDescription {
 
 	@Test
 	void testSetValidDescription() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		recipe.setRecipeDescription("NewDesc");
 		assertEquals("NewDesc", recipe.getRecipeDescription());
 	}
 	
 	@Test
 	void testSetNullDescription() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		assertThrows(IllegalArgumentException.class, ()->{
 			recipe.setRecipeDescription(null);
 		});

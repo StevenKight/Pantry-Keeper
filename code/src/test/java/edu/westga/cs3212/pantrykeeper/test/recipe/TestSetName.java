@@ -10,14 +10,14 @@ class TestSetName {
 
 	@Test
 	void testSetValidName() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		recipe.setRecipeName("NewName");
 		assertEquals("NewName", recipe.getRecipeName());
 	}
 	
 	@Test
 	void testSetNullName() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		assertThrows(IllegalArgumentException.class, ()->{
 			recipe.setRecipeName(null);
 		});
@@ -25,7 +25,7 @@ class TestSetName {
 	
 	@Test
 	void testSetEmptyName() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		assertThrows(IllegalArgumentException.class, ()->{
 			recipe.setRecipeName("");
 		});
@@ -33,7 +33,7 @@ class TestSetName {
 	
 	@Test
 	void testSetBlankName() {
-		Recipe recipe = new Recipe("Name", "Desc", "1", "00");
+		Recipe recipe = new Recipe("Name", "Desc", "1", "00", true);
 		assertThrows(IllegalArgumentException.class, ()->{
 			recipe.setRecipeName(" ");
 		});
