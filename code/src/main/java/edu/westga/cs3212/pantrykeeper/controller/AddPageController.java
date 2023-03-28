@@ -59,8 +59,6 @@ public class AddPageController extends BaseController {
 			currentStage.setUserData(this.newIngredient);
 			
 			currentStage.close();
-			// TODO: return ingredient from dialog
-//			this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
 		}
 	}
 

@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class to define storage of ingredients for a logged in user.
+ * Class to define a IngredientManager object.
+ * This is a wrapper for a list of ingredients.
  * 
  * @author Steven Kight
  * @version Spring 2023
@@ -49,7 +50,7 @@ public class IngredientManager {
 		return this.ingredients;
 	}
 
-	private void loadAllIngredients() { //TODO: If recipe name is given, return all ingredients for that recipe and user
+	private void loadAllIngredients() { //TODO: If recipe name is given, load all ingredients for that recipe of the user
 		this.ingredients.clear();
 		
 		List<Ingredient> ingredientsResponse = ConnectionManager.loadAllUserIngredients();
@@ -67,7 +68,7 @@ public class IngredientManager {
 	 * @return true (as specified by {@link java.util.Collection#add()
 	 *         Collection.add})
 	 */
-	public boolean addIngredient(Ingredient newIngredient) { //TODO: If recipe name is given, add ingredients for that recipe and user
+	public boolean addIngredient(Ingredient newIngredient) { //TODO: If recipe name is given, add ingredients for that recipe of the user
 
 		if (newIngredient == null) {
 			throw new NullPointerException("New ingredient cannot be null.");

@@ -139,7 +139,7 @@ public class Ingredient {
 	
 	/**
 	 * Updates the measurement type after serialize.
-	 * TODO: Test
+	 * TODO: Test this method
 	 * 
 	 * @precondition none
 	 * @postcondition this.ingredientMeasurementType == Measurement 

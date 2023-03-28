@@ -2,26 +2,38 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-import org.zeromq.ZMQ.Socket;
-
-import com.google.gson.Gson;
-
-import edu.westga.cs3212.pantrykeeper.server.Request;
-import edu.westga.cs3212.pantrykeeper.server.Server;
-
+/**
+ * Class to define a RecipeManager object.
+ * This is a wrapper for a list of recipes.
+ * 
+ * @author Steven Kight
+ * @version Spring 2023
+ *
+ */
 public class RecipeManager {
 	
 	private ArrayList<Recipe> recipes;
-	
-	public ArrayList<Recipe> getRecipes() {
-		return recipes;
-	}
 
 	private String username;
 	
+	/**
+	 * Getter for the list of recipes.
+	 * 
+	 * @return The list of all a user's recipes.
+	 */
+	public ArrayList<Recipe> getRecipes() {
+		return recipes;
+	}
+	
+	/**
+	 * Initializes a new Recipe Manager.
+	 * 
+	 * @precondition none
+	 * @postcondition this.username == LoginManager.getUsername() &
+	 * 					this.recipes.contains(all user's recipes)
+	 */
 	public RecipeManager() {
 		this.username = LoginManager.getUsername();
 		this.recipes = new ArrayList<Recipe>();
@@ -32,12 +44,11 @@ public class RecipeManager {
 	private void loadAllRecipes() {
 		this.recipes.clear();
 		
-		String query = "Select * from Recipes where username=\"%s\"";
+		String query = "Select * from Recipes where username=\"%s\""; // TODO: Move to server
 		ArrayList<Object[]> response = null;
 		try {
 			response = ConnectionManager.retreiveDataSQL(String.format(query, this.username));
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
@@ -50,7 +61,7 @@ public class RecipeManager {
 			throw new IllegalArgumentException("Unknown recipes");
 		}
 		
-		List<Recipe> recipes = new ArrayList<Recipe>();
+		List<Recipe> recipes = new ArrayList<Recipe>(); // TODO: Load ingredients
 		for (Object[] curr : recipesResponse) {
 			String recipeName = (String) curr[0];
 			String recipeDescription = (String) curr[2];
@@ -70,16 +81,5 @@ public class RecipeManager {
 		}
 		
 		this.recipes.addAll(recipes);
-	}
-	
-	private String createJson(Request request, Gson gson) { // TODO: Refractor out
-		String json = gson.toJson(request);
-		return json;
-	}
-	
-	private String sendAndRecieve(String json) { // TODO: Refractor out
-		Socket socket = Server.sendRequest(json);
-		String returnMessage = Server.receiveRequest(socket);
-		return returnMessage;
 	}
 }

@@ -37,6 +37,7 @@ import javafx.stage.Stage;
 public class MainPageController extends BaseController {
 	
 	private IngredientManager usersPantry;
+	private RecipeManager usersRecipeBook;
 
 	@FXML
 	private Button logoutButton;
@@ -76,24 +77,29 @@ public class MainPageController extends BaseController {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
 		
-		this.usersPantry = new IngredientManager(LoginManager.getUsername());
-		
-		// TODO: Remove this
-		RecipeManager test = new RecipeManager();
+		this.usersPantry = new IngredientManager();
+		this.usersRecipeBook = new RecipeManager();
 		
 		this.loadDisplay();
 		
 		this.setupButtonBindings();
+	}
+	
+	private void loadDisplay() {
+		this.clearDisplay();
 		
-		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
-		for(Recipe current : test.getRecipes()) {
-			recipes.add(new RecipeControl(current, "red"));
-		}
-		
-		this.displayRecipes(recipes);
+		this.loadPantryIngredients();
+		this.displayRecipes();
 	}
 
-	private void displayRecipes(ArrayList<RecipeControl> recipes) {
+	private void loadPantryIngredients() {
+		ArrayList<Ingredient> userIngredients = this.usersPantry.getIngredients();
+		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
+		this.ingredientsListView.setItems(items);
+	}
+	
+	private void displayRecipes() {
+		ArrayList<RecipeControl> recipes = this.createRecipeControls();
 		double vboxWidth = this.recipeDisplayBox.getWidth();
 		
 		int numberRows = (int)Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
@@ -117,16 +123,12 @@ public class MainPageController extends BaseController {
 		}
 	}
 	
-	private void loadDisplay() {
-		this.clearDisplay();
-		
-		this.loadPantryIngredients();
-	}
-
-	private void loadPantryIngredients() {
-		ArrayList<Ingredient> userIngredients = this.usersPantry.getIngredients();
-		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
-		this.ingredientsListView.setItems(items);
+	private ArrayList<RecipeControl> createRecipeControls() {
+		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
+		for(Recipe current : this.usersRecipeBook.getRecipes()) {
+			recipes.add(new RecipeControl(current, "red"));
+		}
+		return recipes;
 	}
 	
 	private void clearDisplay() {
