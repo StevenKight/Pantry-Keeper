@@ -23,7 +23,7 @@ import javafx.stage.Stage;
 public class AddPageController extends BaseController {
 
 	private Ingredient newIngredient;
-	
+
 	@FXML
 	private Button submitButton;
 	@FXML
@@ -54,26 +54,29 @@ public class AddPageController extends BaseController {
 			String abbrev = this.measurements.getValue();
 
 			this.newIngredient = new Ingredient(name, quantity, Measurement.of(abbrev));
-			
-			Stage currentStage = (Stage)this.submitButton.getScene().getWindow();
+
+			Stage currentStage = (Stage) this.submitButton.getScene().getWindow();
 			currentStage.setUserData(this.newIngredient);
-			
+
 			currentStage.close();
 		}
 	}
 
 	@FXML
 	private void cancelAdd() throws IOException {
-//		this.changeScene(this.submitButton, Utilities.AppConstants.MAIN_GUI_FXML);
+		Stage currentStage = (Stage) this.submitButton.getScene().getWindow();
+		currentStage.setUserData(this.newIngredient);
+
+		currentStage.close();
 	}
 
 	private void setupConditionComboBox() {
-		
+
 		ArrayList<String> measurements = new ArrayList<String>();
 		for (Measurement value : Measurement.values()) {
 			measurements.add(value.getAbbrev());
 		}
-		
+
 		this.measurements.setItems(FXCollections.observableArrayList(measurements));
 	}
 
@@ -92,22 +95,21 @@ public class AddPageController extends BaseController {
 			this.alertError(this.quantity);
 			validInputs[2] = false;
 		}
-		
+
 		try {
 			Integer.parseInt(this.quantity.getText());
 		} catch (NumberFormatException nfe) {
 			this.alertError(this.quantity);
 			validInputs[2] = false;
-	    }
+		}
 
 		return validInputs[0] && validInputs[1] && validInputs[2];
 	}
 
 	private void setupButtonEnabling() {
 		this.submitButton.disableProperty()
-				.bind(Bindings.isEmpty(this.measurements.idProperty())
-						.or(this.measurements.valueProperty().isNull())
-							.or((Bindings.isEmpty(this.quantity.textProperty()))
+				.bind(Bindings.isEmpty(this.measurements.idProperty()).or(this.measurements.valueProperty().isNull())
+						.or((Bindings.isEmpty(this.quantity.textProperty()))
 								.or(Bindings.isEmpty(this.ingredientName.textProperty()))));
 	}
 }

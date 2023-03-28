@@ -59,7 +59,7 @@ public class IngredientManager {
 		}
 		else { // TODO: Move to server
 			String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER_RECIPE;
-			query = String.format(query, LoginManager.getUsername(), this.recipe);
+			query = String.format(query, this.recipe);
 			try {
 				ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(query);
 				
@@ -109,8 +109,7 @@ public class IngredientManager {
 		else { // TODO: Move to server
 			String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
 			query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(), 
-					newIngredient.getIngredientMeasurementType().getAbbrev(), 
-					LoginManager.getUsername(), this.recipe);
+					newIngredient.getIngredientMeasurementType().getAbbrev(), this.recipe);
 			
 			try {
 				return ConnectionManager.alterDataSQL(query);
@@ -155,8 +154,7 @@ public class IngredientManager {
 		else {
 			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_RECIPE;
 			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(), 
-					removeIngredient.getIngredientMeasurementType().getAbbrev(), 
-					LoginManager.getUsername(), this.recipe);
+					removeIngredient.getIngredientMeasurementType().getAbbrev(), this.recipe);
 			
 			try {
 				return ConnectionManager.alterDataSQL(query);

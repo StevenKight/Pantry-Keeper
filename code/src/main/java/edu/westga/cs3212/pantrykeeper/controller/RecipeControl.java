@@ -58,6 +58,8 @@ public class RecipeControl extends VBox {
 	
 	@FXML
 	private Pane color;
+	
+	private Recipe recipeData;
 
 	/**
 	 * Initializes a new control for a recipe.
@@ -66,6 +68,8 @@ public class RecipeControl extends VBox {
 	 * @param color Color of bottom box.
 	 */
     public RecipeControl(Recipe recipe, String color) {
+    	this.recipeData = recipe;
+    	
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
