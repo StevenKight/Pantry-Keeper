@@ -78,7 +78,6 @@ public class MainPageController extends BaseController {
 		this.welcomeUserLabel.setText(welcomeText);
 		
 		this.usersPantry = new IngredientManager();
-		this.usersRecipeBook = new RecipeManager();
 		
 		this.loadDisplay();
 		
@@ -88,14 +87,20 @@ public class MainPageController extends BaseController {
 	private void loadDisplay() {
 		this.clearDisplay();
 		
-		this.loadPantryIngredients();
+		this.displayPantryIngredients();
+		
+		this.loadRecipes();
 		this.displayRecipes();
 	}
 
-	private void loadPantryIngredients() {
+	private void displayPantryIngredients() {
 		ArrayList<Ingredient> userIngredients = this.usersPantry.getIngredients();
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
+	}
+	
+	private void loadRecipes() {
+		this.usersRecipeBook = new RecipeManager();
 	}
 	
 	private void displayRecipes() {
@@ -132,6 +137,7 @@ public class MainPageController extends BaseController {
 	}
 	
 	private void clearDisplay() {
+		this.recipeDisplayBox.getChildren().clear();
 		this.ingredientsListView.getItems().clear();
 		this.shoppingListView.getItems().clear();
 	}
