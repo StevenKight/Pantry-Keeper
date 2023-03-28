@@ -28,6 +28,7 @@ import edu.westga.cs3212.pantrykeeper.server.UserRequest;
  * 
  * @author Steven Kight
  * @version Spring 2023
+ * TODO: Refactor isTest if statements out
  */
 public class ConnectionManager {
 	

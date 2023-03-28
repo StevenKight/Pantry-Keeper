@@ -75,7 +75,7 @@ public class RecipeControl extends VBox {
             
             this.recipeName.setText(recipe.getRecipeName());
             this.recipeTime.setText(recipe.getRecipeTotalTime());
-            int recipeSize = recipe.getIngredients().size();
+            int recipeSize = recipe.getIngredients().getIngredients().size();
             String size = Integer.toString(recipeSize) + " ingredients";
             this.recipeIngredientSize.setText(size);
             

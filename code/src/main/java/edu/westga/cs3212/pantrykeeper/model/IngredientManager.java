@@ -50,10 +50,30 @@ public class IngredientManager {
 		return this.ingredients;
 	}
 
-	private void loadAllIngredients() { //TODO: If recipe name is given, load all ingredients for that recipe of the user
+	private void loadAllIngredients() {
 		this.ingredients.clear();
 		
-		List<Ingredient> ingredientsResponse = ConnectionManager.loadAllUserIngredients();
+		List<Ingredient> ingredientsResponse = new ArrayList<Ingredient>();
+		if (this.recipe == null) {
+			ingredientsResponse = ConnectionManager.loadAllUserIngredients();
+		}
+		else { // TODO: Move to server
+			String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER_RECIPE;
+			query = String.format(query, LoginManager.getUsername(), this.recipe);
+			try {
+				ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(query);
+				
+				for(Object[] row : rows) {
+					String name = (String) row[0];
+					int quantity = (int) row[1];
+					String measurementAbbrev = (String) row[2];
+					
+					ingredientsResponse.add(new Ingredient(name, quantity, Measurement.of(measurementAbbrev)));
+				}
+			} catch (SQLException e) {
+				ingredientsResponse = new ArrayList<Ingredient>();
+			}
+		}
 		
 		this.ingredients.addAll(ingredientsResponse);
 	}
@@ -77,12 +97,27 @@ public class IngredientManager {
 		if (doesIngredientExist(newIngredient)) {
 			return false;
 		}
+		
+		if (this.recipe == null) {
 
-		if (ConnectionManager.addIngredient(newIngredient)) {
-			this.loadAllIngredients();
-			return true;
+			if (ConnectionManager.addIngredient(newIngredient)) {
+				this.loadAllIngredients();
+				return true;
+			}
+			return false;
 		}
-		return false;
+		else { // TODO: Move to server
+			String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
+			query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(), 
+					newIngredient.getIngredientMeasurementType().getAbbrev(), 
+					LoginManager.getUsername(), this.recipe);
+			
+			try {
+				return ConnectionManager.alterDataSQL(query);
+			} catch (SQLException e) {
+				return false;
+			}
+		}
 	}
 
 	/**
@@ -111,12 +146,27 @@ public class IngredientManager {
 			return false;
 		}
 
-		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
-		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
-				removeIngredient.getIngredientMeasurementType().getAbbrev(), this.username);
+		String query = ""; // TODO: Move to server
+		if (this.recipe == null) {
+			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
+			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
+					removeIngredient.getIngredientMeasurementType().getAbbrev(), this.username);
+		}
+		else {
+			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_RECIPE;
+			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(), 
+					removeIngredient.getIngredientMeasurementType().getAbbrev(), 
+					LoginManager.getUsername(), this.recipe);
+			
+			try {
+				return ConnectionManager.alterDataSQL(query);
+			} catch (SQLException e) {
+				return false;
+			}
+		}
 		
-		boolean remove = ConnectionManager.alterDataSQL(query);
-		
+		boolean remove = ConnectionManager.alterDataSQL(query);;
+
 		this.loadAllIngredients();
 		return remove;
 	}

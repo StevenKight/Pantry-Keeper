@@ -162,7 +162,7 @@ public class Recipe {
 	/**
 	 * @return the ingredients
 	 */
-	public ArrayList<Ingredient> getIngredients() {
-		return ingredients.getIngredients();
+	public IngredientManager getIngredients() {
+		return ingredients;
 	}
 }

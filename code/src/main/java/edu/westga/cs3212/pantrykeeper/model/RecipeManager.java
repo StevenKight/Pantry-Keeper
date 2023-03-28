@@ -17,7 +17,7 @@ public class RecipeManager {
 	private ArrayList<Recipe> recipes;
 
 	private String username;
-	
+
 	/**
 	 * Getter for the list of recipes.
 	 * 
