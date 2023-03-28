@@ -3,14 +3,12 @@ package edu.westga.cs3212.pantrykeeper.controller;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 
 public class RecipeViewController extends BaseController {
 

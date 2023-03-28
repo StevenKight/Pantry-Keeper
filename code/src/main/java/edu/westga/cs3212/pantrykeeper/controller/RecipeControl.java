@@ -41,8 +41,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -110,7 +108,7 @@ public class RecipeControl extends VBox {
     	
 		Stage dialog = new Stage();
 		dialog.setScene(new Scene((Parent) root));
-		dialog.setTitle("Add Ingredient");
+		dialog.setTitle(this.recipeData.getRecipeName() + " recipe.");
 		dialog.initModality(Modality.WINDOW_MODAL);
 		dialog.initOwner((Stage) this.recipeName.getScene().getWindow());
 		dialog.showAndWait();

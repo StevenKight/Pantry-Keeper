@@ -88,17 +88,17 @@ public class IngredientManager {
 	 * @return true (as specified by {@link java.util.Collection#add()
 	 *         Collection.add})
 	 */
-	public boolean addIngredient(Ingredient newIngredient) { //TODO: If recipe name is given, add ingredients for that recipe of the user
+	public boolean addIngredient(Ingredient newIngredient) {
 
 		if (newIngredient == null) {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
 
-		if (doesIngredientExist(newIngredient)) {
+		if (doesIngredientExist(newIngredient)) { // TODO: Test adding ingredient that already exists
 			return false;
 		}
 		
-		if (this.recipe == null) {
+		if (this.recipe == null) { // TODO: Test recipe
 
 			if (ConnectionManager.addIngredient(newIngredient)) {
 				this.loadAllIngredients();
@@ -146,7 +146,7 @@ public class IngredientManager {
 		}
 
 		String query = ""; // TODO: Move to server
-		if (this.recipe == null) {
+		if (this.recipe == null) { // TODO: Test recipe
 			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
 			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
 					removeIngredient.getIngredientMeasurementType().getAbbrev(), this.username);

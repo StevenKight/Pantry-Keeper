@@ -61,14 +61,16 @@ public class RecipeManager {
 			throw new IllegalArgumentException("Unknown recipes");
 		}
 		
-		List<Recipe> recipes = new ArrayList<Recipe>(); // TODO: Load ingredients
+		List<Recipe> recipes = new ArrayList<Recipe>();
 		for (Object[] curr : recipesResponse) {
 			String recipeName = (String) curr[0];
 			String recipeDescription = (String) curr[2];
 			String recipeTotalTime = (String) curr[3];
 			String recipeSteps = (String) curr[4];
+			String hours = recipeTotalTime.split(":")[0];
+			String minutes = recipeTotalTime.split(":")[1];
 			
-			Recipe newRecipe = new Recipe(recipeName, recipeDescription, recipeTotalTime.split(":")[0], recipeTotalTime.split(":")[1]);
+			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
 			
 			ArrayList<String> steps = new ArrayList<String>();
 			String[] split = recipeSteps.split("::`::");
