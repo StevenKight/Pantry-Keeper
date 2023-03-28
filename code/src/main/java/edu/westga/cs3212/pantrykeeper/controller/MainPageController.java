@@ -41,19 +41,19 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private Button logoutButton;
-	
+
 	@FXML
 	private Button removeIngredient;
-	
+
 	@FXML
 	private Button removeRecipe;
-	
+
 	@FXML
 	private Button removeShoppingItem;
 
 	@FXML
 	private Label welcomeUserLabel;
-	
+
 	@FXML
 	private VBox recipeDisplayBox;
 
@@ -65,13 +65,14 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private ListView<Ingredient> ingredientsListView;
-	
+
 	@FXML
 	private ListView<Ingredient> shoppingListView;
-	
+
 	/**
 	 * Initializes the controller
-	 * @throws SQLException 
+	 * 
+	 * @throws SQLException
 	 */
 	public void initialize() throws SQLException {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
@@ -80,7 +81,7 @@ public class MainPageController extends BaseController {
 		this.usersPantry = new IngredientManager();
 		
 		this.loadDisplay();
-		
+
 		this.setupButtonBindings();
 	}
 	
@@ -106,24 +107,24 @@ public class MainPageController extends BaseController {
 	private void displayRecipes() {
 		ArrayList<RecipeControl> recipes = this.createRecipeControls();
 		double vboxWidth = this.recipeDisplayBox.getWidth();
-		
-		int numberRows = (int)Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
-		
+
+		int numberRows = (int) Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
+
 		int recipeIndex = 0;
 		for (int i = 0; i < numberRows; i++) {
 			HBox row = new HBox(Utilities.AppConstants.RECIPE_SPACING);
 			row.setMinSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
 			row.setMaxSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
 			row.setPrefSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
-			
-			for (int j = 0; j <  Utilities.AppConstants.RECIPES_PER_ROW; j++) {
+
+			for (int j = 0; j < Utilities.AppConstants.RECIPES_PER_ROW; j++) {
 				if (recipeIndex >= recipes.size()) {
 					break;
 				}
-				
+
 				row.getChildren().add(recipes.get(recipeIndex++));
 			}
-			
+
 			this.recipeDisplayBox.getChildren().add(row);
 		}
 	}
@@ -135,7 +136,7 @@ public class MainPageController extends BaseController {
 		}
 		return recipes;
 	}
-	
+
 	private void clearDisplay() {
 		this.recipeDisplayBox.getChildren().clear();
 		this.ingredientsListView.getItems().clear();
@@ -143,31 +144,31 @@ public class MainPageController extends BaseController {
 	}
 
 	private void setupButtonBindings() {
-		this.removeIngredient.disableProperty().bind(
-					Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
-		this.removeShoppingItem.disableProperty().bind(
-				Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
+		this.removeIngredient.disableProperty()
+				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
+		this.removeShoppingItem.disableProperty()
+				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
 	}
-	
+
 	@FXML
 	void logUserOut(ActionEvent event) throws IOException {
 		this.clearDisplay();
 		this.usersPantry = null;
 		LoginManager.loggout();
-		
+
 		this.changeScene(this.welcomeUserLabel, Utilities.AppConstants.LOGIN_FXML);
 	}
-	
+
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
 		System.out.print("Not yet Implemented");
 	}
-	
+
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
 		System.out.print("Not yet Implemented");
 	}
-	
+
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
 		Stage dialog = new Stage();
@@ -184,11 +185,11 @@ public class MainPageController extends BaseController {
 	    
 	    this.loadDisplay();
 	}
-	
+
 	@FXML
 	void removeIngredientClicked(ActionEvent event) throws IOException, SQLException {
 		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
-		
+
 		if (selected == null) {
 			throw new NullPointerException("No ingredient selected");
 		}
@@ -196,12 +197,12 @@ public class MainPageController extends BaseController {
 		this.usersPantry.removeIngredient(selected);
 		this.loadDisplay();
 	}
-	
+
 	@FXML
 	void addShoppingItemClicked(ActionEvent event) throws IOException {
 		System.out.print("Not yet Implemented");
 	}
-	
+
 	@FXML
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
 		System.out.print("Not yet Implemented");

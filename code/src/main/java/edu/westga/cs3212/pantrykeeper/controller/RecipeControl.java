@@ -38,18 +38,33 @@ import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * Sample custom control hosting a text field and a button.
+ * 
+ * @author Steven Kight, Garrett Brenner
+ * @version spring 2023
  */
 public class RecipeControl extends VBox {
-	
+
 	@FXML
 	private Label recipeName;
-	
+
+	@FXML
+	private Label recipeTime;
+
+	@FXML
+	private Label recipeIngredientSize;
+
 	@FXML
 	private Label recipeTime;
 	
@@ -92,7 +107,16 @@ public class RecipeControl extends VBox {
     }
         
     @FXML
-    protected void doSomething() {
-        System.out.println("The " + this.recipeName.getText() + " recipe was clicked!");
-    }
+	private void recipeControlonClick() throws IOException {
+		Stage dialog = new Stage();
+		Parent root = FXMLLoader
+				.load(AddPageController.class.getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
+		dialog.setScene(new Scene(root));
+		dialog.setTitle("Add Ingredient");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.setUserData(this.recipeData);
+		dialog.initOwner((Stage) this.recipeName.getScene().getWindow());
+		dialog.showAndWait();
+	}
+
 }

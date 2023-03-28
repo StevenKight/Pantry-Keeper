@@ -24,6 +24,7 @@ public class Utilities {
 		public static final String MAIN_GUI_FXML = "view/MainPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
 		public static final String ADD_GUI_FXML = "view/AddPage.fxml";
+		public static final String VIEW_RECIPE_FXML = "view/RecipeViewPage.fxml";
 
 		public static final String RECIPE_CONTROL_FXML = "../view/RecipeControl.fxml";
 		
