@@ -5,10 +5,6 @@ import json
 
 DATABASE_CONNECTION = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '../../../..', 'server/sqlite/')) + "/PantryKeeper.db"
-SELECT_ALL_USERS = "SELECT * FROM Users"
-SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?"
-SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?"
-INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?, ?)"
 
 
 class DatabaseHandler:
@@ -63,17 +59,18 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def select_all_ingredients_for_user(conn, username, json_str=False):
+    def select_all_ingredients_for_user(conn, username):
         try:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
-            rows = db.execute("""SELECT * FROM Ingredients where username = (?)""", (username,)).fetchall()
+            rows = db.execute(
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?)""",
+                (username,)).fetchall()
             conn.commit()
             conn.close()
 
-            if json_str:
-                return json.dumps([dict(ix) for ix in rows])
-            return rows
+            return [dict(ix) for ix in rows]
+
         except Error as e:
             print(e)
 
@@ -100,6 +97,34 @@ class DatabaseHandler:
             cur.execute(sql, (user, password))
             conn.commit()
             conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def does_ingredient_exist(conn, username, ingredient_name):
+        try:
+            db = conn.cursor()
+            rows = db.execute("""SELECT * FROM Ingredients where username = (?) and ingredientName = (?)""",
+                              (username, ingredient_name)).fetchall()
+            if len(rows) == 0:
+                return False
+            return True
+
+        except Error as e:
+            print(e)
+
+    @staticmethod
+    def add_ingredient(conn, username, ingredient_name, quantity, ingredient_type):
+        try:
+            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (?,?,?,?)"""
+            cur = conn.cursor()
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username))
+            conn.commit()
+            conn.close()
+            print("added apparently")
             return True
 
         except Error as e:

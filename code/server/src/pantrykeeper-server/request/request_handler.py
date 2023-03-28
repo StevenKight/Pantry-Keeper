@@ -1,14 +1,18 @@
 import json
+import pprint
 
 from database import database_handler
 
 RESPONSE_CODES = {
     "authorized": 200,
     "success": 201,
+    "failure": 400,
+    "exists": 300,
     "unauthorized": 401,
     "info_not_found": 404,
     "server_error": 500,
 }
+
 
 class AuthorizeRequest:
     def __init__(self, json_file):
@@ -27,14 +31,14 @@ class AuthorizeRequest:
         return RESPONSE_CODES["unauthorized"]
 
     def format_response(self):
-        responseDictionairy = {
+        response_dictionary = {
             "code": f"{self._process_request()}",
             "content": {
                 "none": "none",
             },
         }
-        print(responseDictionairy)
-        return json.dumps(responseDictionairy)
+        return json.dumps(response_dictionary)
+
 
 class CheckUserRequest:
     def __init__(self, json_file):
@@ -49,17 +53,17 @@ class CheckUserRequest:
     def _process_request(self):
         if database_handler.DatabaseHandler().does_user_exist(self.databaseConnection, self.username):
             return RESPONSE_CODES["success"]
-        return RESPONSE_CODES["info_not_found"]
+        return RESPONSE_CODES["exists"]
 
     def format_response(self):
-        responseDictionairy = {
+        response_dictionary = {
             "code": f"{self._process_request()}",
             "content": {
                 "none": "none",
             },
         }
-        print(responseDictionairy)
-        return json.dumps(responseDictionairy)
+        return json.dumps(response_dictionary)
+
 
 class AddUserRequest:
     def __init__(self, json_file):
@@ -75,17 +79,98 @@ class AddUserRequest:
     def _process_request(self):
         if database_handler.DatabaseHandler().add_user(self.databaseConnection, self.username, self.password):
             return RESPONSE_CODES["success"]
-        return RESPONSE_CODES["info_not_found"]
+        return RESPONSE_CODES["failure"]
 
     def format_response(self):
-        responseDictionairy = {
+        response_dictionary = {
             "code": f"{self._process_request()}",
             "content": {
                 "none": "none",
             },
         }
-        print(responseDictionairy)
-        return json.dumps(responseDictionairy)
+        return json.dumps(response_dictionary)
 
-class IngredientsRequest:
-    pass
+
+class GetIngredientsRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+
+    def _process_request(self):
+        return database_handler.DatabaseHandler().select_all_ingredients_for_user(self.databaseConnection,
+                                                                                  self.username)
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{RESPONSE_CODES['success']}",
+            "content": self._process_request(),
+        }
+        return json.dumps(response_dictionary)
+
+
+class AddIngredientRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+        self.ingredients = data["ingredient"]
+        self.ingredient_name = data["ingredient"]["ingredientName"]
+        self.ingredient_quantity = data["ingredient"]["quantity"]
+        self.ingredient_type = data["ingredient"]["ingredientType"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler.does_ingredient_exist(self.databaseConnection, self.username,
+                                                                  self.ingredient_name):
+            return RESPONSE_CODES["unauthorized"]
+        elif database_handler.DatabaseHandler().add_ingredient(self.databaseConnection,
+                                                               self.username, self.ingredient_name,
+                                                               self.ingredient_quantity, self.ingredient_type):
+            return RESPONSE_CODES["success"]
+        return RESPONSE_CODES["info_not_found"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
+
+
+class CheckIngredientRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+        self.ingredients = data["ingredient"]
+        self.ingredient_name = data["ingredient"]["ingredientName"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler.does_ingredient_exist(self.databaseConnection, self.username,
+                                                                  self.ingredient_name):
+            return RESPONSE_CODES["exists"]
+
+        return RESPONSE_CODES["unauthorized"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
