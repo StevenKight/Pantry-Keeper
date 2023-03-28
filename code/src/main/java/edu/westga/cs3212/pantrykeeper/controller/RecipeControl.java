@@ -38,6 +38,7 @@ import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -62,12 +63,6 @@ public class RecipeControl extends VBox {
 	@FXML
 	private Label recipeTime;
 
-	@FXML
-	private Label recipeIngredientSize;
-
-	@FXML
-	private Label recipeTime;
-	
 	@FXML
 	private Label recipeIngredientSize;
 	
@@ -105,16 +100,18 @@ public class RecipeControl extends VBox {
             throw new RuntimeException(exception);
         }
     }
-        
+    
     @FXML
 	private void recipeControlonClick() throws IOException {
+    	FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
+    	RecipeViewController controller = new RecipeViewController(this.recipeData);
+    	loader.setController(controller);
+    	Node root = loader.load();
+    	
 		Stage dialog = new Stage();
-		Parent root = FXMLLoader
-				.load(AddPageController.class.getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
-		dialog.setScene(new Scene(root));
+		dialog.setScene(new Scene((Parent) root));
 		dialog.setTitle("Add Ingredient");
 		dialog.initModality(Modality.WINDOW_MODAL);
-		dialog.setUserData(this.recipeData);
 		dialog.initOwner((Stage) this.recipeName.getScene().getWindow());
 		dialog.showAndWait();
 	}
