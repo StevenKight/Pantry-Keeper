@@ -5,19 +5,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
-import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
 import edu.westga.cs3212.pantrykeeper.model.Measurement;
-import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
@@ -29,28 +23,40 @@ import javafx.stage.Stage;
 public class AddPageController extends BaseController {
 
 	private Ingredient newIngredient;
-	
 	private Ingredient existingIngredient;
 
 	@FXML
 	private Button submitButton;
+
 	@FXML
 	private TextField ingredientName;
+
 	@FXML
 	private TextField quantity;
+
 	@FXML
 	private ComboBox<String> measurements;
-	
+
+	/**
+	 * Instantiates a new adds the page controller.
+	 *
+	 * @param toEdit the to edit
+	 */
 	public AddPageController(Ingredient toEdit) {
 		this.existingIngredient = toEdit;
 	}
-	
+
+	/**
+	 * Instantiates a new adds the page controller.
+	 */
 	public AddPageController() {
 		this(null);
 	}
 
 	/**
-	 * @return the newIngredient
+	 * Gets the new ingredient.
+	 *
+	 * @return the new ingredient
 	 */
 	public Ingredient getNewIngredient() {
 		return this.newIngredient;
@@ -58,17 +64,16 @@ public class AddPageController extends BaseController {
 
 	/**
 	 * Initializes the view of the add page.
-	 * 
-	 * @throws SQLException
 	 */
 	public void initialize() {
 		this.setupConditionComboBox();
 		this.setupButtonEnabling();
-		
+
 		if (this.existingIngredient != null) {
 			this.ingredientName.setText(this.existingIngredient.getName());
 			this.quantity.setText(Integer.toString(this.existingIngredient.getQuantity()));
-			this.measurements.getSelectionModel().select(this.existingIngredient.getIngredientMeasurementType().getAbbrev());
+			this.measurements.getSelectionModel()
+					.select(this.existingIngredient.getIngredientMeasurementType().getAbbrev());
 		}
 	}
 

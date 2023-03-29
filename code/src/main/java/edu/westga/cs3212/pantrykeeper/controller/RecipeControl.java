@@ -34,50 +34,84 @@ package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
 
+import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * Sample custom control hosting a text field and a button.
+ * 
+ * @author Steven Kight and Garrett Brenner
+ * @version spring 2023
  */
 public class RecipeControl extends VBox {
-	
+
 	@FXML
 	private Label recipeName;
-	
+
+	@FXML
+	private Label recipeTime;
+
+	@FXML
+	private Label recipeIngredientSize;
+
 	@FXML
 	private Pane color;
+
+	private Recipe recipeData;
 
 	/**
 	 * Initializes a new control for a recipe.
 	 * 
-	 * @param name Name of the recipe.
-	 * @param color Color of bottom box.
+	 * @param recipe The recipe to display.
+	 * @param color  Color of bottom box.
 	 */
-    public RecipeControl(String name, String color) {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
-        fxmlLoader.setRoot(this);
-        fxmlLoader.setController(this);
-        
-        try {
-            fxmlLoader.load();  
-            
-            this.recipeName.setText(name);
-            
-            this.color.setStyle(String.format("-fx-background-color: %s;", color));
-            this.color.setOpacity(0.5);
-            
-        } catch (IOException exception) {
-            throw new RuntimeException(exception);
-        }
-    }
-        
-    @FXML
-    protected void doSomething() {
-        System.out.println("The " + this.recipeName.getText() + " recipe was clicked!");
-    }
+	public RecipeControl(Recipe recipe, String color) {
+		this.recipeData = recipe;
+
+		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
+		fxmlLoader.setRoot(this);
+		fxmlLoader.setController(this);
+
+		try {
+			fxmlLoader.load();
+
+			this.recipeName.setText(recipe.getRecipeName());
+			this.recipeTime.setText(recipe.getRecipeTotalTime());
+			int recipeSize = recipe.getIngredients().getIngredients().size();
+			String size = Integer.toString(recipeSize) + " ingredients";
+			this.recipeIngredientSize.setText(size);
+
+			this.color.setStyle(String.format("-fx-background-color: %s;", color));
+			this.color.setOpacity(0.5);
+
+		} catch (IOException exception) {
+			throw new RuntimeException(exception);
+		}
+	}
+
+	@FXML
+	private void recipeControlonClick() throws IOException {
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
+		RecipeViewController controller = new RecipeViewController(this.recipeData);
+		loader.setController(controller);
+		Node root = loader.load();
+
+		Stage dialog = new Stage();
+		dialog.setScene(new Scene((Parent) root));
+		dialog.setTitle(this.recipeData.getRecipeName() + " recipe.");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.initOwner((Stage) this.recipeName.getScene().getWindow());
+		dialog.showAndWait();
+	}
+
 }

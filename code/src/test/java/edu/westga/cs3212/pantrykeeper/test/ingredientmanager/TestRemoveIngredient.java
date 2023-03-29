@@ -3,87 +3,134 @@ package edu.westga.cs3212.pantrykeeper.test.ingredientmanager;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.opentest4j.MultipleFailuresError;
 
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
+import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 import edu.westga.cs3212.pantrykeeper.model.Measurement;
 
 class TestRemoveIngredient {
 
-	@BeforeEach
-	void setUpBeforeClass() throws Exception {
-		IngredientManager.loadUser("Test");
+	@BeforeAll
+	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.enableTesting();
 	}
 
-	@AfterEach
-	void tearDown() throws Exception {
-		IngredientManager.clear();
+	@BeforeEach
+	void setUpBeforeEach() throws Exception {
+		LoginManager.authorizeUser("t", "t");
 	}
-	
+
 	@Test
 	void testNullIngredient() {
+		IngredientManager test = new IngredientManager();
+
 		try {
-			assertFalse(IngredientManager.removeIngredient(null));
-			assertEquals(0, IngredientManager.getIngredients().size());
+			assertFalse(test.removeIngredient(null));
+			assertEquals(0, test.getIngredients().size());
 		} catch (SQLException e) {
 			fail("SQLException thrown.");
 		}
 	}
 
 	@Test
-	void testRemoveOneIngredient() {
-		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+	void testRemoveOneUserIngredient() {
+		IngredientManager test = new IngredientManager();
+
 		try {
-			IngredientManager.addIngredient(testOne);
-			assertTrue(IngredientManager.removeIngredient(testOne));
-			assertEquals(0, IngredientManager.getIngredients().size());
+			testRemove(test, 1);
 		} catch (SQLException e) {
 			fail("SQLException thrown.");
 		}
 	}
-	
+
 	@Test
-	void testRemoveTwoIngredients() {
-		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
-		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+	void testRemoveTwoUserIngredients() {
+		IngredientManager test = new IngredientManager();
+
 		try {
-			IngredientManager.addIngredient(testOne);
-			IngredientManager.addIngredient(testTwo);
-			assertTrue(IngredientManager.removeIngredient(testOne));
-			assertTrue(IngredientManager.removeIngredient(testTwo));
-			assertEquals(0, IngredientManager.getIngredients().size());
+			testRemove(test, 2);
 		} catch (SQLException e) {
 			fail("SQLException thrown.");
 		}
 	}
-	
+
 	@Test
-	void testRemoveFourIngredients() {
-		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
-		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
-		Ingredient testThree = new Ingredient("Test", 3, Measurement.QUANTITY);
-		Ingredient testFour = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+	void testRemoveFourUserIngredients() {
+		IngredientManager test = new IngredientManager();
+
 		try {
-			IngredientManager.addIngredient(testOne);
-			IngredientManager.addIngredient(testTwo);
-			IngredientManager.addIngredient(testThree);
-			IngredientManager.addIngredient(testFour);
-			
-			assertTrue(IngredientManager.removeIngredient(testOne));
-			assertTrue(IngredientManager.removeIngredient(testTwo));
-			assertTrue(IngredientManager.removeIngredient(testThree));
-			assertTrue(IngredientManager.removeIngredient(testFour));
-			assertEquals(0, IngredientManager.getIngredients().size());
+			testRemove(test, 4);
 		} catch (SQLException e) {
 			fail("SQLException thrown.");
 		}
+	}
+
+	@Test
+	void testRemoveOneRecipeIngredient() {
+		IngredientManager test = new IngredientManager("testRecipe");
+
+		try {
+			testRemove(test, 1);
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
+	}
+
+	@Test
+	void testRemoveTwoRecipeIngredients() {
+		IngredientManager test = new IngredientManager("testRecipe");
+
+		try {
+			testRemove(test, 2);
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
+	}
+
+	@Test
+	void testRemoveFourRecipeIngredients() {
+		IngredientManager test = new IngredientManager("testRecipe");
+
+		try {
+			testRemove(test, 4);
+		} catch (SQLException e) {
+			fail("SQLException thrown.");
+		}
+	}
+
+	private void testRemove(IngredientManager test, int numberIngredients) throws MultipleFailuresError, SQLException {
+		ArrayList<Ingredient> inserted = this.insertIngredients(test, numberIngredients);
+
+		assertEquals(numberIngredients, test.getIngredients().size());
+
+		for (Ingredient current : inserted) {
+			assertTrue(test.removeIngredient(current));
+		}
+
+		assertEquals(0, test.getIngredients().size());
+	}
+
+	private ArrayList<Ingredient> insertIngredients(IngredientManager test, int numberIngredients)
+			throws MultipleFailuresError {
+
+		ArrayList<Ingredient> inserted = new ArrayList<Ingredient>();
+		for (int i = 0; i < numberIngredients; i++) {
+			String name = "Test " + i;
+			Ingredient testIngredient = new Ingredient(name, 5, Measurement.QUANTITY);
+
+			inserted.add(testIngredient);
+			test.addIngredient(testIngredient);
+		}
+
+		return inserted;
 	}
 
 }

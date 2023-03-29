@@ -3,13 +3,21 @@ package edu.westga.cs3212.pantrykeeper.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.zeromq.ZMQ.Socket;
 
 import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
+import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
+import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
 import edu.westga.cs3212.pantrykeeper.server.Request;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
@@ -23,34 +31,31 @@ import edu.westga.cs3212.pantrykeeper.server.UserRequest;
  */
 public class ConnectionManager {
 
+	/** The is test. */
+	private static boolean isTest;
+
 	/**
-	 * Load the connection to the server.
-	 * 
-	 * @return The connection to the database if available
-	 * 
-	 * @author Steven Kight
-	 * @version Spring 2023
-	 * @throws SQLException
-	 * 
+	 * enables the connection manager to avoid server connection.
 	 */
-	private static Connection connectDatabase() throws SQLException {
-		String databaseFile = System.getProperty("user.dir") + "/server/sqlite/" + SQLConstants.DATABASE_DB;
-
-		Connection connection = null;
-
-		connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
-
-		return connection;
+	public static void enableTesting() {
+		isTest = true;
 	}
 
+	// True server for running >>
+
 	/**
-	 * Checks if user is authorized
-	 * 
+	 * Checks if user is authorized.
+	 *
 	 * @param user     username of user
 	 * @param password password of user
 	 * @return boolean true if authorized false if not
 	 */
 	public static boolean authorize(String user, String password) {
+
+		if (isTest) {
+			return mockAuthorize(user, password);
+		}
+
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.AUTHORIZE);
 		content.setUser(user);
@@ -66,20 +71,17 @@ public class ConnectionManager {
 		return false;
 	}
 
-	private static String sendAndRecieve(String json) {
-		Socket socket = Server.sendRequest(json);
-		String returnMessage = Server.receiveRequest(socket);
-
-		return returnMessage;
-	}
-
 	/**
-	 * Checks if user exists
-	 * 
+	 * Checks if user exists.
+	 *
 	 * @param username username of user
 	 * @return boolean true if exists false if not
 	 */
 	public static boolean checkIfUserExists(String username) {
+
+		if (isTest) {
+			return mockCheckIfUserExists(username);
+		}
 
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CHECK_USER);
@@ -98,13 +100,18 @@ public class ConnectionManager {
 	}
 
 	/**
-	 * Creates a user
-	 * 
+	 * Creates a user.
+	 *
 	 * @param username username of user
 	 * @param password password of user
 	 * @return boolean true if added false if not
 	 */
 	public static boolean insertUser(String username, String password) {
+
+		if (isTest) {
+			return mockInsertUser(username, password);
+		}
+
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CREATE_USER);
 		content.setUser(username);
@@ -121,6 +128,163 @@ public class ConnectionManager {
 
 	}
 
+	/**
+	 * Adds the user ingredient.
+	 *
+	 * @param newIngredient the new ingredient
+	 * @return true, if successful
+	 */
+	public static boolean addUserIngredient(Ingredient newIngredient) {
+
+		if (isTest) {
+			return mockAddUserIngredient(newIngredient);
+		}
+
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.ADD_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(newIngredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+	}
+
+	/**
+	 * Adds the recipe ingredient.
+	 *
+	 * @param newIngredient the new ingredient
+	 * @param recipeName    the recipe name
+	 * @return true, if successful
+	 */
+	public static boolean addRecipeIngredient(Ingredient newIngredient, String recipeName) {
+		if (isTest) {
+			return mockAddRecipeIngredient(newIngredient, recipeName);
+		}
+
+		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
+	}
+
+	/**
+	 * Removes the user ingredient.
+	 *
+	 * @param removeIngredient the remove ingredient
+	 * @return true, if successful
+	 */
+	public static boolean removeUserIngredient(Ingredient removeIngredient) {
+		if (isTest) {
+			return mockRemoveUserIngredient(removeIngredient);
+		}
+
+		return mockRemoveUserIngredient(removeIngredient); // FIXME Utilize server
+	}
+
+	/**
+	 * Removes the recipe ingredient.
+	 *
+	 * @param removeIngredient the remove ingredient
+	 * @param recipeName       the recipe name
+	 * @return true, if successful
+	 */
+	public static boolean removeRecipeIngredient(Ingredient removeIngredient, String recipeName) {
+		if (isTest) {
+			return mockRemoveRecipeIngredient(removeIngredient, recipeName);
+		}
+
+		return mockRemoveRecipeIngredient(removeIngredient, recipeName); // FIXME Utilize server
+	}
+
+	/**
+	 * Load all user ingredients.
+	 *
+	 * @return the list
+	 */
+	public static List<Ingredient> loadAllUserIngredients() {
+
+		if (isTest) {
+			return mockLoadAllUserIngredients();
+		}
+
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.GET_INGREDIENTS);
+		content.setUser(LoginManager.getUsername());
+
+		Gson gson = new Gson();
+
+		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+				IngredientResponse.class);
+
+		List<Ingredient> ingredientsResponse = response.getIngredients();
+
+		for (Ingredient curr : ingredientsResponse) {
+			curr.updateIngredientMeasurementType();
+		}
+
+		return ingredientsResponse;
+	}
+
+	/**
+	 * Load all recipe ingredients.
+	 *
+	 * @param recipeName the recipe name
+	 * @return the list
+	 */
+	public static List<Ingredient> loadAllRecipeIngredients(String recipeName) {
+
+		if (isTest) {
+			return mockLoadAllRecipeIngredients(recipeName);
+		}
+
+		return mockLoadAllRecipeIngredients(recipeName); // FIXME Utilize server
+	}
+
+	/**
+	 * Does ingredient exist.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
+	public static boolean doesIngredientExist(Ingredient ingredient) {
+
+		if (isTest) {
+			return mockDoesIngredientExist(ingredient);
+		}
+
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.CHECK_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(ingredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+	}
+
+	/**
+	 * Load all user recipes.
+	 *
+	 * @return the list
+	 */
+	public static List<Recipe> loadAllUserRecipes() {
+
+		if (isTest) {
+			return mockLoadAllUserRecipes();
+		}
+
+		return mockLoadAllUserRecipes(); // FIXME Utilize server
+	}
+
+	/**
+	 * Creates the json.
+	 *
+	 * @param request the request
+	 * @param gson    the gson
+	 * @return the string
+	 */
 	private static String createJson(Request request, Gson gson) {
 		String json = gson.toJson(request);
 
@@ -129,54 +293,322 @@ public class ConnectionManager {
 	}
 
 	/**
-	 * Executes an SQL statement on the connection
-	 * 
-	 * @param sql The string SQL statement to execute
-	 * 
-	 * @return A list of rows with the values within being objects.
-	 * 
-	 * @throws SQLException
-	 * 
+	 * Send and recieve.
+	 *
+	 * @param json the json
+	 * @return the string
+	 */
+	private static String sendAndRecieve(String json) {
+		Socket socket = Server.sendRequest(json);
+		String returnMessage = Server.receiveRequest(socket);
+
+		return returnMessage;
+	}
+
+	// Mock server for testing >>
+
+	/**
+	 * Mock authorize.
+	 *
+	 * @param user     the user
+	 * @param password the password
+	 * @return true, if successful
+	 */
+	private static boolean mockAuthorize(String user, String password) {
+		String query = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
+		try {
+			ArrayList<Object[]> rows = retreiveDataSQL(String.format(query, user));
+			for (Object[] row : rows) {
+				String username = (String) row[0];
+
+				if (username.equals(user)) {
+					String actualPassword = (String) row[0];
+					return actualPassword.equals(password);
+				}
+			}
+
+			return false;
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Mock check if user exists.
+	 *
+	 * @param username the username
+	 * @return true, if successful
+	 */
+	private static boolean mockCheckIfUserExists(String username) {
+		String query = Utilities.SQLConstants.SELECT_SPECIFIC_USER;
+		try {
+			return retreiveDataSQL(String.format(query, username)).size() == 1;
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Mock insert user.
+	 *
+	 * @param username the username
+	 * @param password the password
+	 * @return true, if successful
+	 */
+	private static boolean mockInsertUser(String username, String password) {
+		String query = Utilities.SQLConstants.INSERT_USER;
+		try {
+			return alterDataSQL(String.format(query, username, password));
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Mock add user ingredient.
+	 *
+	 * @param newIngredient the new ingredient
+	 * @return true, if successful
+	 */
+	private static boolean mockAddUserIngredient(Ingredient newIngredient) {
+		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_USER;
+		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
+				newIngredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
+		try {
+			return alterDataSQL(query);
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Mock add recipe ingredient.
+	 *
+	 * @param newIngredient the new ingredient
+	 * @param recipeName    the recipe name
+	 * @return true, if successful
+	 */
+	private static boolean mockAddRecipeIngredient(Ingredient newIngredient, String recipeName) {
+		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
+		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
+				newIngredient.getIngredientMeasurementType().getAbbrev(), recipeName);
+
+		return runAlterCommand(query);
+	}
+
+	/**
+	 * Mock remove user ingredient.
+	 *
+	 * @param removeIngredient the remove ingredient
+	 * @return true, if successful
+	 */
+	private static boolean mockRemoveUserIngredient(Ingredient removeIngredient) {
+		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
+		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
+				removeIngredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
+
+		return runAlterCommand(query);
+	}
+
+	/**
+	 * Mock remove recipe ingredient.
+	 *
+	 * @param removeIngredient the remove ingredient
+	 * @param recipeName       the recipe name
+	 * @return true, if successful
+	 */
+	private static boolean mockRemoveRecipeIngredient(Ingredient removeIngredient, String recipeName) {
+		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_RECIPE;
+		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
+				removeIngredient.getIngredientMeasurementType().getAbbrev(), recipeName);
+
+		return runAlterCommand(query);
+	}
+
+	/**
+	 * Mock load all user ingredients.
+	 *
+	 * @return the list
+	 */
+	private static List<Ingredient> mockLoadAllUserIngredients() {
+		String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER;
+		query = String.format(query, LoginManager.getUsername());
+		return getIngredients(query);
+	}
+
+	/**
+	 * Mock load all recipe ingredients.
+	 *
+	 * @param recipeName the recipe name
+	 * @return the list
+	 */
+	private static List<Ingredient> mockLoadAllRecipeIngredients(String recipeName) {
+		String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER_RECIPE;
+		query = String.format(query, recipeName);
+
+		return getIngredients(query);
+	}
+
+	/**
+	 * Gets the ingredients.
+	 *
+	 * @param query the query
+	 * @return the ingredients
+	 */
+	private static List<Ingredient> getIngredients(String query) {
+		try {
+			ArrayList<Object[]> rows = retreiveDataSQL(query);
+			List<Ingredient> ingredients = new ArrayList<Ingredient>();
+
+			formatIngredients(ingredients, rows);
+
+			return ingredients;
+
+		} catch (SQLException exception) {
+			return new ArrayList<Ingredient>();
+		}
+	}
+
+	/**
+	 * Format ingredients.
+	 *
+	 * @param ingredientsResponse the ingredients response
+	 * @param rows                the rows
+	 */
+	private static void formatIngredients(List<Ingredient> ingredientsResponse, ArrayList<Object[]> rows) {
+		for (Object[] row : rows) {
+			String name = (String) row[0];
+			int quantity = (int) row[1];
+			String measurementAbbrev = (String) row[2];
+
+			ingredientsResponse.add(new Ingredient(name, quantity, Measurement.of(measurementAbbrev)));
+		}
+	}
+
+	/**
+	 * Mock does ingredient exist.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
+	private static boolean mockDoesIngredientExist(Ingredient ingredient) {
+		String query = Utilities.SQLConstants.SELECT_SPECIFIC_INGREDIENTS;
+		query = String.format(query, ingredient.getName(), ingredient.getQuantity(),
+				ingredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
+		try {
+			return retreiveDataSQL(query).size() >= 1;
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Mock load all user recipes.
+	 *
+	 * @return the list
+	 */
+	private static List<Recipe> mockLoadAllUserRecipes() {
+		String query = Utilities.SQLConstants.SELECT_USERS_RECIPES;
+
+		ArrayList<Object[]> response;
+		try {
+			response = ConnectionManager.retreiveDataSQL(String.format(query, LoginManager.getUsername()));
+		} catch (SQLException exception) {
+			return new ArrayList<Recipe>();
+		}
+
+		return formatRecipes(response);
+	}
+
+	/**
+	 * Format recipes.
+	 *
+	 * @param response the response
+	 * @return the list
+	 */
+	private static List<Recipe> formatRecipes(ArrayList<Object[]> response) {
+		List<Recipe> recipes = new ArrayList<Recipe>();
+		for (Object[] curr : response) {
+			String recipeName = (String) curr[0];
+			String recipeDescription = (String) curr[2];
+			String recipeTotalTime = (String) curr[3];
+			String recipeSteps = (String) curr[4];
+			String hours = recipeTotalTime.split(":")[0];
+			String minutes = recipeTotalTime.split(":")[1];
+
+			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
+
+			ArrayList<String> steps = new ArrayList<String>();
+			String[] split = recipeSteps.split("::`::");
+			for (String step : split) {
+				steps.add(step);
+			}
+
+			newRecipe.setRecipeSteps(steps);
+			recipes.add(newRecipe);
+		}
+		return recipes;
+	}
+
+	/**
+	 * Load the connection to the server.
+	 *
 	 * @author Steven Kight
 	 * @version Spring 2023
-	 * 
+	 * @return The connection to the database if available
+	 * @throws SQLException the SQL exception
 	 */
-//	public static ArrayList<Object[]> retreiveDataSQL(String sql) throws SQLException {
-//
-//		try (Connection connection = connectDatabase()) {
-//
-//			Statement stmt = connection.createStatement();
-//			ResultSet rs = stmt.executeQuery(sql);
-//
-//			int columnCount = rs.getMetaData().getColumnCount();
-//			ArrayList<Object[]> rows = new ArrayList<Object[]>();
-//
-//			while (rs.next()) {
-//				Object[] row = new Object[columnCount];
-//				for (int i = 1; i <= columnCount; i++) {
-//					row[i - 1] = getColumn(i, rs);
-//				}
-//
-//				rows.add(row);
-//			}
-//
-//			return rows;
-//		}
-//	}
+	private static Connection connectDatabase() throws SQLException {
+		String databaseFile = System.getProperty("user.dir") + "/server/sqlite/" + SQLConstants.DATABASE_DB;
+
+		Connection connection = null;
+
+		connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
+
+		return connection;
+	}
+
+	/**
+	 * Executes an SQL statement on the connection.
+	 *
+	 * @author Steven Kight
+	 * @version Spring 2023
+	 * @param sql The string SQL statement to execute
+	 * @return A list of rows with the values within being objects.
+	 * @throws SQLException the SQL exception
+	 */
+	public static ArrayList<Object[]> retreiveDataSQL(String sql) throws SQLException {
+
+		try (Connection connection = connectDatabase()) {
+
+			Statement stmt = connection.createStatement();
+			ResultSet rs = stmt.executeQuery(sql);
+
+			int columnCount = rs.getMetaData().getColumnCount();
+			ArrayList<Object[]> rows = new ArrayList<Object[]>();
+
+			while (rs.next()) {
+				Object[] row = new Object[columnCount];
+				for (int i = 1; i <= columnCount; i++) {
+					row[i - 1] = getColumn(i, rs);
+				}
+
+				rows.add(row);
+			}
+
+			return rows;
+		}
+	}
 
 	/**
 	 * Executes an SQL statement that inserts, deletes, or alters data on the
 	 * connection.
-	 * 
-	 * @param sql The string SQL statement to execute
-	 * 
-	 * @return True if the operation is completed, false otherwise
-	 * 
-	 * @throws SQLException
-	 * 
+	 *
 	 * @author Steven Kight
 	 * @version Spring 2023
-	 * 
+	 * @param sql The string SQL statement to execute
+	 * @return True if the operation is completed, false otherwise
+	 * @throws SQLException the SQL exception
 	 */
 	public static boolean alterDataSQL(String sql) throws SQLException {
 
@@ -187,6 +619,28 @@ public class ConnectionManager {
 		}
 	}
 
+	/**
+	 * Run alter command.
+	 *
+	 * @param query the query
+	 * @return true, if successful
+	 */
+	private static boolean runAlterCommand(String query) {
+		try {
+			return ConnectionManager.alterDataSQL(query);
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+
+	/**
+	 * Gets the column.
+	 *
+	 * @param columnNumber the column number
+	 * @param rs           the rs
+	 * @return the column
+	 * @throws SQLException the SQL exception
+	 */
 	/*
 	 * Gets the value in the given ResultSet at the given column index and next row.
 	 * 
@@ -210,18 +664,19 @@ public class ConnectionManager {
 		int type = rsmd.getColumnType(columnNumber);
 
 		switch (type) {
-			case Types.CHAR:
-			case Types.VARCHAR:
-			case Types.LONGVARCHAR:
-				result = rs.getString(columnNumber);
-				break;
-			case Types.INTEGER:
-				result = rs.getInt(columnNumber);
-				break;
-                
-            default:
-            	throw new SQLException("Unknown datatype.");
-        }
+		case Types.CHAR:
+		case Types.VARCHAR:
+		case Types.LONGVARCHAR:
+			result = rs.getString(columnNumber);
+			break;
+
+		case Types.INTEGER:
+			result = rs.getInt(columnNumber);
+			break;
+
+		default:
+			throw new SQLException("Unknown datatype.");
+		}
 
 		return result;
 	}

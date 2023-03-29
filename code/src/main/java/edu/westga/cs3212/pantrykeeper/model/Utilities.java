@@ -24,9 +24,10 @@ public class Utilities {
 		public static final String MAIN_GUI_FXML = "view/MainPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "view/CreateAccountPage.fxml";
 		public static final String ADD_GUI_FXML = "view/AddPage.fxml";
+		public static final String VIEW_RECIPE_FXML = "view/RecipeViewPage.fxml";
 
 		public static final String RECIPE_CONTROL_FXML = "../view/RecipeControl.fxml";
-		
+
 		public static final double RECIPE_ROW_HEIGHT = 300.0;
 		public static final double RECIPE_SPACING = 35.0;
 		public static final double RECIPES_PER_ROW = 3.0;
@@ -35,7 +36,7 @@ public class Utilities {
 	/**
 	 * All SQL statements
 	 * 
-	 * @author Gavin Coppola
+	 * @author Gavin Coppola and Steven Kight
 	 * @version Spring 2023
 	 */
 	public static final class SQLConstants {
@@ -50,12 +51,16 @@ public class Utilities {
 
 		// Ingredients system
 		public static final String SELECT_INGREDIENTS_FOR_USER = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = \"%s\"";
+		public static final String SELECT_INGREDIENTS_FOR_USER_RECIPE = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = \"%1$s\"";
+		public static final String SELECT_SPECIFIC_INGREDIENTS = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE ingredientName = \"%1$s\" AND quantity = %2$s AND ingredientType = \"%3$s\" AND username = \"%4$s\"";
 		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
+		public static final String INSERT_INGREDIENTS_FOR_RECIPE = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String REMOVE_INGREDIENTS_FOR_USER = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND username=\"%4$s\"";
-		public static final String RESET_INGREDIENTS_SEQUENCE = "UPDATE SQLITE_SEQUENCE SET SEQ=0 WHERE NAME='Ingredients'";
+		public static final String REMOVE_INGREDIENTS_FOR_RECIPE = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND recipename=\"%4$s\"";
+		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"t\" OR recipename=\"testRecipe\"";
 
-		// For Testing
-		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"Test\"";
+		// Recipes System
+		public static final String SELECT_USERS_RECIPES = "Select * from Recipes where username=\"%s\"";
 	}
 
 	/**
@@ -96,7 +101,7 @@ public class Utilities {
 	/**
 	 * All Error Messages
 	 * 
-	 * @author Gavin Coppola
+	 * @author Team 3
 	 * @version Spring 2023
 	 */
 	public static final class ExceptionMessages {

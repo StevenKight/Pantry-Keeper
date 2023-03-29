@@ -36,7 +36,7 @@ import javafx.stage.Stage;
  *
  */
 public class MainPageController extends BaseController {
-	
+
 	private IngredientManager usersPantry;
 	private RecipeManager usersRecipeBook;
 
@@ -45,7 +45,7 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private Button removeIngredient;
-	
+
 	@FXML
 	private Button editIngredient;
 
@@ -81,19 +81,19 @@ public class MainPageController extends BaseController {
 	public void initialize() throws SQLException {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
-		
+
 		this.usersPantry = new IngredientManager();
-		
+
 		this.loadDisplay();
 
 		this.setupButtonBindings();
 	}
-	
+
 	private void loadDisplay() {
 		this.clearDisplay();
-		
+
 		this.displayPantryIngredients();
-		
+
 		this.loadRecipes();
 		this.displayRecipes();
 	}
@@ -103,11 +103,11 @@ public class MainPageController extends BaseController {
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
 	}
-	
+
 	private void loadRecipes() {
 		this.usersRecipeBook = new RecipeManager();
 	}
-	
+
 	private void displayRecipes() {
 		ArrayList<RecipeControl> recipes = this.createRecipeControls();
 		double vboxWidth = this.recipeDisplayBox.getWidth();
@@ -132,10 +132,10 @@ public class MainPageController extends BaseController {
 			this.recipeDisplayBox.getChildren().add(row);
 		}
 	}
-	
+
 	private ArrayList<RecipeControl> createRecipeControls() {
 		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
-		for(Recipe current : this.usersRecipeBook.getRecipes()) {
+		for (Recipe current : this.usersRecipeBook.getRecipes()) {
 			recipes.add(new RecipeControl(current, "red"));
 		}
 		return recipes;
@@ -154,7 +154,7 @@ public class MainPageController extends BaseController {
 				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
-		
+
 		this.removeRecipe.setDisable(true); // TODO: figure out binding of objects that cannot be selected
 	}
 
@@ -180,8 +180,8 @@ public class MainPageController extends BaseController {
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
 		this.displayIngredientDialog(null);
-		
-	    this.loadDisplay();
+
+		this.loadDisplay();
 	}
 
 	@FXML
@@ -191,46 +191,45 @@ public class MainPageController extends BaseController {
 		if (selected == null) {
 			throw new NullPointerException("No ingredient selected");
 		}
-		
+
 		this.usersPantry.removeIngredient(selected);
 		this.loadDisplay();
 	}
-	
+
 	@FXML
 	void editIngredientClicked(ActionEvent event) throws IOException, SQLException {
 		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
 		this.usersPantry.removeIngredient(selected);
-		
+
 		this.displayIngredientDialog(selected);
-		
-	    this.loadDisplay();
+
+		this.loadDisplay();
 	}
-	
+
 	private void displayIngredientDialog(Ingredient current) throws IOException {
 		Stage mainStage = (Stage) this.welcomeUserLabel.getScene().getWindow();
-		
+
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
-    	
+
 		AddPageController controller = null;
 		if (current == null) {
 			controller = new AddPageController();
-		}
-		else {
+		} else {
 			controller = new AddPageController(current);
 		}
-		
-    	loader.setController(controller);
-    	Node root = loader.load();
-    	
+
+		loader.setController(controller);
+		Node root = loader.load();
+
 		Stage dialog = new Stage();
 		dialog.setScene(new Scene((Parent) root));
-	    dialog.setTitle("Ingredient Display");
+		dialog.setTitle("Ingredient Display");
 		dialog.initModality(Modality.WINDOW_MODAL);
 		dialog.initOwner(mainStage);
 		dialog.showAndWait();
-	    
-	    Ingredient newIngredient = controller.getNewIngredient();
-	    this.usersPantry.addIngredient(newIngredient);
+
+		Ingredient newIngredient = controller.getNewIngredient();
+		this.usersPantry.addIngredient(newIngredient);
 	}
 
 	@FXML
