@@ -508,7 +508,7 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	private static List<Recipe> mockLoadAllUserRecipes() {
-		String query = "Select * from Recipes where username=\"%s\"";
+		String query = "Select * from Recipes where username=\"%s\""; // TODO: Move to utilities
 
 		ArrayList<Object[]> response;
 		try {
