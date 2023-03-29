@@ -21,7 +21,7 @@ public class IngredientManager {
 	/**
 	 * Loads all ingredients in the given recipe for given user into class.
 	 * 
-	 * @param recipe The name of the recipe to retreive ingredients for.
+	 * @param recipe The name of the recipe to retrieve ingredients for.
 	 */
 	public IngredientManager(String recipe) {
 		this.recipe = recipe;
@@ -62,8 +62,8 @@ public class IngredientManager {
 	/**
 	 * Adds a new ingredient to the user.
 	 * 
-	 * @pre none
-	 * @post ingredients.size() = @pre ingredients.size() + 1
+	 * @precondition none
+	 * @postcondition ingredients.size() = @pre ingredients.size() + 1
 	 * 
 	 * @param newIngredient The ingredient to add for the user.
 	 * @return true (as specified by {@link java.util.Collection#add()
@@ -85,7 +85,7 @@ public class IngredientManager {
 		} else {
 			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
 		}
-		
+
 		this.loadAllIngredients();
 		return added;
 	}
@@ -103,8 +103,8 @@ public class IngredientManager {
 	/**
 	 * Removes an ingredient to the user.
 	 * 
-	 * @pre none
-	 * @post ingredients.size() = @pre ingredients.size() - 1
+	 * @precondition none
+	 * @postcondition ingredients.size() = @pre ingredients.size() - 1
 	 * 
 	 * @param removeIngredient The ingredient to remove for the user.
 	 * @return true if this list contained the specified element

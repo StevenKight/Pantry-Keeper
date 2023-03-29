@@ -36,7 +36,7 @@ public class Utilities {
 	/**
 	 * All SQL statements
 	 * 
-	 * @author Gavin Coppola
+	 * @author Gavin Coppola and Steven Kight
 	 * @version Spring 2023
 	 */
 	public static final class SQLConstants {
@@ -58,6 +58,9 @@ public class Utilities {
 		public static final String REMOVE_INGREDIENTS_FOR_USER = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND username=\"%4$s\"";
 		public static final String REMOVE_INGREDIENTS_FOR_RECIPE = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND recipename=\"%4$s\"";
 		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"t\" OR recipename=\"testRecipe\"";
+
+		// Recipes System
+		public static final String SELECT_USERS_RECIPES = "Select * from Recipes where username=\"%s\"";
 	}
 
 	/**
@@ -98,7 +101,7 @@ public class Utilities {
 	/**
 	 * All Error Messages
 	 * 
-	 * @author Gavin Coppola
+	 * @author Team 3
 	 * @version Spring 2023
 	 */
 	public static final class ExceptionMessages {

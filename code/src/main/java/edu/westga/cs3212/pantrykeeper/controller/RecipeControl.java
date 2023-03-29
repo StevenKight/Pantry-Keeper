@@ -50,7 +50,7 @@ import javafx.stage.Stage;
 /**
  * Sample custom control hosting a text field and a button.
  * 
- * @author Steven Kight, Garrett Brenner
+ * @author Steven Kight and Garrett Brenner
  * @version spring 2023
  */
 public class RecipeControl extends VBox {
@@ -72,8 +72,8 @@ public class RecipeControl extends VBox {
 	/**
 	 * Initializes a new control for a recipe.
 	 * 
-	 * @param recipe  The recipe to display.
-	 * @param color Color of bottom box.
+	 * @param recipe The recipe to display.
+	 * @param color  Color of bottom box.
 	 */
 	public RecipeControl(Recipe recipe, String color) {
 		this.recipeData = recipe;

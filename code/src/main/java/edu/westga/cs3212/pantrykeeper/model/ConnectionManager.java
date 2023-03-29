@@ -156,7 +156,7 @@ public class ConnectionManager {
 	 * Adds the recipe ingredient.
 	 *
 	 * @param newIngredient the new ingredient
-	 * @param recipeName the recipe name
+	 * @param recipeName    the recipe name
 	 * @return true, if successful
 	 */
 	public static boolean addRecipeIngredient(Ingredient newIngredient, String recipeName) {
@@ -185,7 +185,7 @@ public class ConnectionManager {
 	 * Removes the recipe ingredient.
 	 *
 	 * @param removeIngredient the remove ingredient
-	 * @param recipeName the recipe name
+	 * @param recipeName       the recipe name
 	 * @return true, if successful
 	 */
 	public static boolean removeRecipeIngredient(Ingredient removeIngredient, String recipeName) {
@@ -282,7 +282,7 @@ public class ConnectionManager {
 	 * Creates the json.
 	 *
 	 * @param request the request
-	 * @param gson the gson
+	 * @param gson    the gson
 	 * @return the string
 	 */
 	private static String createJson(Request request, Gson gson) {
@@ -310,7 +310,7 @@ public class ConnectionManager {
 	/**
 	 * Mock authorize.
 	 *
-	 * @param user the user
+	 * @param user     the user
 	 * @param password the password
 	 * @return true, if successful
 	 */
@@ -385,7 +385,7 @@ public class ConnectionManager {
 	 * Mock add recipe ingredient.
 	 *
 	 * @param newIngredient the new ingredient
-	 * @param recipeName the recipe name
+	 * @param recipeName    the recipe name
 	 * @return true, if successful
 	 */
 	private static boolean mockAddRecipeIngredient(Ingredient newIngredient, String recipeName) {
@@ -414,7 +414,7 @@ public class ConnectionManager {
 	 * Mock remove recipe ingredient.
 	 *
 	 * @param removeIngredient the remove ingredient
-	 * @param recipeName the recipe name
+	 * @param recipeName       the recipe name
 	 * @return true, if successful
 	 */
 	private static boolean mockRemoveRecipeIngredient(Ingredient removeIngredient, String recipeName) {
@@ -473,7 +473,7 @@ public class ConnectionManager {
 	 * Format ingredients.
 	 *
 	 * @param ingredientsResponse the ingredients response
-	 * @param rows the rows
+	 * @param rows                the rows
 	 */
 	private static void formatIngredients(List<Ingredient> ingredientsResponse, ArrayList<Object[]> rows) {
 		for (Object[] row : rows) {
@@ -508,7 +508,7 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	private static List<Recipe> mockLoadAllUserRecipes() {
-		String query = "Select * from Recipes where username=\"%s\""; // TODO: Move to utilities
+		String query = Utilities.SQLConstants.SELECT_USERS_RECIPES;
 
 		ArrayList<Object[]> response;
 		try {
@@ -637,7 +637,7 @@ public class ConnectionManager {
 	 * Gets the column.
 	 *
 	 * @param columnNumber the column number
-	 * @param rs the rs
+	 * @param rs           the rs
 	 * @return the column
 	 * @throws SQLException the SQL exception
 	 */

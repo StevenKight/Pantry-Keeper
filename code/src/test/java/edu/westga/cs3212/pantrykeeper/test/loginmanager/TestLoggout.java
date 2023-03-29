@@ -13,11 +13,12 @@ class TestLoggout {
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.enableTesting();
+		LoginManager.loggout();
 	}
 
 	@Test
 	void test() {
-		assertNull(LoginManager.getUsername());
+		assertEquals("", LoginManager.getUsername());
 		LoginManager.authorizeUser("t", "t");
 		assertEquals("t", LoginManager.getUsername());
 		LoginManager.loggout();

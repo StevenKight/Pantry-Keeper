@@ -15,7 +15,7 @@ import javafx.scene.layout.AnchorPane;
 /**
  * Defines the view controller for the recipe dialog.
  * 
- * @author Steven Kight
+ * @author Garrett Brenner
  *
  * @version Spring 2023
  *

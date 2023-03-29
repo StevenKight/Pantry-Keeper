@@ -3,8 +3,8 @@ package edu.westga.cs3212.pantrykeeper.model;
 /**
  * Login manager that handles the login system and giving feedback to view.
  * 
- * @author Steven Kight
- * @version Fall 2022
+ * @author Gavin Coppola
+ * @version Spring 2023
  */
 public class LoginManager {
 

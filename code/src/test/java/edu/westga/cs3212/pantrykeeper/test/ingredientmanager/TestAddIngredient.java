@@ -72,7 +72,7 @@ class TestAddIngredient {
 
 		this.testIngredients(test, 4);
 	}
-	
+
 	@Test
 	void testAddOneRecipeIngredient() {
 		IngredientManager test = new IngredientManager("testRecipe");
@@ -95,18 +95,18 @@ class TestAddIngredient {
 	}
 
 	private void testIngredients(IngredientManager test, int numberIngredients) throws MultipleFailuresError {
-		
+
 		ArrayList<Ingredient> expected = new ArrayList<Ingredient>();
 		for (int i = 0; i < numberIngredients; i++) {
 			String name = "Test " + i;
 			Ingredient testIngredient = new Ingredient(name, 5, Measurement.QUANTITY);
-			
+
 			expected.add(testIngredient);
 			assertTrue(test.addIngredient(testIngredient));
 		}
 
 		assertEquals(expected.size(), test.getIngredients().size());
-		
+
 		for (int i = 0; i < expected.size(); i++) {
 			assertIngredients(expected.get(i), test.getIngredients().get(i));
 		}
