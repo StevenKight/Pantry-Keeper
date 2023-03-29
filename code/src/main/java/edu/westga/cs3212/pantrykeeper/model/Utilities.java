@@ -56,8 +56,8 @@ public class Utilities {
 		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String INSERT_INGREDIENTS_FOR_RECIPE = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String REMOVE_INGREDIENTS_FOR_USER = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND username=\"%4$s\"";
-		public static final String REMOVE_INGREDIENTS_FOR_RECIPE = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND recipename=\"%5$s\"";
-		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"t\"";
+		public static final String REMOVE_INGREDIENTS_FOR_RECIPE = "DELETE FROM Ingredients WHERE ingredientName=\"%1$s\" AND quantity=%2$s AND ingredientType=\"%3$s\" AND recipename=\"%4$s\"";
+		public static final String DELETE_TEST_INGREDIENTS = "DELETE FROM Ingredients WHERE username=\"t\" OR recipename=\"testRecipe\"";
 	}
 
 	/**

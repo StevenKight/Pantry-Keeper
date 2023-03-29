@@ -494,7 +494,7 @@ public class ConnectionManager {
 	private static boolean mockDoesIngredientExist(Ingredient ingredient) {
 		String query = Utilities.SQLConstants.SELECT_SPECIFIC_INGREDIENTS;
 		query = String.format(query, ingredient.getName(), ingredient.getQuantity(),
-				ingredient.getIngredientMeasurementType(), LoginManager.getUsername());
+				ingredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
 		try {
 			return retreiveDataSQL(query).size() >= 1;
 		} catch (SQLException exception) {

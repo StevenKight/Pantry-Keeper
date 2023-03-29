@@ -75,22 +75,19 @@ public class IngredientManager {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
 
-		if (this.doesIngredientExist(newIngredient)) { // TODO: Test adding ingredient that already exists
+		if (this.doesIngredientExist(newIngredient)) {
 			return false;
 		}
 
 		boolean added = false;
-		if (this.recipe == null) { // TODO: Test recipe
+		if (this.recipe == null) {
 			added = ConnectionManager.addUserIngredient(newIngredient);
 		} else {
 			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
 		}
-
-		if (added) { // TODO: Test invalid add
-			this.loadAllIngredients();
-			return true;
-		}
-		return false;
+		
+		this.loadAllIngredients();
+		return added;
 	}
 
 	/**
@@ -120,7 +117,7 @@ public class IngredientManager {
 		}
 
 		boolean remove = false;
-		if (this.recipe == null) { // TODO: Test recipe
+		if (this.recipe == null) {
 			remove = ConnectionManager.removeUserIngredient(removeIngredient);
 		} else {
 			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);

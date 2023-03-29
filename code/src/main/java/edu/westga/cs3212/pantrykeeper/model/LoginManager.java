@@ -1,7 +1,5 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
-import java.sql.SQLException;
-
 /**
  * Login manager that handles the login system and giving feedback to view.
  * 
@@ -51,7 +49,7 @@ public class LoginManager {
 	 * 
 	 * @return boolean true if added, false if not
 	 */
-	public static boolean createAccount(String inputedUsername, String inputedPassword) throws SQLException {
+	public static boolean createAccount(String inputedUsername, String inputedPassword) {
 		if (inputedUsername.isBlank() || inputedPassword.isBlank()) {
 			return false;
 		}
@@ -74,7 +72,7 @@ public class LoginManager {
 	 * 
 	 * @return boolean true if exists, false if not
 	 */
-	public static boolean containsUsername(String username) throws SQLException {
+	public static boolean containsUsername(String username) {
 		return ConnectionManager.checkIfUserExists(username);
 	}
 
