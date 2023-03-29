@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class to define a IngredientManager object.
- * This is a wrapper for a list of ingredients.
+ * Class to define a IngredientManager object. This is a wrapper for a list of
+ * ingredients.
  * 
  * @author Steven Kight
  * @version Spring 2023
@@ -16,7 +16,6 @@ public class IngredientManager {
 
 	private ArrayList<Ingredient> ingredients;
 
-	private String username;
 	private String recipe;
 
 	/**
@@ -26,16 +25,13 @@ public class IngredientManager {
 	 */
 	public IngredientManager(String recipe) {
 		this.recipe = recipe;
-		this.username = LoginManager.getUsername();
 		this.ingredients = new ArrayList<Ingredient>();
-		
+
 		this.loadAllIngredients();
 	}
-	
+
 	/**
 	 * Loads all ingredients in pantry for given user into class.
-	 * 
-	 * @param username The username of the user logged in.
 	 */
 	public IngredientManager() {
 		this(null);
@@ -52,29 +48,14 @@ public class IngredientManager {
 
 	private void loadAllIngredients() {
 		this.ingredients.clear();
-		
+
 		List<Ingredient> ingredientsResponse = new ArrayList<Ingredient>();
 		if (this.recipe == null) {
 			ingredientsResponse = ConnectionManager.loadAllUserIngredients();
+		} else {
+			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.recipe);
 		}
-		else { // TODO: Move to server
-			String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER_RECIPE;
-			query = String.format(query, this.recipe);
-			try {
-				ArrayList<Object[]> rows = ConnectionManager.retreiveDataSQL(query);
-				
-				for(Object[] row : rows) {
-					String name = (String) row[0];
-					int quantity = (int) row[1];
-					String measurementAbbrev = (String) row[2];
-					
-					ingredientsResponse.add(new Ingredient(name, quantity, Measurement.of(measurementAbbrev)));
-				}
-			} catch (SQLException e) {
-				ingredientsResponse = new ArrayList<Ingredient>();
-			}
-		}
-		
+
 		this.ingredients.addAll(ingredientsResponse);
 	}
 
@@ -94,29 +75,22 @@ public class IngredientManager {
 			throw new NullPointerException("New ingredient cannot be null.");
 		}
 
-		if (doesIngredientExist(newIngredient)) { // TODO: Test adding ingredient that already exists
+		if (this.doesIngredientExist(newIngredient)) { // TODO: Test adding ingredient that already exists
 			return false;
 		}
-		
-		if (this.recipe == null) { // TODO: Test recipe
 
-			if (ConnectionManager.addIngredient(newIngredient)) {
-				this.loadAllIngredients();
-				return true;
-			}
-			return false;
+		boolean added = false;
+		if (this.recipe == null) { // TODO: Test recipe
+			added = ConnectionManager.addUserIngredient(newIngredient);
+		} else {
+			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
 		}
-		else { // TODO: Move to server
-			String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
-			query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(), 
-					newIngredient.getIngredientMeasurementType().getAbbrev(), this.recipe);
-			
-			try {
-				return ConnectionManager.alterDataSQL(query);
-			} catch (SQLException e) {
-				return false;
-			}
+
+		if (added) { // TODO: Test invalid add
+			this.loadAllIngredients();
+			return true;
 		}
+		return false;
 	}
 
 	/**
@@ -145,25 +119,12 @@ public class IngredientManager {
 			return false;
 		}
 
-		String query = ""; // TODO: Move to server
+		boolean remove = false;
 		if (this.recipe == null) { // TODO: Test recipe
-			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
-			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
-					removeIngredient.getIngredientMeasurementType().getAbbrev(), this.username);
+			remove = ConnectionManager.removeUserIngredient(removeIngredient);
+		} else {
+			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);
 		}
-		else {
-			query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_RECIPE;
-			query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(), 
-					removeIngredient.getIngredientMeasurementType().getAbbrev(), this.recipe);
-			
-			try {
-				return ConnectionManager.alterDataSQL(query);
-			} catch (SQLException e) {
-				return false;
-			}
-		}
-		
-		boolean remove = ConnectionManager.alterDataSQL(query);;
 
 		this.loadAllIngredients();
 		return remove;

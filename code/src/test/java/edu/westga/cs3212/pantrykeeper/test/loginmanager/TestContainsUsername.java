@@ -11,7 +11,7 @@ import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
 class TestContainsUsername {
-	
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.enableTesting();
@@ -21,8 +21,8 @@ class TestContainsUsername {
 	void testContainsUsername() throws SQLException {
 		assertTrue(LoginManager.containsUsername("Test"));
 	}
-	
-	@Test 
+
+	@Test
 	void testNotContainsUsername() throws SQLException {
 		assertFalse(LoginManager.containsUsername("iaoedjufraed;fikljasdfjae"));
 	}

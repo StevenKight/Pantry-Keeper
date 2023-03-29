@@ -9,7 +9,7 @@ import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
 class TestLoggout {
-	
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.enableTesting();

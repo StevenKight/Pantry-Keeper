@@ -16,7 +16,7 @@ class TestSetQuantity {
 			testIngredient.setQuantity(-1);
 		});
 	}
-	
+
 	@Test
 	void testSetQuantity() {
 		Ingredient testIngredient = new Ingredient("Test", 10, Measurement.OUNCE);

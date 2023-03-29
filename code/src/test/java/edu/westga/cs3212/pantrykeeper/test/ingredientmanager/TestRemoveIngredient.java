@@ -15,9 +15,9 @@ import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 import edu.westga.cs3212.pantrykeeper.model.Measurement;
 
 class TestRemoveIngredient {
-	
+
 	private IngredientManager test;
-	
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.enableTesting();
@@ -28,7 +28,7 @@ class TestRemoveIngredient {
 		LoginManager.authorizeUser("t", "t");
 		this.test = new IngredientManager();
 	}
-	
+
 	@Test
 	void testNullIngredient() {
 		try {
@@ -42,7 +42,7 @@ class TestRemoveIngredient {
 	@Test
 	void testRemoveOneIngredient() {
 		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+
 		try {
 			this.test.addIngredient(testOne);
 			assertTrue(this.test.removeIngredient(testOne));
@@ -51,12 +51,12 @@ class TestRemoveIngredient {
 			fail("SQLException thrown.");
 		}
 	}
-	
+
 	@Test
 	void testRemoveTwoIngredients() {
 		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+
 		try {
 			this.test.addIngredient(testOne);
 			this.test.addIngredient(testTwo);
@@ -67,20 +67,20 @@ class TestRemoveIngredient {
 			fail("SQLException thrown.");
 		}
 	}
-	
+
 	@Test
 	void testRemoveFourIngredients() {
 		Ingredient testOne = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testTwo = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testThree = new Ingredient("Test", 3, Measurement.QUANTITY);
 		Ingredient testFour = new Ingredient("Test", 3, Measurement.QUANTITY);
-		
+
 		try {
 			this.test.addIngredient(testOne);
 			this.test.addIngredient(testTwo);
 			this.test.addIngredient(testThree);
 			this.test.addIngredient(testFour);
-			
+
 			assertTrue(this.test.removeIngredient(testOne));
 			assertTrue(this.test.removeIngredient(testTwo));
 			assertTrue(this.test.removeIngredient(testThree));

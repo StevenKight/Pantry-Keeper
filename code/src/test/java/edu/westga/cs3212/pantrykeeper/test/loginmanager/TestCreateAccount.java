@@ -14,25 +14,25 @@ import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 
 class TestCreateAccount {
-	
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.enableTesting();
 	}
-	
+
 	@AfterEach
 	void removeUser() throws SQLException {
 		String sql = "DELETE FROM Users WHERE username = 'TestUser'";
 		ConnectionManager.alterDataSQL(sql);
 	}
-	
+
 	@Test
 	void testValidInput() throws SQLException {
 		assertTrue(LoginManager.createAccount("TestUser", "Testpass"));
 	}
 
 	@ParameterizedTest
-	@CsvSource ({"'', 'password'", "'TestUserName', ''", "'', ''", "'Test', 'test"})
+	@CsvSource({ "'', 'password'", "'TestUserName', ''", "'', ''", "'Test', 'test" })
 	void testInvalidInput(String user, String pass) throws SQLException {
 		assertFalse(LoginManager.createAccount(user, pass));
 	}

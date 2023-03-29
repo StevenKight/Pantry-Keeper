@@ -12,7 +12,7 @@ import java.util.Map;
  */
 public enum Measurement {
 	OUNCE("oz."), GRAM("gr."), QUANTITY("quant.");
-	
+
 	private static final Map<String, Measurement> MAP = new HashMap<>(values().length, 1);
 
 	static {
@@ -35,7 +35,7 @@ public enum Measurement {
 	public String getAbbrev() {
 		return this.abbrev;
 	}
-	
+
 	/**
 	 * Replaces Value of
 	 * 
@@ -44,7 +44,7 @@ public enum Measurement {
 	 */
 	public static Measurement of(String name) {
 		Measurement result = MAP.get(name);
-		
+
 		return result;
 	}
 }
