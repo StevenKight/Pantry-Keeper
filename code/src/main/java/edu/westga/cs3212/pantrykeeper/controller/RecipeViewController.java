@@ -59,10 +59,17 @@ public class RecipeViewController extends BaseController {
 	}
 
 	public void initialize() {
+		this.loadDisplay();
+	}
+
+	private void loadDisplay() {
 		this.recipeNameLabel.setText(this.recipeData.getRecipeName());
 		this.timeLabel.setText(this.recipeData.getRecipeTotalTime());
 		this.descriptionTextArea.setText(this.recipeData.getRecipeDescription());
 
+		this.stepsListView.getItems().clear();
+		this.ingredientsListView.getItems().clear();
+		
 		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
 		this.ingredientsListView
 				.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
@@ -71,7 +78,7 @@ public class RecipeViewController extends BaseController {
 	@FXML
 	void addIngredientToRecipeClicked(ActionEvent event) throws IOException {
 		Stage dialog = new Stage();
-		Parent root = FXMLLoader.load(AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+		Parent root = FXMLLoader.load(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
 		dialog.setScene(new Scene(root));
 		dialog.setTitle("Add Ingredient");
 		dialog.initModality(Modality.WINDOW_MODAL);
@@ -80,6 +87,8 @@ public class RecipeViewController extends BaseController {
 
 		Ingredient newIngredient = (Ingredient) dialog.getUserData();
 		this.recipeData.getIngredients().addIngredient(newIngredient);
+		
+		this.loadDisplay();
 	}
 
 	@FXML
@@ -91,5 +100,7 @@ public class RecipeViewController extends BaseController {
 		}
 
 		this.recipeData.getIngredients().removeIngredient(selected);
+		
+		this.loadDisplay();
 	}
 }
