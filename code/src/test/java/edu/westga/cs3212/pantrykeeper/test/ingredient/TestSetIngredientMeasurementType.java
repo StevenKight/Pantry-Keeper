@@ -11,15 +11,15 @@ class TestSetIngredientMeasurementType {
 
 	@Test
 	void testSetNullIngredientMeasurementType() {
-		Ingredient testIngredient = new Ingredient("Name",10, Measurement.GRAM);
+		Ingredient testIngredient = new Ingredient("Name", 10, Measurement.GRAM);
 		assertThrows(IllegalArgumentException.class, () -> {
 			testIngredient.setIngredientMeasurementType(null);
 		});
 	}
-	
+
 	@Test
 	void testSetIngredientMeasurementType() {
-		Ingredient testIngredient = new Ingredient("Name",10, Measurement.GRAM);
+		Ingredient testIngredient = new Ingredient("Name", 10, Measurement.GRAM);
 		testIngredient.setIngredientMeasurementType(Measurement.QUANTITY);
 		assertEquals(Measurement.QUANTITY, testIngredient.getIngredientMeasurementType());
 	}

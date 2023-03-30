@@ -1,7 +1,6 @@
 package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
-
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

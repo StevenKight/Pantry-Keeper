@@ -12,6 +12,7 @@ import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 
 public class IngredientRequest extends Request {
 	private String username;
+	private String recipe;
 	private Ingredient ingredient;
 
 	/**
@@ -48,5 +49,23 @@ public class IngredientRequest extends Request {
 	 */
 	public void setIngredient(Ingredient ingredient) {
 		this.ingredient = ingredient;
+	}
+
+	/**
+	 * Getter for recipe
+	 * 
+	 * @return the recipe
+	 */
+	public String getRecipe() {
+		return this.recipe;
+	}
+
+	/**
+	 * Setter for recipe
+	 * 
+	 * @param recipe the recipe to set
+	 */
+	public void setRecipe(String recipe) {
+		this.recipe = recipe;
 	}
 }
