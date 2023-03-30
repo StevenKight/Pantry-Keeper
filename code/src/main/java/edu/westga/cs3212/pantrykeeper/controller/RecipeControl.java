@@ -41,8 +41,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -65,49 +63,49 @@ public class RecipeControl extends VBox {
 
 	@FXML
 	private Label recipeIngredientSize;
-	
+
 	@FXML
 	private Pane color;
-	
+
 	private Recipe recipeData;
 
 	/**
 	 * Initializes a new control for a recipe.
 	 * 
-	 * @param name Name of the recipe.
-	 * @param color Color of bottom box.
+	 * @param recipe the recipe.
+	 * @param color  Color of bottom box.
 	 */
-    public RecipeControl(Recipe recipe, String color) {
-    	this.recipeData = recipe;
-    	
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
-        fxmlLoader.setRoot(this);
-        fxmlLoader.setController(this);
-        
-        try {
-            fxmlLoader.load();  
-            
-            this.recipeName.setText(recipe.getRecipeName());
-            this.recipeTime.setText(recipe.getRecipeTotalTime());
-            int recipeSize = recipe.getIngredients().getIngredients().size();
-            String size = Integer.toString(recipeSize) + " ingredients";
-            this.recipeIngredientSize.setText(size);
-            
-            this.color.setStyle(String.format("-fx-background-color: %s;", color));
-            this.color.setOpacity(0.5);
-            
-        } catch (IOException exception) {
-            throw new RuntimeException(exception);
-        }
-    }
-    
-    @FXML
+	public RecipeControl(Recipe recipe, String color) {
+		this.recipeData = recipe;
+
+		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
+		fxmlLoader.setRoot(this);
+		fxmlLoader.setController(this);
+
+		try {
+			fxmlLoader.load();
+
+			this.recipeName.setText(recipe.getRecipeName());
+			this.recipeTime.setText(recipe.getRecipeTotalTime());
+			int recipeSize = recipe.getIngredients().getIngredients().size();
+			String size = Integer.toString(recipeSize) + " ingredients";
+			this.recipeIngredientSize.setText(size);
+
+			this.color.setStyle(String.format("-fx-background-color: %s;", color));
+			this.color.setOpacity(0.5);
+
+		} catch (IOException exception) {
+			throw new RuntimeException(exception);
+		}
+	}
+
+	@FXML
 	private void recipeControlonClick() throws IOException {
-    	FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
-    	RecipeViewController controller = new RecipeViewController(this.recipeData);
-    	loader.setController(controller);
-    	Node root = loader.load();
-    	
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
+		RecipeViewController controller = new RecipeViewController(this.recipeData);
+		loader.setController(controller);
+		Node root = loader.load();
+
 		Stage dialog = new Stage();
 		dialog.setScene(new Scene((Parent) root));
 		dialog.setTitle("Add Ingredient");

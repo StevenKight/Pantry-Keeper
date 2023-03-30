@@ -35,7 +35,7 @@ import javafx.stage.Stage;
  *
  */
 public class MainPageController extends BaseController {
-	
+
 	private IngredientManager usersPantry;
 	private RecipeManager usersRecipeBook;
 
@@ -77,19 +77,19 @@ public class MainPageController extends BaseController {
 	public void initialize() throws SQLException {
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
-		
+
 		this.usersPantry = new IngredientManager();
-		
+
 		this.loadDisplay();
 
 		this.setupButtonBindings();
 	}
-	
+
 	private void loadDisplay() {
 		this.clearDisplay();
-		
+
 		this.displayPantryIngredients();
-		
+
 		this.loadRecipes();
 		this.displayRecipes();
 	}
@@ -99,11 +99,11 @@ public class MainPageController extends BaseController {
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
 	}
-	
+
 	private void loadRecipes() {
 		this.usersRecipeBook = new RecipeManager();
 	}
-	
+
 	private void displayRecipes() {
 		ArrayList<RecipeControl> recipes = this.createRecipeControls();
 		double vboxWidth = this.recipeDisplayBox.getWidth();
@@ -128,10 +128,10 @@ public class MainPageController extends BaseController {
 			this.recipeDisplayBox.getChildren().add(row);
 		}
 	}
-	
+
 	private ArrayList<RecipeControl> createRecipeControls() {
 		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
-		for(Recipe current : this.usersRecipeBook.getRecipes()) {
+		for (Recipe current : this.usersRecipeBook.getRecipes()) {
 			recipes.add(new RecipeControl(current, "red"));
 		}
 		return recipes;
@@ -172,18 +172,17 @@ public class MainPageController extends BaseController {
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
 		Stage dialog = new Stage();
-	    Parent root = FXMLLoader.load(
-	        AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
-	    dialog.setScene(new Scene(root));
-	    dialog.setTitle("Add Ingredient");
-	    dialog.initModality(Modality.WINDOW_MODAL);
-	    dialog.initOwner((Stage) this.welcomeUserLabel.getScene().getWindow());
-	    dialog.showAndWait();
-	    
-	    Ingredient newIngredient = (Ingredient)dialog.getUserData();
-	    this.usersPantry.addIngredient(newIngredient);
-	    
-	    this.loadDisplay();
+		Parent root = FXMLLoader.load(AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+		dialog.setScene(new Scene(root));
+		dialog.setTitle("Add Ingredient");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.initOwner((Stage) this.welcomeUserLabel.getScene().getWindow());
+		dialog.showAndWait();
+
+		Ingredient newIngredient = (Ingredient) dialog.getUserData();
+		this.usersPantry.addIngredient(newIngredient);
+
+		this.loadDisplay();
 	}
 
 	@FXML
@@ -193,7 +192,7 @@ public class MainPageController extends BaseController {
 		if (selected == null) {
 			throw new NullPointerException("No ingredient selected");
 		}
-		
+
 		this.usersPantry.removeIngredient(selected);
 		this.loadDisplay();
 	}

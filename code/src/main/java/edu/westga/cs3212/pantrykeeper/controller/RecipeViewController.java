@@ -1,15 +1,23 @@
 package edu.westga.cs3212.pantrykeeper.controller;
 
+import java.io.IOException;
+import java.sql.SQLException;
+
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
+import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class RecipeViewController extends BaseController {
@@ -40,22 +48,48 @@ public class RecipeViewController extends BaseController {
 
 	@FXML
 	private Button removeStepButton;
-	
+
 	@FXML
 	private AnchorPane stageBackground;
-	
+
 	private Recipe recipeData;
-	
+
 	public RecipeViewController(Recipe recipe) {
 		this.recipeData = recipe;
 	}
-	
+
 	public void initialize() {
 		this.recipeNameLabel.setText(this.recipeData.getRecipeName());
 		this.timeLabel.setText(this.recipeData.getRecipeTotalTime());
 		this.descriptionTextArea.setText(this.recipeData.getRecipeDescription());
-		
+
 		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
-		this.ingredientsListView.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
+		this.ingredientsListView
+				.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
+	}
+
+	@FXML
+	void addIngredientToRecipeClicked(ActionEvent event) throws IOException {
+		Stage dialog = new Stage();
+		Parent root = FXMLLoader.load(AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+		dialog.setScene(new Scene(root));
+		dialog.setTitle("Add Ingredient");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.initOwner((Stage) this.stageBackground.getScene().getWindow());
+		dialog.showAndWait();
+
+		Ingredient newIngredient = (Ingredient) dialog.getUserData();
+		this.recipeData.getIngredients().addIngredient(newIngredient);
+	}
+
+	@FXML
+	void removeIngredientClicked(ActionEvent event) throws IOException, SQLException {
+		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
+
+		if (selected == null) {
+			throw new NullPointerException("No ingredient selected");
+		}
+
+		this.recipeData.getIngredients().removeIngredient(selected);
 	}
 }

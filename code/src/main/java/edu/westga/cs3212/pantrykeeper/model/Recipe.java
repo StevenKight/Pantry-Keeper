@@ -18,29 +18,32 @@ public class Recipe {
 	/**
 	 * Creates a new recipe object
 	 * 
-	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty() && recipeDesc != null
+	 * @preconditions recipename != null && !recipeName.isBlank() &&
+	 *                !recipeName.isEmpty() && recipeDesc != null
 	 * @postconditions none
 	 * 
-	 * @param recipeName the name of the recipe
-	 * @param recipeDesc the description of the recipe
+	 * @param recipeName  the name of the recipe
+	 * @param recipeDesc  the description of the recipe
 	 * @param recipeHours the hours it takes to make the recipe
-	 * @param recipeMins the minutes it takes to make the recipe
+	 * @param recipeMins  the minutes it takes to make the recipe
 	 */
 	public Recipe(String recipeName, String recipeDesc, String recipeHours, String recipeMins) {
 		this(recipeName, recipeDesc, recipeHours, recipeMins, false);
 		this.ingredients = new IngredientManager(recipeName);
 	}
-	
+
 	/**
 	 * Creates a new recipe object
 	 * 
-	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty() && recipeDesc != null
+	 * @preconditions recipename != null && !recipeName.isBlank() &&
+	 *                !recipeName.isEmpty() && recipeDesc != null
 	 * @postconditions none
 	 * 
-	 * @param recipeName the name of the recipe
-	 * @param recipeDesc the description of the recipe
+	 * @param recipeName  the name of the recipe
+	 * @param recipeDesc  the description of the recipe
 	 * @param recipeHours the hours it takes to make the recipe
-	 * @param recipeMins the minutes it takes to make the recipe
+	 * @param recipeMins  the minutes it takes to make the recipe
+	 * @param test
 	 */
 	public Recipe(String recipeName, String recipeDesc, String recipeHours, String recipeMins, boolean test) {
 		if (recipeName == null) {
@@ -72,7 +75,8 @@ public class Recipe {
 	/**
 	 * Sets the recipe name.
 	 * 
-	 * @preconditions recipename != null && !recipeName.isBlank() && !recipeName.isEmpty()
+	 * @preconditions recipename != null && !recipeName.isBlank() &&
+	 *                !recipeName.isEmpty()
 	 * @postconditions none
 	 * 
 	 * @param recipeName the recipeName to set
@@ -160,9 +164,11 @@ public class Recipe {
 	}
 
 	/**
+	 * gets the ingredients
+	 * 
 	 * @return the ingredients
 	 */
 	public IngredientManager getIngredients() {
-		return ingredients;
+		return this.ingredients;
 	}
 }
