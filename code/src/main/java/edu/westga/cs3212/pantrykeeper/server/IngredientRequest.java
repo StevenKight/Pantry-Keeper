@@ -57,7 +57,7 @@ public class IngredientRequest extends Request {
 	 * @return the recipe
 	 */
 	public String getRecipe() {
-		return recipe;
+		return this.recipe;
 	}
 
 	/**

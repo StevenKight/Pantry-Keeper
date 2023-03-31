@@ -32,7 +32,7 @@ class TestSetName {
 			testIngredient.setName(" ");
 		});
 	}
-	
+
 	@Test
 	void testSetName() {
 		Ingredient testIngredient = new Ingredient("Name", 10, Measurement.QUANTITY);

@@ -20,6 +20,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+/**
+ * Defines the view controller for the recipe dialog.
+ * 
+ * @author Garrett Brenner
+ *
+ * @version Spring 2023
+ *
+ */
 public class RecipeViewController extends BaseController {
 
 	@FXML
@@ -54,10 +62,20 @@ public class RecipeViewController extends BaseController {
 
 	private Recipe recipeData;
 
+	/**
+	 * Constructor to initialize the recipe.
+	 * 
+	 * @param recipe The recipe to load.
+	 */
 	public RecipeViewController(Recipe recipe) {
 		this.recipeData = recipe;
 	}
 
+	/**
+	 * Initializes the controller
+	 * 
+	 * @throws SQLException
+	 */
 	public void initialize() {
 		this.loadDisplay();
 	}

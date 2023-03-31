@@ -50,7 +50,7 @@ import javafx.stage.Stage;
 /**
  * Sample custom control hosting a text field and a button.
  * 
- * @author Steven Kight, Garrett Brenner
+ * @author Steven Kight and Garrett Brenner
  * @version spring 2023
  */
 public class RecipeControl extends VBox {
@@ -72,7 +72,7 @@ public class RecipeControl extends VBox {
 	/**
 	 * Initializes a new control for a recipe.
 	 * 
-	 * @param recipe the recipe.
+	 * @param recipe The recipe to display.
 	 * @param color  Color of bottom box.
 	 */
 	public RecipeControl(Recipe recipe, String color) {
@@ -108,7 +108,7 @@ public class RecipeControl extends VBox {
 
 		Stage dialog = new Stage();
 		dialog.setScene(new Scene((Parent) root));
-		dialog.setTitle("Add Ingredient");
+		dialog.setTitle(this.recipeData.getRecipeName() + " recipe.");
 		dialog.initModality(Modality.WINDOW_MODAL);
 		dialog.initOwner((Stage) this.recipeName.getScene().getWindow());
 		dialog.showAndWait();

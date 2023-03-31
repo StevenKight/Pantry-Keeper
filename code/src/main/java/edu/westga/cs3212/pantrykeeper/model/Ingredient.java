@@ -15,9 +15,9 @@ public class Ingredient {
 	private String name;
 	@SerializedName("quantity")
 	private int quantity;
-	
+
 	private Measurement ingredientMeasurementType;
-	
+
 	@SerializedName("ingredientType")
 	private String ingredientMeasurementString;
 
@@ -72,6 +72,11 @@ public class Ingredient {
 	}
 
 	/**
+	 * Sets the ingredient measurement string.
+	 * 
+	 * @precondition none
+	 * @postcondition this.ingredientMeasurementString.equals(ingredientMeasurementString)
+	 * 
 	 * @param ingredientMeasurementString the ingredientMeasurementString to set
 	 */
 	public void setIngredientMeasurementString(String ingredientMeasurementString) {
@@ -136,14 +141,13 @@ public class Ingredient {
 		}
 		this.ingredientMeasurementType = ingredientMeasurementType;
 	}
-	
+
 	/**
 	 * Updates the measurement type after serialize.
-	 * TODO: Test this method
 	 * 
 	 * @precondition none
-	 * @postcondition this.ingredientMeasurementType == Measurement 
-	 * 					if Measurement.getAbbrev() == ingredientMeasurementString
+	 * @postcondition this.ingredientMeasurementType == Measurement if
+	 *                Measurement.getAbbrev() == ingredientMeasurementString
 	 * 
 	 */
 	public void updateIngredientMeasurementType() {
@@ -153,7 +157,7 @@ public class Ingredient {
 				return;
 			}
 		}
-		
+
 		throw new IllegalArgumentException(this.ingredientMeasurementString + " is not a valid measurement.");
 	}
 
