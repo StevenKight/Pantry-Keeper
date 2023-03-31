@@ -23,24 +23,58 @@ import javafx.stage.Stage;
 public class AddPageController extends BaseController {
 
 	private Ingredient newIngredient;
+	private Ingredient existingIngredient;
 
 	@FXML
 	private Button submitButton;
+
 	@FXML
 	private TextField ingredientName;
+
 	@FXML
 	private TextField quantity;
+
 	@FXML
 	private ComboBox<String> measurements;
 
 	/**
+	 * Instantiates a new adds the page controller.
+	 *
+	 * @param toEdit the to edit
+	 */
+	public AddPageController(Ingredient toEdit) {
+		this.existingIngredient = toEdit;
+	}
+
+	/**
+	 * Instantiates a new adds the page controller.
+	 */
+	public AddPageController() {
+		this(null);
+	}
+
+	/**
+	 * Gets the new ingredient.
+	 *
+	 * @return the new ingredient
+	 */
+	public Ingredient getNewIngredient() {
+		return this.newIngredient;
+	}
+
+	/**
 	 * Initializes the view of the add page.
-	 * 
-	 * @throws SQLException
 	 */
 	public void initialize() {
 		this.setupConditionComboBox();
 		this.setupButtonEnabling();
+
+		if (this.existingIngredient != null) {
+			this.ingredientName.setText(this.existingIngredient.getName());
+			this.quantity.setText(Integer.toString(this.existingIngredient.getQuantity()));
+			this.measurements.getSelectionModel()
+					.select(this.existingIngredient.getIngredientMeasurementType().getAbbrev());
+		}
 	}
 
 	@FXML
