@@ -11,6 +11,7 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -18,7 +19,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -91,9 +94,9 @@ public class RecipeViewController extends BaseController {
 		this.stepsListView.getItems().clear();
 		this.ingredientsListView.getItems().clear();
 
-		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
 		this.ingredientsListView
 				.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
+		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
 	}
 
 	private void setupButtonBindings() {
@@ -148,6 +151,36 @@ public class RecipeViewController extends BaseController {
 
 		this.recipeData.getIngredients().removeIngredient(selected);
 
+		this.loadDisplay();
+		this.updateMainPage();
+	}
+
+	@FXML
+	void addStepClicked(ActionEvent event) throws IOException, SQLException {
+		String step = this.displayStepDialog();
+		this.recipeData.getRecipeSteps().add(step);
+		this.loadDisplay();
+		this.updateMainPage();
+	}
+
+	private String displayStepDialog() {
+		TextInputDialog inputDialog = new TextInputDialog();
+		inputDialog.setContentText("Step: ");
+		inputDialog.setHeaderText("Please enter the step.");
+		inputDialog.showAndWait();
+		return inputDialog.getEditor().getText();
+	}
+
+	@FXML
+	void removeStepClicked(ActionEvent event) throws IOException, SQLException {
+		String step = this.stepsListView.getSelectionModel().getSelectedItem();
+		
+		if (step == null) {
+			throw new IllegalArgumentException("Step not selected");
+		}
+
+		this.recipeData.getRecipeSteps().remove(step);
+		
 		this.loadDisplay();
 		this.updateMainPage();
 	}
