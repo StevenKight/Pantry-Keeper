@@ -16,6 +16,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -44,6 +45,9 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private Button removeIngredient;
+
+	@FXML
+	private Button editIngredient;
 
 	@FXML
 	private Button removeRecipe;
@@ -146,8 +150,12 @@ public class MainPageController extends BaseController {
 	private void setupButtonBindings() {
 		this.removeIngredient.disableProperty()
 				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
+		this.editIngredient.disableProperty()
+				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
+
+		this.removeRecipe.setDisable(true); // TODO: figure out binding of objects that cannot be selected
 	}
 
 	@FXML
@@ -161,26 +169,17 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
-		System.out.print("Not yet Implemented");
+		System.out.println("Not yet Implemented");
 	}
 
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
-		System.out.print("Not yet Implemented");
+		System.out.println("Not yet Implemented");
 	}
 
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
-		Stage dialog = new Stage();
-		Parent root = FXMLLoader.load(AddPageController.class.getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
-		dialog.setScene(new Scene(root));
-		dialog.setTitle("Add Ingredient");
-		dialog.initModality(Modality.WINDOW_MODAL);
-		dialog.initOwner((Stage) this.welcomeUserLabel.getScene().getWindow());
-		dialog.showAndWait();
-
-		Ingredient newIngredient = (Ingredient) dialog.getUserData();
-		this.usersPantry.addIngredient(newIngredient);
+		this.displayIngredientDialog(null);
 
 		this.loadDisplay();
 	}
@@ -198,13 +197,49 @@ public class MainPageController extends BaseController {
 	}
 
 	@FXML
+	void editIngredientClicked(ActionEvent event) throws IOException, SQLException {
+		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
+		this.usersPantry.removeIngredient(selected);
+
+		this.displayIngredientDialog(selected);
+
+		this.loadDisplay();
+	}
+
+	private void displayIngredientDialog(Ingredient current) throws IOException {
+		Stage mainStage = (Stage) this.welcomeUserLabel.getScene().getWindow();
+
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+
+		AddPageController controller = null;
+		if (current == null) {
+			controller = new AddPageController();
+		} else {
+			controller = new AddPageController(current);
+		}
+
+		loader.setController(controller);
+		Node root = loader.load();
+
+		Stage dialog = new Stage();
+		dialog.setScene(new Scene((Parent) root));
+		dialog.setTitle("Ingredient Display");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.initOwner(mainStage);
+		dialog.showAndWait();
+
+		Ingredient newIngredient = controller.getNewIngredient();
+		this.usersPantry.addIngredient(newIngredient);
+	}
+
+	@FXML
 	void addShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.print("Not yet Implemented");
+		System.out.println("Not yet Implemented");
 	}
 
 	@FXML
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.print("Not yet Implemented");
+		System.out.println("Not yet Implemented");
 	}
 
 }
