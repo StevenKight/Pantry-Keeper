@@ -2,6 +2,7 @@ package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
 
+import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -25,10 +26,17 @@ public class BaseController {
 	 * @throws IOException
 	 */
 	public void changeScene(Control control, String fxml) throws IOException {
-		Parent root = FXMLLoader.load(getClass().getResource("../" + fxml));
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + fxml));
+		Parent root = loader.load();
 		Scene scene = new Scene(root);
 
 		Stage stage = (Stage) control.getScene().getWindow();
+		
+		if (fxml.equals(Utilities.AppConstants.MAIN_GUI_FXML)) {
+			MainPageController controller = loader.getController();
+			controller.initializeEventHandlers(stage);
+		}
+		
 		stage.setScene(scene);
 
 		stage.show();

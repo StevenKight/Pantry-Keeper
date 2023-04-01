@@ -87,20 +87,19 @@ public class AddPageController extends BaseController {
 			int quantity = Integer.parseInt(this.quantity.getText());
 			String abbrev = this.measurements.getValue();
 
-			this.newIngredient = new Ingredient(name, quantity, Measurement.of(abbrev));
-
-			Stage currentStage = (Stage) this.submitButton.getScene().getWindow();
-			currentStage.setUserData(this.newIngredient);
-
-			currentStage.close();
+			this.closeDialog(new Ingredient(name, quantity, Measurement.of(abbrev)));
 		}
 	}
 
 	@FXML
 	private void cancelAdd() throws IOException {
-		Stage currentStage = (Stage) this.submitButton.getScene().getWindow();
-		currentStage.setUserData(this.newIngredient);
+		this.closeDialog(this.existingIngredient);
+	}
 
+	private void closeDialog(Ingredient data) {
+		this.newIngredient = data;
+
+		Stage currentStage = (Stage) this.submitButton.getScene().getWindow();
 		currentStage.close();
 	}
 

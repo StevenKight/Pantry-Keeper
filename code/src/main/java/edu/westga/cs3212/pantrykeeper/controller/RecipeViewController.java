@@ -6,10 +6,12 @@ import java.sql.SQLException;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -78,6 +80,7 @@ public class RecipeViewController extends BaseController {
 	 */
 	public void initialize() {
 		this.loadDisplay();
+		this.setupButtonBindings();
 	}
 
 	private void loadDisplay() {
@@ -87,26 +90,52 @@ public class RecipeViewController extends BaseController {
 
 		this.stepsListView.getItems().clear();
 		this.ingredientsListView.getItems().clear();
-		
+
 		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
 		this.ingredientsListView
 				.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
 	}
 
+	private void setupButtonBindings() {
+		this.removeIngredientButton.disableProperty()
+				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
+		this.removeStepButton.disableProperty()
+				.bind(Bindings.isNull(this.stepsListView.getSelectionModel().selectedItemProperty()));
+	}
+
 	@FXML
 	void addIngredientToRecipeClicked(ActionEvent event) throws IOException {
+		this.displayIngredientDialog(null);
+
+		this.loadDisplay();
+		this.updateMainPage();
+	}
+
+	private void displayIngredientDialog(Ingredient current) throws IOException {
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
+
+		AddPageController controller = null;
+		if (current == null) {
+			controller = new AddPageController();
+		} else {
+			controller = new AddPageController(current);
+		}
+
+		loader.setController(controller);
+		Node root = loader.load();
+
 		Stage dialog = new Stage();
-		Parent root = FXMLLoader.load(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
-		dialog.setScene(new Scene(root));
-		dialog.setTitle("Add Ingredient");
+		dialog.setScene(new Scene((Parent) root));
+		dialog.setTitle("Ingredient Page");
 		dialog.initModality(Modality.WINDOW_MODAL);
 		dialog.initOwner((Stage) this.stageBackground.getScene().getWindow());
 		dialog.showAndWait();
 
-		Ingredient newIngredient = (Ingredient) dialog.getUserData();
-		this.recipeData.getIngredients().addIngredient(newIngredient);
-		
-		this.loadDisplay();
+		Ingredient newIngredient = controller.getNewIngredient();
+
+		if (newIngredient != null) {
+			this.recipeData.getIngredients().addIngredient(newIngredient);
+		}
 	}
 
 	@FXML
@@ -118,7 +147,15 @@ public class RecipeViewController extends BaseController {
 		}
 
 		this.recipeData.getIngredients().removeIngredient(selected);
-		
+
 		this.loadDisplay();
+		this.updateMainPage();
+	}
+
+	private void updateMainPage() {
+		Stage currentStage = (Stage) this.stageBackground.getScene().getWindow();
+		Stage mainStage = (Stage) currentStage.getOwner();
+
+		mainStage.fireEvent(new ActionEvent());
 	}
 }
