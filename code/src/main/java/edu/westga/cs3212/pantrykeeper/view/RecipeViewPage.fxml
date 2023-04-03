@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="stageBackground" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="stageBackground" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
 	<children>
 		<AnchorPane prefHeight="617.0" prefWidth="338.0">
 			<children>
@@ -24,10 +24,11 @@
 				<TextArea fx:id="descriptionTextArea" editable="false" layoutX="14.0" layoutY="82.0" prefHeight="103.0" prefWidth="307.0" />
 				<ListView fx:id="stepsListView" layoutX="14.0" layoutY="388.0" prefHeight="215.0" prefWidth="307.0" />
 				<ListView fx:id="ingredientsListView" layoutX="14.0" layoutY="188.0" prefHeight="197.0" prefWidth="200.0" />
-				<Button fx:id="addIngredientButton" layoutX="225.0" layoutY="188.0" mnemonicParsing="false" text="Add Ingredient" />
-				<Button fx:id="removeIngredientButton" layoutX="217.0" layoutY="220.0" mnemonicParsing="false" text="Remove Ingredient" />
-				<Button fx:id="addStepButton" layoutX="241.0" layoutY="253.0" mnemonicParsing="false" text="Add Step" />
-				<Button fx:id="removeStepButton" layoutX="230.0" layoutY="287.0" mnemonicParsing="false" text="Remove Step" />
+				<Button fx:id="addIngredientButton" layoutX="225.0" layoutY="188.0" mnemonicParsing="false" onAction="#addIngredientToRecipeClicked" text="Add Ingredient" />
+				<Button fx:id="removeIngredientButton" layoutX="217.0" layoutY="220.0" mnemonicParsing="false" onAction="#removeIngredientClicked" text="Remove Ingredient" />
+				<Button fx:id="addStepButton" layoutX="241.0" layoutY="285.0" mnemonicParsing="false" onAction="#addStepClicked" text="Add Step" />
+				<Button fx:id="removeStepButton" layoutX="230.0" layoutY="320.0" mnemonicParsing="false" onAction="#removeStepClicked" text="Remove Step" />
+            <Button fx:id="editIngredientButton" layoutX="226.0" layoutY="253.0" mnemonicParsing="false" onAction="#editIngredientClicked" text="Edit Ingredient" />
 			</children>
 		</AnchorPane>
 	</children>
