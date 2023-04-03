@@ -97,7 +97,11 @@ public class IngredientManager {
 	 * @return boolean true if it exists false if not
 	 */
 	public boolean doesIngredientExist(Ingredient ingredient) {
-		return ConnectionManager.doesIngredientExist(ingredient);
+		if (this.recipe == null) {
+			return ConnectionManager.doesIngredientExist(ingredient);
+		} else {
+			return ConnectionManager.doesRecpeIngredientExist(ingredient, this.recipe);
+		}
 	}
 
 	/**
