@@ -157,33 +157,44 @@ public class Recipe {
 	public IngredientManager getIngredients() {
 		return this.ingredients;
 	}
-	
+
+	/**
+	 * Adds a step to the recipe
+	 * 
+	 * @param step the step to add
+	 * @return true if step is added
+	 */
 	public boolean addStep(String step) {
-		if(step == null) {
+		if (step == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
 		}
-		if(step.isBlank() | step.isEmpty()) {
+		if (step.isBlank() | step.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
-		
+
 		this.recipeSteps.add(step);
 
 		return this.updateSteps();
 	}
-	
+
+	/**
+	 * Removes the step from the recipe
+	 * 
+	 * @param step the step to remove
+	 * @return true if the step is removed
+	 */
 	public boolean removeStep(String step) {
-		if(step == null) {
+		if (step == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
 		}
-		if(step.isBlank() | step.isEmpty()) {
+		if (step.isBlank() | step.isEmpty()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
-		
+
 		this.recipeSteps.remove(step);
 
 		return this.updateSteps();
 	}
-	
 
 	private boolean updateSteps() {
 		String steps = "";
