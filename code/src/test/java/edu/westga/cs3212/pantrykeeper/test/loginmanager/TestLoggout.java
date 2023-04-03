@@ -12,6 +12,7 @@ class TestLoggout {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.setCommunicationServer();
 		ConnectionManager.enableTesting();
 		LoginManager.loggout();
 	}

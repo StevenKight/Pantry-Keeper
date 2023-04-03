@@ -21,6 +21,7 @@ class TestAddIngredient {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.setCommunicationServer();
 		ConnectionManager.enableTesting();
 	}
 

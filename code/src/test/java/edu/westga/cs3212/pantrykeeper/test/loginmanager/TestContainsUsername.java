@@ -14,6 +14,7 @@ class TestContainsUsername {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.setCommunicationServer();
 		ConnectionManager.enableTesting();
 	}
 

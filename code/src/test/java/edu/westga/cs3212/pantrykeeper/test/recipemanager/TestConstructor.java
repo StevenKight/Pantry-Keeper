@@ -17,6 +17,7 @@ class TestConstructor {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.setCommunicationServer();
 		ConnectionManager.enableTesting();
 
 		for (int i = 0; i < numberOfRecipes; i++) {
