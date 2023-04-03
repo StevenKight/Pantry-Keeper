@@ -168,6 +168,21 @@ public class ConnectionManager {
 	}
 
 	/**
+	 * Adds the recipe step
+	 * 
+	 * @param step       the new step
+	 * @param recipeName the recipe ame
+	 * @return true, if successful
+	 */
+	public static boolean UpdateRecipeStep(String step, String recipeName) {
+		if (isTest) {
+			return mockUpdateRecipeStep(step, recipeName);
+		}
+
+		return mockUpdateRecipeStep(step, recipeName); // FIXME Utilize server
+	}
+
+	/**
 	 * Removes the user ingredient.
 	 *
 	 * @param removeIngredient the remove ingredient
@@ -392,6 +407,20 @@ public class ConnectionManager {
 		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
 		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
 				newIngredient.getIngredientMeasurementType().getAbbrev(), recipeName);
+
+		return runAlterCommand(query);
+	}
+
+	/**
+	 * Mock add recipe Step
+	 * 
+	 * @param step       the new Step
+	 * @param recipeName the reciep name
+	 * @return true if successful
+	 */
+	private static boolean mockUpdateRecipeStep(String step, String recipeName) {
+		String query = Utilities.SQLConstants.INSERT_STEP_FOR_RECIPE;
+		query = String.format(query, step, recipeName, LoginManager.getUsername());
 
 		return runAlterCommand(query);
 	}

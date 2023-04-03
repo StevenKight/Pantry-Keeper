@@ -14,6 +14,7 @@ import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -35,7 +36,7 @@ import javafx.stage.Stage;
  * @version Spring 2023
  *
  */
-public class MainPageController extends BaseController {
+public class MainPageController extends BaseController implements EventHandler<ActionEvent> {
 
 	private IngredientManager usersPantry;
 	private RecipeManager usersRecipeBook;
@@ -72,6 +73,10 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private ListView<Ingredient> shoppingListView;
+
+	public void initializeEventHandlers(Stage stage) {
+		stage.addEventHandler(ActionEvent.ACTION, this);
+	}
 
 	/**
 	 * Initializes the controller
@@ -223,13 +228,16 @@ public class MainPageController extends BaseController {
 
 		Stage dialog = new Stage();
 		dialog.setScene(new Scene((Parent) root));
-		dialog.setTitle("Ingredient Display");
+		dialog.setTitle("Ingredient Page");
 		dialog.initModality(Modality.WINDOW_MODAL);
 		dialog.initOwner(mainStage);
 		dialog.showAndWait();
 
 		Ingredient newIngredient = controller.getNewIngredient();
-		this.usersPantry.addIngredient(newIngredient);
+		
+		if (newIngredient != null) {
+			this.usersPantry.addIngredient(newIngredient);
+		}
 	}
 
 	@FXML
@@ -241,5 +249,13 @@ public class MainPageController extends BaseController {
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
 		System.out.println("Not yet Implemented");
 	}
+
+	@Override
+	public void handle(ActionEvent event) {
+		if (event.getSource() == event.getTarget()) {
+			this.loadDisplay();
+			event.consume();
+		}
+	};
 
 }
