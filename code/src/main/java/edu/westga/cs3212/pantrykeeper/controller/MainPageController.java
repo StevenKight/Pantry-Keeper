@@ -111,6 +111,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	private void loadRecipes() {
 		this.usersRecipeBook = new RecipeManager();
+		this.usersRecipeBook.loadMakability(this.usersPantry);
 	}
 
 	private void displayRecipes() {
@@ -141,7 +142,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private ArrayList<RecipeControl> createRecipeControls() {
 		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
 		for (Recipe current : this.usersRecipeBook.getRecipes()) {
-			recipes.add(new RecipeControl(current, "red"));
+			recipes.add(new RecipeControl(current));
 		}
 		return recipes;
 	}

@@ -130,5 +130,19 @@ public class IngredientManager {
 		this.loadAllIngredients();
 		return remove;
 	}
+	
+	public boolean contains(Ingredient ingredient) {
+		for (Ingredient current : this.ingredients) {
+			boolean names = ingredient.getName().equalsIgnoreCase(current.getName());
+			boolean qty = ingredient.getQuantity() == current.getQuantity();
+			boolean measurements = ingredient.getIngredientMeasurementType().equals(current.getIngredientMeasurementType());
+			
+			if (names && qty && measurements) {
+				return true;
+			}
+		}
+		
+		return false;
+	}
 
 }
