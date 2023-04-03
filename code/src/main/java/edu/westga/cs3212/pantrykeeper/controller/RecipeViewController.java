@@ -55,6 +55,9 @@ public class RecipeViewController extends BaseController {
 	private Button removeIngredientButton;
 
 	@FXML
+	private Button editIngredientButton;
+
+	@FXML
 	private Button addStepButton;
 
 	@FXML
@@ -102,6 +105,8 @@ public class RecipeViewController extends BaseController {
 				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
 		this.removeStepButton.disableProperty()
 				.bind(Bindings.isNull(this.stepsListView.getSelectionModel().selectedItemProperty()));
+		this.editIngredientButton.disableProperty()
+				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
 	}
 
 	@FXML
@@ -140,6 +145,16 @@ public class RecipeViewController extends BaseController {
 	}
 
 	@FXML
+	void editIngredientClicked(ActionEvent event) throws IOException, SQLException {
+		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
+		this.recipeData.getIngredients().removeIngredient(selected);
+
+		this.displayIngredientDialog(selected);
+
+		this.loadDisplay();
+	}
+
+	@FXML
 	void removeIngredientClicked(ActionEvent event) throws IOException, SQLException {
 		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
 
@@ -156,7 +171,9 @@ public class RecipeViewController extends BaseController {
 	@FXML
 	void addStepClicked(ActionEvent event) throws IOException, SQLException {
 		String step = this.displayStepDialog();
-		this.recipeData.getRecipeSteps().add(step);
+		
+		this.recipeData.addStep(step);
+		
 		this.loadDisplay();
 		this.updateMainPage();
 	}
@@ -166,19 +183,19 @@ public class RecipeViewController extends BaseController {
 		inputDialog.setContentText("Step: ");
 		inputDialog.setHeaderText("Please enter the step.");
 		inputDialog.showAndWait();
-		return inputDialog.getEditor().getText();
+		return "- " + inputDialog.getEditor().getText();
 	}
 
 	@FXML
 	void removeStepClicked(ActionEvent event) throws IOException, SQLException {
 		String step = this.stepsListView.getSelectionModel().getSelectedItem();
-		
+
 		if (step == null) {
 			throw new IllegalArgumentException("Step not selected");
 		}
 
-		this.recipeData.getRecipeSteps().remove(step);
-		
+		this.recipeData.removeStep(step);
+
 		this.loadDisplay();
 		this.updateMainPage();
 	}

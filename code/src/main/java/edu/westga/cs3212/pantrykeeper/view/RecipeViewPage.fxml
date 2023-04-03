@@ -26,8 +26,9 @@
 				<ListView fx:id="ingredientsListView" layoutX="14.0" layoutY="188.0" prefHeight="197.0" prefWidth="200.0" />
 				<Button fx:id="addIngredientButton" layoutX="225.0" layoutY="188.0" mnemonicParsing="false" onAction="#addIngredientToRecipeClicked" text="Add Ingredient" />
 				<Button fx:id="removeIngredientButton" layoutX="217.0" layoutY="220.0" mnemonicParsing="false" onAction="#removeIngredientClicked" text="Remove Ingredient" />
-				<Button fx:id="addStepButton" layoutX="241.0" layoutY="253.0" mnemonicParsing="false" onAction="#addStepClicked" text="Add Step" />
-				<Button fx:id="removeStepButton" layoutX="230.0" layoutY="287.0" mnemonicParsing="false" onAction="#removeStepClicked" text="Remove Step" />
+				<Button fx:id="addStepButton" layoutX="241.0" layoutY="285.0" mnemonicParsing="false" onAction="#addStepClicked" text="Add Step" />
+				<Button fx:id="removeStepButton" layoutX="230.0" layoutY="320.0" mnemonicParsing="false" onAction="#removeStepClicked" text="Remove Step" />
+            <Button fx:id="editIngredientButton" layoutX="226.0" layoutY="253.0" mnemonicParsing="false" onAction="#editIngredientClicked" text="Edit Ingredient" />
 			</children>
 		</AnchorPane>
 	</children>

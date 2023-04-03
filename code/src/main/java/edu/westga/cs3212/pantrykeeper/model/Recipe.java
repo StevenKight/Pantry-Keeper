@@ -157,4 +157,40 @@ public class Recipe {
 	public IngredientManager getIngredients() {
 		return this.ingredients;
 	}
+	
+	public boolean addStep(String step) {
+		if(step == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
+		}
+		if(step.isBlank() | step.isEmpty()) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
+		}
+		
+		this.recipeSteps.add(step);
+
+		return this.updateSteps();
+	}
+	
+	public boolean removeStep(String step) {
+		if(step == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
+		}
+		if(step.isBlank() | step.isEmpty()) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
+		}
+		
+		this.recipeSteps.remove(step);
+
+		return this.updateSteps();
+	}
+	
+
+	private boolean updateSteps() {
+		String steps = "";
+		for (String currStep : this.recipeSteps) {
+			steps += currStep + "::`::";
+		}
+
+		return ConnectionManager.UpdateRecipeStep(steps, this.recipeName);
+	}
 }
