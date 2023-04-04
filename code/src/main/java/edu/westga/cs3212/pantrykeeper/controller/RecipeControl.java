@@ -73,7 +73,6 @@ public class RecipeControl extends VBox {
 	 * Initializes a new control for a recipe.
 	 * 
 	 * @param recipe The recipe to display.
-	 * @param color  Color of bottom box.
 	 */
 	public RecipeControl(Recipe recipe) {
 		this.recipeData = recipe;

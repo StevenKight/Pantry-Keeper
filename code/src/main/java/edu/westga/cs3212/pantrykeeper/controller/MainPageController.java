@@ -87,6 +87,11 @@ public class MainPageController extends BaseController implements EventHandler<A
 	@FXML
 	private MenuItem noIngredientsMenuItem;
 
+	/**
+	 * Initialize event handlers.
+	 *
+	 * @param stage the stage
+	 */
 	public void initializeEventHandlers(Stage stage) {
 		stage.addEventHandler(ActionEvent.ACTION, this);
 	}
@@ -305,12 +310,17 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.displayRecipes(sortedRecipes);
 	}
 
+	/**
+	 * Handle.
+	 *
+	 * @param event the event
+	 */
 	@Override
 	public void handle(ActionEvent event) {
 		if (event.getSource() == event.getTarget()) {
 			this.loadDisplay();
 			event.consume();
 		}
-	};
+	}
 
 }

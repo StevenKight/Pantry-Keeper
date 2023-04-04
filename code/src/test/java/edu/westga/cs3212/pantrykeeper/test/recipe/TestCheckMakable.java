@@ -15,7 +15,7 @@ import edu.westga.cs3212.pantrykeeper.model.Measurement;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 
-class TestcheckMakable {
+class TestCheckMakable {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
