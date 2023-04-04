@@ -105,8 +105,6 @@ public class MainPageController extends BaseController implements EventHandler<A
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
 
-		this.usersPantry = new IngredientManager();
-
 		this.loadDisplay();
 
 		this.setupButtonBindings();
@@ -115,10 +113,15 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private void loadDisplay() {
 		this.clearDisplay();
 
+		this.loadPantry();
 		this.displayPantryIngredients();
 
 		this.loadRecipes();
 		this.displayRecipes(this.createRecipeControls());
+	}
+
+	private void loadPantry() {
+		this.usersPantry = new IngredientManager();
 	}
 
 	private void displayPantryIngredients() {

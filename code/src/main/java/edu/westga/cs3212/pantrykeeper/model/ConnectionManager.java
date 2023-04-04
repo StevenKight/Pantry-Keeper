@@ -351,11 +351,6 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	public static List<Recipe> loadAllUserRecipes() {
-
-		if (isTest) {
-			return mockLoadAllUserRecipes();
-		}
-
 //		RecipeRequest content = new RecipeRequest();
 //		content.setType(Utilities.RequestTypes.GET_RECIPES);
 //		content.setUser(LoginManager.getUsername());
@@ -765,7 +760,6 @@ public class ConnectionManager {
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 			stmt.executeUpdate();
 			return true;
-
 		}
 	}
 
