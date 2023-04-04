@@ -11,7 +11,7 @@ import org.zeromq.ZMQ.Socket;
  * @version Spring 2023
  */
 public class Server extends Communication {
-	
+
 	/**
 	 * Sends a message using a socket connection
 	 * 
@@ -23,7 +23,7 @@ public class Server extends Communication {
 
 		// Socket to talk to server
 		Socket socket = context.socket(ZMQ.REQ);
-		socket.connect("tcp://127.0.0.1:5556");
+		socket.connect("tcp://127.0.0.1:5555");
 
 		socket.send(message);
 

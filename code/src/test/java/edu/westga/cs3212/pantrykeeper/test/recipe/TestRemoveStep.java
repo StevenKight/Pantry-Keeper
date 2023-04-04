@@ -18,42 +18,41 @@ class TestRemoveStep {
 	@Test
 	void testNullStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
-		assertThrows(IllegalArgumentException.class, ()->{
+		assertThrows(IllegalArgumentException.class, () -> {
 			testRecipe.removeStep(null);
 		});
 	}
-	
+
 	@Test
 	void testBlankStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
-		assertThrows(IllegalArgumentException.class, ()->{
+		assertThrows(IllegalArgumentException.class, () -> {
 			testRecipe.removeStep("");
 		});
 	}
-	
+
 	@Test
 	void testEmptyStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
-		assertThrows(IllegalArgumentException.class, ()->{
+		assertThrows(IllegalArgumentException.class, () -> {
 			testRecipe.removeStep(" ");
 		});
 	}
-	
+
 	@Test
 	void testValidStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
 		String step = "New step";
 		testRecipe.addStep(step);
-		
+
 		testRecipe.removeStep(step);
-		
+
 		String steps = "";
-		for(String currStep : testRecipe.getRecipeSteps()) {
+		for (String currStep : testRecipe.getRecipeSteps()) {
 			steps += currStep;
 		}
-		
+
 		assertEquals("", steps);
 	}
-
 
 }

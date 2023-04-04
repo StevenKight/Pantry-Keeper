@@ -130,18 +130,25 @@ public class IngredientManager {
 		this.loadAllIngredients();
 		return remove;
 	}
-	
+
+	/**
+	 * Contains.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
 	public boolean contains(Ingredient ingredient) {
 		for (Ingredient current : this.ingredients) {
 			boolean names = ingredient.getName().equalsIgnoreCase(current.getName());
 			boolean qty = ingredient.getQuantity() <= current.getQuantity();
-			boolean measurements = ingredient.getIngredientMeasurementType().equals(current.getIngredientMeasurementType());
-			
+			boolean measurements = ingredient.getIngredientMeasurementType()
+					.equals(current.getIngredientMeasurementType());
+
 			if (names && qty && measurements) {
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
 

@@ -7,7 +7,7 @@ from request import request_handler
 def run_server():
     context = zmq.Context()
     socket = context.socket(zmq.REP)
-    socket.bind("tcp://127.0.0.1:5556")
+    socket.bind("tcp://127.0.0.1:5555")
 
     while True:
         #  Wait for next request from client

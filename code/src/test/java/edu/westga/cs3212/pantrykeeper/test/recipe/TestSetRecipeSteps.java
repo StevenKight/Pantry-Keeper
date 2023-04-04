@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 
-class TestSetTRecipeSteps {
+class TestSetRecipeSteps {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {

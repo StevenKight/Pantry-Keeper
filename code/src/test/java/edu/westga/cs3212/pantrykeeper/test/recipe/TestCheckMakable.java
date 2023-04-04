@@ -15,7 +15,7 @@ import edu.westga.cs3212.pantrykeeper.model.Measurement;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 
-class TestcheckMakable {
+class TestCheckMakable {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
@@ -71,7 +71,7 @@ class TestcheckMakable {
 		IngredientManager testManager3 = new IngredientManager();
 		testManager3.addIngredient(testIngredient);
 		testRecipe3.checkMakable(testManager3);
-		
+
 		assertEquals(1, testRecipe3.getIsMakable());
 	}
 }

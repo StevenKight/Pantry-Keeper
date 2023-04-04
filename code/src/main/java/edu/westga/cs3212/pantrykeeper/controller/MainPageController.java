@@ -87,6 +87,11 @@ public class MainPageController extends BaseController implements EventHandler<A
 	@FXML
 	private MenuItem noIngredientsMenuItem;
 
+	/**
+	 * Initialize event handlers.
+	 *
+	 * @param stage the stage
+	 */
 	public void initializeEventHandlers(Stage stage) {
 		stage.addEventHandler(ActionEvent.ACTION, this);
 	}
@@ -100,8 +105,6 @@ public class MainPageController extends BaseController implements EventHandler<A
 		String welcomeText = "Welcome " + LoginManager.getUsername();
 		this.welcomeUserLabel.setText(welcomeText);
 
-		this.usersPantry = new IngredientManager();
-
 		this.loadDisplay();
 
 		this.setupButtonBindings();
@@ -110,10 +113,15 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private void loadDisplay() {
 		this.clearDisplay();
 
+		this.loadPantry();
 		this.displayPantryIngredients();
 
 		this.loadRecipes();
 		this.displayRecipes(this.createRecipeControls());
+	}
+
+	private void loadPantry() {
+		this.usersPantry = new IngredientManager();
 	}
 
 	private void displayPantryIngredients() {
@@ -173,7 +181,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
 
-		this.removeRecipe.setDisable(true); // TODO: figure out binding of objects that cannot be selected
+		this.removeRecipe.setDisable(true);
 	}
 
 	@FXML
@@ -305,12 +313,17 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.displayRecipes(sortedRecipes);
 	}
 
+	/**
+	 * Handle.
+	 *
+	 * @param event the event
+	 */
 	@Override
 	public void handle(ActionEvent event) {
 		if (event.getSource() == event.getTarget()) {
 			this.loadDisplay();
 			event.consume();
 		}
-	};
+	}
 
 }

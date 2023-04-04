@@ -28,7 +28,7 @@ class TestCreateAccount {
 	}
 
 	@Test
-	void testValidInput() throws SQLException {
+	void testValidInput() {
 		assertTrue(LoginManager.createAccount("TestUser", "Testpass"));
 	}
 
@@ -36,5 +36,11 @@ class TestCreateAccount {
 	@CsvSource({ "'', 'password'", "'TestUserName', ''", "'', ''", "'Test', 'test" })
 	void testInvalidInput(String user, String pass) throws SQLException {
 		assertFalse(LoginManager.createAccount(user, pass));
+	}
+	
+	@Test
+	void testDuplicateInput() {
+		LoginManager.createAccount("TestUser", "Testpass");
+		assertFalse(LoginManager.createAccount("TestUser", "Testpass"));
 	}
 }

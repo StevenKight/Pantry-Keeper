@@ -2,8 +2,6 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.util.ArrayList;
 
-import com.google.gson.annotations.SerializedName;
-
 /**
  * The Recipe class
  * 
@@ -51,10 +49,6 @@ public class Recipe {
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
 		this.ingredients = new IngredientManager(recipeName);
-	}
-
-	public void setIngredientManager(IngredientManager ingMan) {
-		this.ingredients = ingMan;
 	}
 
 	/**
@@ -210,9 +204,14 @@ public class Recipe {
 			steps += currStep + "::`::";
 		}
 
-		return ConnectionManager.UpdateRecipeStep(steps, this.recipeName);
+		return ConnectionManager.updateRecipeStep(steps, this.recipeName);
 	}
 
+	/**
+	 * Check makable.
+	 *
+	 * @param ingredients the ingredients
+	 */
 	public void checkMakable(IngredientManager ingredients) {
 		if (ingredients == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MANAGER);
@@ -235,9 +234,11 @@ public class Recipe {
 	}
 
 	/**
+	 * Gets the isMakable property.
+	 * 
 	 * @return the isMakable
 	 */
 	public int getIsMakable() {
-		return isMakable;
+		return this.isMakable;
 	}
 }

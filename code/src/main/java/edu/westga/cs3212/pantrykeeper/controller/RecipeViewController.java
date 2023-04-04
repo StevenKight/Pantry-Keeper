@@ -171,9 +171,9 @@ public class RecipeViewController extends BaseController {
 	@FXML
 	void addStepClicked(ActionEvent event) throws IOException, SQLException {
 		String step = this.displayStepDialog();
-		
+
 		this.recipeData.addStep(step);
-		
+
 		this.loadDisplay();
 		this.updateMainPage();
 	}
