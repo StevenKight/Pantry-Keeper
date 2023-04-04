@@ -31,12 +31,12 @@ public class BaseController {
 		Scene scene = new Scene(root);
 
 		Stage stage = (Stage) control.getScene().getWindow();
-		
+
 		if (fxml.equals(Utilities.AppConstants.MAIN_GUI_FXML)) {
 			MainPageController controller = loader.getController();
 			controller.initializeEventHandlers(stage);
 		}
-		
+
 		stage.setScene(scene);
 
 		stage.show();

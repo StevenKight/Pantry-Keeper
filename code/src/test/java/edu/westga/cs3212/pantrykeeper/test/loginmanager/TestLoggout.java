@@ -19,7 +19,7 @@ class TestLoggout {
 
 	@Test
 	void test() {
-		LoginManager test = new LoginManager();
+		new LoginManager();
 		assertEquals("", LoginManager.getUsername());
 		LoginManager.authorizeUser("t", "t");
 		assertEquals("t", LoginManager.getUsername());

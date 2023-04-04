@@ -17,7 +17,7 @@ import edu.westga.cs3212.pantrykeeper.model.RecipeManager;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 
 class TestLoadMakability {
-	
+
 	private static final String query = Utilities.SQLConstants.INSERT_RECIPE_FOR_USER;
 	private IngredientManager testPantry;
 
@@ -30,7 +30,7 @@ class TestLoadMakability {
 	@BeforeEach
 	void setUpBeforeEach() throws Exception {
 		LoginManager.authorizeUser("t", "t");
-		
+
 		this.testPantry = new IngredientManager();
 		this.testPantry.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		this.testPantry.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
@@ -44,104 +44,113 @@ class TestLoadMakability {
 	}
 
 	@Test
-	void testLoadOneMakeableRecipe() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Makeable Test Recipe", "t", "Description", "00:00", "Steps"));
+	void testLoadOneMakeableRecipe() throws Exception {
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Makeable Test Recipe", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipe = new IngredientManager("Makeable Test Recipe");
 		recipe.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(1, currentRecipe.getIsMakable());
 		}
 	}
-	
+
 	@Test
-	void testLoadTwoMakeableRecipes() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Makeable Test Recipe One", "t", "Description", "00:00", "Steps"));
-		ConnectionManager.alterDataSQL(String.format(query, "Makeable Test Recipe Two", "t", "Description", "00:00", "Steps"));
+	void testLoadTwoMakeableRecipes() throws Exception {
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Makeable Test Recipe One", "t", "Description", "00:00", "Steps"));
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Makeable Test Recipe Two", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipeOne = new IngredientManager("Makeable Test Recipe One");
 		IngredientManager recipeTwo = new IngredientManager("Makeable Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(1, currentRecipe.getIsMakable());
 		}
 	}
-	
+
 	@Test
-	void testLoadOnePossibleRecipe() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Possible Test Recipe", "t", "Description", "00:00", "Steps"));
+	void testLoadOnePossibleRecipe() throws Exception {
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Possible Test Recipe", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipe = new IngredientManager("Possible Test Recipe");
 		recipe.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(0, currentRecipe.getIsMakable());
 		}
 	}
-	
+
 	@Test
-	void testLoadTwoPossibleRecipes() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
-		ConnectionManager.alterDataSQL(String.format(query, "Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
+	void testLoadTwoPossibleRecipes() throws Exception {
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipeOne = new IngredientManager("Possible Test Recipe One");
 		IngredientManager recipeTwo = new IngredientManager("Possible Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(0, currentRecipe.getIsMakable());
 		}
 	}
-	
+
 	@Test
-	void testLoadOneNotPossibleRecipe() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Not Possible Test Recipe", "t", "Description", "00:00", "Steps"));
+	void testLoadOneNotPossibleRecipe() throws Exception {
+		ConnectionManager
+				.alterDataSQL(String.format(query, "Not Possible Test Recipe", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipe = new IngredientManager("Not Possible Test Recipe");
 		recipe.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		assertEquals(2, test.getRecipes().get(0).getIngredients().getIngredients().size());
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(-1, currentRecipe.getIsMakable());
 		}
 	}
-	
+
 	@Test
-	void testLoadTwoNotPossibleRecipes() throws Exception {		
-		ConnectionManager.alterDataSQL(String.format(query, "Not Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
-		ConnectionManager.alterDataSQL(String.format(query, "Not Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
+	void testLoadTwoNotPossibleRecipes() throws Exception {
+		ConnectionManager.alterDataSQL(
+				String.format(query, "Not Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
+		ConnectionManager.alterDataSQL(
+				String.format(query, "Not Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
 		IngredientManager recipeOne = new IngredientManager("Not Possible Test Recipe One");
 		IngredientManager recipeTwo = new IngredientManager("Not Possible Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
-		
+
 		RecipeManager test = new RecipeManager();
 		test.loadMakability(this.testPantry);
-		
+
 		for (Recipe currentRecipe : test.getRecipes()) {
 			assertEquals(-1, currentRecipe.getIsMakable());
 		}

@@ -50,7 +50,7 @@ public class RecipeResponse {
 	/**
 	 * Setter for ingredients
 	 * 
-	 * @param ingredients the ingredients to set
+	 * @param recipes the recipes to set
 	 */
 	public void setIngredients(List<Recipe> recipes) {
 		this.recipes = recipes;

@@ -71,7 +71,7 @@ class TestCheckMakable {
 		IngredientManager testManager3 = new IngredientManager();
 		testManager3.addIngredient(testIngredient);
 		testRecipe3.checkMakable(testManager3);
-		
+
 		assertEquals(1, testRecipe3.getIsMakable());
 	}
 }

@@ -15,9 +15,9 @@ import edu.westga.cs3212.pantrykeeper.model.Measurement;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 
 class TestContains {
-	
+
 	private IngredientManager testPantry;
-	
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 		ConnectionManager.setCommunicationServer();
@@ -27,7 +27,7 @@ class TestContains {
 	@BeforeEach
 	void setUpBeforeEach() throws Exception {
 		LoginManager.authorizeUser("t", "t");
-		
+
 		this.testPantry = new IngredientManager();
 		this.testPantry.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		this.testPantry.addIngredient(new Ingredient("Pepper", 9, Measurement.GRAM));
@@ -44,12 +44,12 @@ class TestContains {
 	void testContainsAtIndexZero() {
 		assertTrue(this.testPantry.contains(new Ingredient("Salt", 12, Measurement.OUNCE)));
 	}
-	
+
 	@Test
 	void testContainsAtIndexOne() {
 		assertTrue(this.testPantry.contains(new Ingredient("Pepper", 9, Measurement.GRAM)));
 	}
-	
+
 	@Test
 	void testContainsAtIndexFour() {
 		assertTrue(this.testPantry.contains(new Ingredient("Sugar", 26, Measurement.QUANTITY)));

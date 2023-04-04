@@ -76,7 +76,7 @@ public class RecipeControl extends VBox {
 	 */
 	public RecipeControl(Recipe recipe) {
 		this.recipeData = recipe;
-		
+
 		String color = "red";
 		if (recipe.getIsMakable() == 0) {
 			color = "blue";

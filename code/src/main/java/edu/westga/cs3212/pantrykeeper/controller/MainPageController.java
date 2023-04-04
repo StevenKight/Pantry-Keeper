@@ -178,7 +178,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
 
-		this.removeRecipe.setDisable(true); // TODO: figure out binding of objects that cannot be selected
+		this.removeRecipe.setDisable(true);
 	}
 
 	@FXML
