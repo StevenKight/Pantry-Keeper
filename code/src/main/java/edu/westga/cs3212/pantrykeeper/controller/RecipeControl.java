@@ -75,8 +75,15 @@ public class RecipeControl extends VBox {
 	 * @param recipe The recipe to display.
 	 * @param color  Color of bottom box.
 	 */
-	public RecipeControl(Recipe recipe, String color) {
+	public RecipeControl(Recipe recipe) {
 		this.recipeData = recipe;
+		
+		String color = "red";
+		if (recipe.getIsMakable() == 0) {
+			color = "blue";
+		} else if (recipe.getIsMakable() == 1) {
+			color = "green";
+		}
 
 		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Utilities.AppConstants.RECIPE_CONTROL_FXML));
 		fxmlLoader.setRoot(this);

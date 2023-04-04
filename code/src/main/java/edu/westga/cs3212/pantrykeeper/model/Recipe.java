@@ -16,6 +16,7 @@ public class Recipe {
 	private String recipeTotalTime;
 	private ArrayList<String> recipeSteps;
 	private IngredientManager ingredients;
+	private int isMakable;
 
 	/**
 	 * Creates a new recipe object
@@ -40,6 +41,7 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_DESCRIPTION);
 		}
 
+		this.isMakable = 0;
 		this.recipeName = recipeName;
 		this.recipeDescription = recipeDesc;
 		this.recipeSteps = new ArrayList<String>();
@@ -203,5 +205,33 @@ public class Recipe {
 		}
 
 		return ConnectionManager.UpdateRecipeStep(steps, this.recipeName);
+	}
+
+	public void checkMakable(IngredientManager ingredients) {
+		if (ingredients == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MANAGER);
+		}
+
+		int count = 0;
+		for (Ingredient current : this.ingredients.getIngredients()) {
+			if (ingredients.contains(current)) {
+				count++;
+			}
+		}
+
+		if (count == 0) {
+			this.isMakable = -1;
+		} else if (count == this.ingredients.getIngredients().size()) {
+			this.isMakable = 1;
+		} else {
+			this.isMakable = 0;
+		}
+	}
+
+	/**
+	 * @return the isMakable
+	 */
+	public int getIsMakable() {
+		return isMakable;
 	}
 }

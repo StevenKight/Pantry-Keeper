@@ -123,5 +123,6 @@ public class Utilities {
 		public static final String NULL_RECIPE_STEPS = "Recipe steps cannot be null.";
 		public static final String NULL_STEP_ERROR = "Step cannot be null";
 		public static final String BLANK_OR_EMPTY_STEP_ERROR = "Step cannot be blank or empty";
+		public static final String NULL_INGREDIENT_MANAGER = "Ingredient manger cannot be null.";
 	}
 }
