@@ -105,6 +105,20 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
+    def add_recipe_ingredient(conn, username, recipe, ingredient_name, quantity, ingredient_type):
+        try:
+            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username, recipename) VALUES (?,?,?,?,?)"""
+            cur = conn.cursor()
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username, recipe))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
     def add_user(conn, user, password):
         try:
             sql = """INSERT INTO Users(username, userPassword) VALUES (?, ?)"""

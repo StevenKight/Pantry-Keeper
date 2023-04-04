@@ -49,14 +49,19 @@ def run_server():
             print("Getting recipes")
             recipe = request_handler.GetRecipesRequest(json_message)
             response = recipe.format_response()
-            print(response)
             socket.send_string(response)
         if message["type"] == "getrecipeingredients":
             print("Getting recipe ingredients")
             recipe = request_handler.GetRecipeIngredientsRequest(json_message)
             response = recipe.format_response()
+            socket.send_string(response)
+        if message["type"] == "addrecipeingredient":
+            print("Adding recipe ingredients")
+            recipe = request_handler.AddRecipeIngredientRequest(json_message)
+            response = recipe.format_response()
             print(response)
             socket.send_string(response)
+
 
 if __name__ == "__main__":
     run_server()

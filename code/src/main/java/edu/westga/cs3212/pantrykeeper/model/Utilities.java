@@ -98,6 +98,7 @@ public class Utilities {
 		public static final String CHECK_INGREDIENT = "checkingredient";
 		public static final String GET_RECIPES = "getrecipes";
 		public static final String GET_RECIPE_INGREDIENTS = "getrecipeingredients";
+		public static final String ADD_RECIPE_INGREDIENT = "addrecipeingredient";
 
 	}
 

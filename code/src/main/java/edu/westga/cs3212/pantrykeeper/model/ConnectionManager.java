@@ -165,8 +165,20 @@ public class ConnectionManager {
 		if (isTest) {
 			return mockAddRecipeIngredient(newIngredient, recipeName);
 		}
+		
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(newIngredient);
+		content.setRecipe(recipeName);
 
-		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+		
+//		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
 	}
 
 	/**
