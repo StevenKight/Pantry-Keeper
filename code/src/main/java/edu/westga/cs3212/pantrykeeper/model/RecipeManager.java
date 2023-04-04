@@ -43,9 +43,9 @@ public class RecipeManager {
 		List<Recipe> response = ConnectionManager.loadAllUserRecipes();
 		this.recipes.addAll(response);
 	}
-	
+
 	public void loadMakability(IngredientManager pantry) {
-		for(Recipe current : this.recipes) {
+		for (Recipe current : this.recipes) {
 			current.checkMakable(pantry);
 		}
 	}

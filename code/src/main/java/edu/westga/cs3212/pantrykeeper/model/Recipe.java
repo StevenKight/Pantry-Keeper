@@ -206,15 +206,19 @@ public class Recipe {
 
 		return ConnectionManager.UpdateRecipeStep(steps, this.recipeName);
 	}
-	
+
 	public void checkMakable(IngredientManager ingredients) {
+		if (ingredients == null) {
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_INGREDIENT_MANAGER);
+		}
+
 		int count = 0;
 		for (Ingredient current : this.ingredients.getIngredients()) {
 			if (ingredients.contains(current)) {
 				count++;
 			}
 		}
-		
+
 		if (count == 0) {
 			this.isMakable = -1;
 		} else if (count == this.ingredients.getIngredients().size()) {
