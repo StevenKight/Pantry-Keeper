@@ -43,4 +43,6 @@ public class RecipeManager {
 		List<Recipe> response = ConnectionManager.loadAllUserRecipes();
 		this.recipes.addAll(response);
 	}
+	
+	
 }

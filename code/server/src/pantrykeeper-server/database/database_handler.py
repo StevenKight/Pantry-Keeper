@@ -83,20 +83,19 @@ class DatabaseHandler:
             conn.commit()
             conn.close()
 
-            if json_str:
-                return json.dumps([dict(ix) for ix in rows])
-            return rows
+            return [dict(ix) for ix in rows]
+
         except Error as e:
             print(e)
 
     @staticmethod
-    def select_all_ingredients_for_user_and_recipe(conn, username, recipe):
+    def select_all_ingredients_for_recipe(conn, recipe):
         try:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute(
-                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?) and recipename = (?)""",
-                (username, recipe,)).fetchall()
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = (?)""",
+                (recipe,)).fetchall()
             conn.commit()
             conn.close()
 

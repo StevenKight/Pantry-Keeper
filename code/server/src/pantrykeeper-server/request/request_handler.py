@@ -232,3 +232,26 @@ class GetRecipesRequest:
             "content": self._process_request(),
         }
         return json.dumps(response_dictionary)
+
+
+class GetRecipeIngredientsRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+        self.recipe = data["recipe"]
+
+    def _process_request(self):
+        return database_handler.DatabaseHandler().select_all_ingredients_for_recipe(self.databaseConnection,
+                                                                                    self.recipe)
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{RESPONSE_CODES['success']}",
+            "content": self._process_request(),
+        }
+        return json.dumps(response_dictionary)

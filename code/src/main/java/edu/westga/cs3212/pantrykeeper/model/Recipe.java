@@ -2,6 +2,8 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.util.ArrayList;
 
+import com.google.gson.annotations.SerializedName;
+
 /**
  * The Recipe class
  * 
@@ -14,7 +16,9 @@ public class Recipe {
 	private String recipeName;
 	private String recipeDescription;
 	private String recipeTotalTime;
-	private ArrayList<String> recipeSteps;
+	private ArrayList<String> steps;
+	@SerializedName("recipeSteps")
+	private String recipeSteps;
 	private IngredientManager ingredients;
 
 	/**
@@ -42,13 +46,24 @@ public class Recipe {
 
 		this.recipeName = recipeName;
 		this.recipeDescription = recipeDesc;
-		this.recipeSteps = new ArrayList<String>();
+		this.steps = new ArrayList<String>();
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
 		this.ingredients = new IngredientManager(recipeName);
 	}
 
+	public String getRecipeSteps() {
+		return this.recipeSteps;
+	}
+
+	public void setRecipeSteps(String steps) {
+		this.recipeSteps = steps;
+	}
+
+	public void setIngredientManager(IngredientManager ingMan) {
+		this.ingredients = ingMan;
+	}
 	/**
 	 * Gets the recipe name.
 	 * 
@@ -127,15 +142,15 @@ public class Recipe {
 			this.recipeTotalTime = "00:00";
 		}
 	}
-
-	/**
-	 * Gets the steps fro the recipe.
-	 * 
-	 * @return the recipeSteps
-	 */
-	public ArrayList<String> getRecipeSteps() {
-		return this.recipeSteps;
-	}
+//
+//	/**
+//	 * Gets the steps fro the recipe.
+//	 * 
+//	 * @return the recipeSteps
+//	 */
+//	public ArrayList<String> getRecipeSteps() {
+//		return this.steps;
+//	}
 
 	/**
 	 * Sets the steps for the recipe.
@@ -146,7 +161,7 @@ public class Recipe {
 		if (recipeSteps == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_STEPS);
 		}
-		this.recipeSteps = recipeSteps;
+		this.steps = recipeSteps;
 	}
 
 	/**
@@ -172,7 +187,7 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		this.recipeSteps.add(step);
+		this.steps.add(step);
 
 		return this.updateSteps();
 	}
@@ -191,14 +206,14 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		this.recipeSteps.remove(step);
+		this.steps.remove(step);
 
 		return this.updateSteps();
 	}
 
 	private boolean updateSteps() {
 		String steps = "";
-		for (String currStep : this.recipeSteps) {
+		for (String currStep : this.steps) {
 			steps += currStep + "::`::";
 		}
 
