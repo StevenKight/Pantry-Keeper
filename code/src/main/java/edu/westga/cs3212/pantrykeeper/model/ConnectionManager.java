@@ -165,20 +165,20 @@ public class ConnectionManager {
 		if (isTest) {
 			return mockAddRecipeIngredient(newIngredient, recipeName);
 		}
-		
-		IngredientRequest content = new IngredientRequest();
-		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
-		content.setUser(LoginManager.getUsername());
-		content.setIngredient(newIngredient);
-		content.setRecipe(recipeName);
 
-		Gson gson = new Gson();
+//		IngredientRequest content = new IngredientRequest();
+//		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
+//		content.setUser(LoginManager.getUsername());
+//		content.setIngredient(newIngredient);
+//		content.setRecipe(recipeName);
+//
+//		Gson gson = new Gson();
+//
+//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+//
+//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
-
-		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		
-//		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
+		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
 	}
 
 	/**
@@ -193,7 +193,7 @@ public class ConnectionManager {
 			return mockUpdateRecipeStep(step, recipeName);
 		}
 
-		return mockUpdateRecipeStep(step, recipeName); // FIXME Utilize server
+		return mockUpdateRecipeStep(step, recipeName); // FIXME Utilize server, need to update Recipe model
 	}
 
 	/**
@@ -206,7 +206,16 @@ public class ConnectionManager {
 		if (isTest) {
 			return mockRemoveUserIngredient(removeIngredient);
 		}
-
+//		IngredientRequest content = new IngredientRequest();
+//		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
+//		content.setUser(LoginManager.getUsername());
+//		content.setIngredient(removeIngredient);
+//
+//		Gson gson = new Gson();
+//
+//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+//
+//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
 		return mockRemoveUserIngredient(removeIngredient); // FIXME Utilize server
 	}
 
@@ -221,7 +230,17 @@ public class ConnectionManager {
 		if (isTest) {
 			return mockRemoveRecipeIngredient(removeIngredient, recipeName);
 		}
-
+//		IngredientRequest content = new IngredientRequest();
+//		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
+//		content.setUser(LoginManager.getUsername());
+//		content.setIngredient(removeIngredient);
+//		content.setRecipe(recipeName);
+//
+//		Gson gson = new Gson();
+//
+//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+//
+//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
 		return mockRemoveRecipeIngredient(removeIngredient, recipeName); // FIXME Utilize server
 	}
 
@@ -265,24 +284,24 @@ public class ConnectionManager {
 			return mockLoadAllRecipeIngredients(recipeName);
 		}
 
-		IngredientRequest content = new IngredientRequest();
-		content.setType(Utilities.RequestTypes.GET_RECIPE_INGREDIENTS);
-		content.setUser(LoginManager.getUsername());
-		content.setRecipe(recipeName);
-
-		Gson gson = new Gson();
-
-		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
-				IngredientResponse.class);
-
-		List<Ingredient> ingredientsResponse = response.getIngredients();
-
-		for (Ingredient curr : ingredientsResponse) {
-			curr.updateIngredientMeasurementType();
-		}
-		
-		return ingredientsResponse;// FIXME Utilize server
-//		return mockLoadAllRecipeIngredients(recipeName);
+//		IngredientRequest content = new IngredientRequest();
+//		content.setType(Utilities.RequestTypes.GET_RECIPE_INGREDIENTS);
+//		content.setUser(LoginManager.getUsername());
+//		content.setRecipe(recipeName);
+//
+//		Gson gson = new Gson();
+//
+//		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+//				IngredientResponse.class);
+//
+//		List<Ingredient> ingredientsResponse = response.getIngredients();
+//
+//		for (Ingredient curr : ingredientsResponse) {
+//			curr.updateIngredientMeasurementType();
+//		}
+//		
+//		return ingredientsResponse;// FIXME Utilize server
+		return mockLoadAllRecipeIngredients(recipeName);
 	}
 
 	/**
