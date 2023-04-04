@@ -12,6 +12,7 @@ class TestSetRecipeDescription {
 
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
+		ConnectionManager.setCommunicationServer();
 		ConnectionManager.enableTesting();
 	}
 

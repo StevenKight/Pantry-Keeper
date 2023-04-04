@@ -53,6 +53,7 @@ public class Utilities {
 		public static final String SELECT_INGREDIENTS_FOR_USER = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = \"%s\"";
 		public static final String SELECT_INGREDIENTS_FOR_USER_RECIPE = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = \"%1$s\"";
 		public static final String SELECT_SPECIFIC_INGREDIENTS = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE ingredientName = \"%1$s\" AND quantity = %2$s AND ingredientType = \"%3$s\" AND username = \"%4$s\"";
+		public static final String SELECT_SPECIFIC_INGREDIENTS_RECIPE = "SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE ingredientName = \"%1$s\" AND quantity = %2$s AND ingredientType = \"%3$s\" AND username = \"%4$s\" AND recipename = \"%5$s\"";
 		public static final String INSERT_INGREDIENTS_FOR_USER = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String INSERT_INGREDIENTS_FOR_RECIPE = "INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename) VALUES (\"%1$s\",%2$s,\"%3$s\",\"%4$s\")";
 		public static final String INSERT_STEP_FOR_RECIPE = "update recipes set recipesteps = \"%1$s\" where recipename = \"%2$s\" and username = \"%3$s\";";
@@ -122,5 +123,6 @@ public class Utilities {
 		public static final String NULL_RECIPE_STEPS = "Recipe steps cannot be null.";
 		public static final String NULL_STEP_ERROR = "Step cannot be null";
 		public static final String BLANK_OR_EMPTY_STEP_ERROR = "Step cannot be blank or empty";
+		public static final String NULL_INGREDIENT_MANAGER = "Ingredient manger cannot be null.";
 	}
 }

@@ -97,7 +97,11 @@ public class IngredientManager {
 	 * @return boolean true if it exists false if not
 	 */
 	public boolean doesIngredientExist(Ingredient ingredient) {
-		return ConnectionManager.doesIngredientExist(ingredient);
+		if (this.recipe == null) {
+			return ConnectionManager.doesIngredientExist(ingredient);
+		} else {
+			return ConnectionManager.doesRecpeIngredientExist(ingredient, this.recipe);
+		}
 	}
 
 	/**
@@ -125,6 +129,20 @@ public class IngredientManager {
 
 		this.loadAllIngredients();
 		return remove;
+	}
+	
+	public boolean contains(Ingredient ingredient) {
+		for (Ingredient current : this.ingredients) {
+			boolean names = ingredient.getName().equalsIgnoreCase(current.getName());
+			boolean qty = ingredient.getQuantity() <= current.getQuantity();
+			boolean measurements = ingredient.getIngredientMeasurementType().equals(current.getIngredientMeasurementType());
+			
+			if (names && qty && measurements) {
+				return true;
+			}
+		}
+		
+		return false;
 	}
 
 }

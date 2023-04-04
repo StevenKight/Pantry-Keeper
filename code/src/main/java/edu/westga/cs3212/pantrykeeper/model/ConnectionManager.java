@@ -16,6 +16,7 @@ import org.zeromq.ZMQ.Socket;
 import com.google.gson.Gson;
 
 import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
+import edu.westga.cs3212.pantrykeeper.server.Communication;
 import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
 import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
 import edu.westga.cs3212.pantrykeeper.server.Request;
@@ -31,8 +32,16 @@ import edu.westga.cs3212.pantrykeeper.server.UserRequest;
  */
 public class ConnectionManager {
 
-	/** The is test. */
 	private static boolean isTest;
+	private static Communication serverCommunication;
+	
+	public static void setCommunicationServer() {
+		serverCommunication = new Server();
+	}
+	
+	public static void setCommunicationMock(Communication communicationMethod) {
+		serverCommunication = communicationMethod;
+	}
 
 	/**
 	 * enables the connection manager to avoid server connection.
@@ -52,16 +61,16 @@ public class ConnectionManager {
 	 */
 	public static boolean authorize(String user, String password) {
 
-		if (isTest) {
-			return mockAuthorize(user, password);
-		}
-
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.AUTHORIZE);
 		content.setUser(user);
 		content.setPassword(password);
 
 		Gson gson = new Gson();
+		
+		if (isTest) {
+			return mockAuthorize(user, password);
+		}
 
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
@@ -79,16 +88,16 @@ public class ConnectionManager {
 	 */
 	public static boolean checkIfUserExists(String username) {
 
-		if (isTest) {
-			return mockCheckIfUserExists(username);
-		}
-
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CHECK_USER);
 		content.setUser(username);
 		content.setPassword("");
 
 		Gson gson = new Gson();
+		
+		if (isTest) {
+			return mockCheckIfUserExists(username);
+		}
 
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
@@ -108,16 +117,16 @@ public class ConnectionManager {
 	 */
 	public static boolean insertUser(String username, String password) {
 
-		if (isTest) {
-			return mockInsertUser(username, password);
-		}
-
 		UserRequest content = new UserRequest();
 		content.setType(Utilities.RequestTypes.CREATE_USER);
 		content.setUser(username);
 		content.setPassword(password);
 
 		Gson gson = new Gson();
+
+		if (isTest) {
+			return mockInsertUser(username, password);
+		}
 
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
@@ -136,16 +145,16 @@ public class ConnectionManager {
 	 */
 	public static boolean addUserIngredient(Ingredient newIngredient) {
 
-		if (isTest) {
-			return mockAddUserIngredient(newIngredient);
-		}
-
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.ADD_INGREDIENT);
 		content.setUser(LoginManager.getUsername());
 		content.setIngredient(newIngredient);
 
 		Gson gson = new Gson();
+
+		if (isTest) {
+			return mockAddUserIngredient(newIngredient);
+		}
 
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
@@ -160,10 +169,6 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean addRecipeIngredient(Ingredient newIngredient, String recipeName) {
-		if (isTest) {
-			return mockAddRecipeIngredient(newIngredient, recipeName);
-		}
-
 		return mockAddRecipeIngredient(newIngredient, recipeName); // FIXME Utilize server
 	}
 
@@ -189,10 +194,6 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeUserIngredient(Ingredient removeIngredient) {
-		if (isTest) {
-			return mockRemoveUserIngredient(removeIngredient);
-		}
-
 		return mockRemoveUserIngredient(removeIngredient); // FIXME Utilize server
 	}
 
@@ -204,10 +205,6 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeRecipeIngredient(Ingredient removeIngredient, String recipeName) {
-		if (isTest) {
-			return mockRemoveRecipeIngredient(removeIngredient, recipeName);
-		}
-
 		return mockRemoveRecipeIngredient(removeIngredient, recipeName); // FIXME Utilize server
 	}
 
@@ -218,15 +215,15 @@ public class ConnectionManager {
 	 */
 	public static List<Ingredient> loadAllUserIngredients() {
 
-		if (isTest) {
-			return mockLoadAllUserIngredients();
-		}
-
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.GET_INGREDIENTS);
 		content.setUser(LoginManager.getUsername());
 
 		Gson gson = new Gson();
+
+		if (isTest) {
+			return mockLoadAllUserIngredients();
+		}
 
 		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
 				IngredientResponse.class);
@@ -247,11 +244,6 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	public static List<Ingredient> loadAllRecipeIngredients(String recipeName) {
-
-		if (isTest) {
-			return mockLoadAllRecipeIngredients(recipeName);
-		}
-
 		return mockLoadAllRecipeIngredients(recipeName); // FIXME Utilize server
 	}
 
@@ -263,10 +255,6 @@ public class ConnectionManager {
 	 */
 	public static boolean doesIngredientExist(Ingredient ingredient) {
 
-		if (isTest) {
-			return mockDoesIngredientExist(ingredient);
-		}
-
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.CHECK_INGREDIENT);
 		content.setUser(LoginManager.getUsername());
@@ -274,9 +262,23 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
+		if (isTest) {
+			return mockDoesIngredientExist(ingredient);
+		}
+
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+	}
+	
+	/**
+	 * Does ingredient exist.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
+	public static boolean doesRecpeIngredientExist(Ingredient ingredient, String recipename) {
+		return mockDoesRecipeIngredientExist(ingredient, recipename);
 	}
 
 	/**
@@ -285,11 +287,6 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	public static List<Recipe> loadAllUserRecipes() {
-
-		if (isTest) {
-			return mockLoadAllUserRecipes();
-		}
-
 		return mockLoadAllUserRecipes(); // FIXME Utilize server
 	}
 
@@ -314,8 +311,7 @@ public class ConnectionManager {
 	 * @return the string
 	 */
 	private static String sendAndRecieve(String json) {
-		Socket socket = Server.sendRequest(json);
-		String returnMessage = Server.receiveRequest(socket);
+		String returnMessage = serverCommunication.sendReceive(json);
 
 		return returnMessage;
 	}
@@ -524,6 +520,23 @@ public class ConnectionManager {
 		String query = Utilities.SQLConstants.SELECT_SPECIFIC_INGREDIENTS;
 		query = String.format(query, ingredient.getName(), ingredient.getQuantity(),
 				ingredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
+		try {
+			return retreiveDataSQL(query).size() >= 1;
+		} catch (SQLException exception) {
+			return false;
+		}
+	}
+	
+	/**
+	 * Mock does ingredient exist.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
+	private static boolean mockDoesRecipeIngredientExist(Ingredient ingredient, String recipeName) {
+		String query = Utilities.SQLConstants.SELECT_SPECIFIC_INGREDIENTS_RECIPE;
+		query = String.format(query, ingredient.getName(), ingredient.getQuantity(),
+				ingredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername(), recipeName);
 		try {
 			return retreiveDataSQL(query).size() >= 1;
 		} catch (SQLException exception) {

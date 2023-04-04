@@ -23,6 +23,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -74,6 +75,18 @@ public class MainPageController extends BaseController implements EventHandler<A
 	@FXML
 	private ListView<Ingredient> shoppingListView;
 
+	@FXML
+	private MenuItem allRecipesMenuItem;
+
+	@FXML
+	private MenuItem allIngredientsMenuItem;
+
+	@FXML
+	private MenuItem someIngredientsMenuItem;
+
+	@FXML
+	private MenuItem noIngredientsMenuItem;
+
 	public void initializeEventHandlers(Stage stage) {
 		stage.addEventHandler(ActionEvent.ACTION, this);
 	}
@@ -100,7 +113,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.displayPantryIngredients();
 
 		this.loadRecipes();
-		this.displayRecipes();
+		this.displayRecipes(this.createRecipeControls());
 	}
 
 	private void displayPantryIngredients() {
@@ -111,10 +124,10 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	private void loadRecipes() {
 		this.usersRecipeBook = new RecipeManager();
+		this.usersRecipeBook.loadMakability(this.usersPantry);
 	}
 
-	private void displayRecipes() {
-		ArrayList<RecipeControl> recipes = this.createRecipeControls();
+	private void displayRecipes(ArrayList<RecipeControl> recipes) {
 		double vboxWidth = this.recipeDisplayBox.getWidth();
 
 		int numberRows = (int) Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
@@ -141,7 +154,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private ArrayList<RecipeControl> createRecipeControls() {
 		ArrayList<RecipeControl> recipes = new ArrayList<RecipeControl>();
 		for (Recipe current : this.usersRecipeBook.getRecipes()) {
-			recipes.add(new RecipeControl(current, "red"));
+			recipes.add(new RecipeControl(current));
 		}
 		return recipes;
 	}
@@ -234,7 +247,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		dialog.showAndWait();
 
 		Ingredient newIngredient = controller.getNewIngredient();
-		
+
 		if (newIngredient != null) {
 			this.usersPantry.addIngredient(newIngredient);
 		}
@@ -248,6 +261,48 @@ public class MainPageController extends BaseController implements EventHandler<A
 	@FXML
 	void removeShoppingItemClicked(ActionEvent event) throws IOException {
 		System.out.println("Not yet Implemented");
+	}
+
+	@FXML
+	void sortByAllRecipesngredients() {
+		this.recipeDisplayBox.getChildren().clear();
+		this.displayRecipes(this.createRecipeControls());
+	}
+
+	@FXML
+	void sortByHasAllIngredients() {
+		ArrayList<RecipeControl> sortedRecipes = new ArrayList<RecipeControl>();
+		for (Recipe currRecipe : this.usersRecipeBook.getRecipes()) {
+			if (currRecipe.getIsMakable() == 1) {
+				sortedRecipes.add(new RecipeControl(currRecipe));
+			}
+		}
+		this.recipeDisplayBox.getChildren().clear();
+		this.displayRecipes(sortedRecipes);
+	}
+
+	@FXML
+	void sortByHasSomeIngredients() {
+		ArrayList<RecipeControl> sortedRecipes = new ArrayList<RecipeControl>();
+		for (Recipe currRecipe : this.usersRecipeBook.getRecipes()) {
+			if (currRecipe.getIsMakable() == 0) {
+				sortedRecipes.add(new RecipeControl(currRecipe));
+			}
+		}
+		this.recipeDisplayBox.getChildren().clear();
+		this.displayRecipes(sortedRecipes);
+	}
+
+	@FXML
+	void sortByHasNoIngredients() {
+		ArrayList<RecipeControl> sortedRecipes = new ArrayList<RecipeControl>();
+		for (Recipe currRecipe : this.usersRecipeBook.getRecipes()) {
+			if (currRecipe.getIsMakable() == -1) {
+				sortedRecipes.add(new RecipeControl(currRecipe));
+			}
+		}
+		this.recipeDisplayBox.getChildren().clear();
+		this.displayRecipes(sortedRecipes);
 	}
 
 	@Override

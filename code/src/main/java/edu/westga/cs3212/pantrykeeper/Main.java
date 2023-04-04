@@ -1,6 +1,8 @@
 package edu.westga.cs3212.pantrykeeper;
 
 import java.io.IOException;
+
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -23,6 +25,7 @@ public class Main extends Application {
 	 * @param args arguments for main method
 	 */
 	public static void main(String[] args) {
+		ConnectionManager.setCommunicationServer();
 		launch(args);
 	}
 
