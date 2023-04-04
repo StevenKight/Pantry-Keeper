@@ -83,11 +83,54 @@ class DatabaseHandler:
             conn.commit()
             conn.close()
 
-            if json_str:
-                return json.dumps([dict(ix) for ix in rows])
-            return rows
+            return [dict(ix) for ix in rows]
+
         except Error as e:
             print(e)
+
+    @staticmethod
+    def select_all_ingredients_for_recipe(conn, recipe):
+        try:
+            conn.row_factory = sqlite3.Row
+            db = conn.cursor()
+            rows = db.execute(
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = (?)""",
+                (recipe,)).fetchall()
+            conn.commit()
+            conn.close()
+
+            return [dict(ix) for ix in rows]
+
+        except Error as e:
+            print(e)
+
+    @staticmethod
+    def add_recipe_ingredient(conn, username, recipe, ingredient_name, quantity, ingredient_type):
+        try:
+            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username, recipename) VALUES (?,?,?,?,?)"""
+            cur = conn.cursor()
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username, recipe))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def delete_recipe_ingredient(conn, username, recipe, ingredient_name, quantity, ingredient_type):
+        try:
+            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND username = (?) AND recipename = (?)"""
+            cur = conn.cursor()
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username, recipe))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
 
     @staticmethod
     def add_user(conn, user, password):
@@ -124,7 +167,34 @@ class DatabaseHandler:
             cur.execute(sql, (ingredient_name, quantity, ingredient_type, username))
             conn.commit()
             conn.close()
-            print("added apparently")
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def delete_ingredient(conn, username, ingredient_name, quantity, ingredient_type):
+        try:
+            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND username = (?) AND recipename = null"""
+            cur = conn.cursor()
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username,))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def add_recipe(conn, username, recipe, description, time, steps):
+        try:
+            s = """INSERT INTO Recipes(recipename, recipeDescription, recipeTotalTime, recipeSteps) VALUES (?,?,?,?)"""
+            cur = conn.cursor()
+            cur.execute(s, (recipe, username, description, time, steps))
+            conn.commit()
+            conn.close()
             return True
 
         except Error as e:

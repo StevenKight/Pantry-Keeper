@@ -2,6 +2,8 @@ package edu.westga.cs3212.pantrykeeper.model;
 
 import java.util.ArrayList;
 
+import com.google.gson.annotations.SerializedName;
+
 /**
  * The Recipe class
  * 
@@ -49,6 +51,10 @@ public class Recipe {
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
 		this.ingredients = new IngredientManager(recipeName);
+	}
+
+	public void setIngredientManager(IngredientManager ingMan) {
+		this.ingredients = ingMan;
 	}
 
 	/**
