@@ -134,7 +134,7 @@ public class IngredientManager {
 	public boolean contains(Ingredient ingredient) {
 		for (Ingredient current : this.ingredients) {
 			boolean names = ingredient.getName().equalsIgnoreCase(current.getName());
-			boolean qty = ingredient.getQuantity() == current.getQuantity();
+			boolean qty = ingredient.getQuantity() <= current.getQuantity();
 			boolean measurements = ingredient.getIngredientMeasurementType().equals(current.getIngredientMeasurementType());
 			
 			if (names && qty && measurements) {
