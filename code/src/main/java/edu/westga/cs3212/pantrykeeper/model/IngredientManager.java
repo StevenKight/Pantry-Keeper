@@ -131,6 +131,12 @@ public class IngredientManager {
 		return remove;
 	}
 
+	/**
+	 * Contains.
+	 *
+	 * @param ingredient the ingredient
+	 * @return true, if successful
+	 */
 	public boolean contains(Ingredient ingredient) {
 		for (Ingredient current : this.ingredients) {
 			boolean names = ingredient.getName().equalsIgnoreCase(current.getName());

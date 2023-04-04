@@ -1,0 +1,21 @@
+Login
+
+Context: None
+
+Primary Flow
+
+	1. User enters username and password.
+	2. User submits credentials.
+	3. System successfully verifies credentials.
+	4. System displays user’s pantry.
+
+Alternative Flow(s)
+
+	Invalid Credentials
+
+		A3. System fails to verify credentials.
+		A4. System notifies user and prompts to try again.
+		A5. Return to step 1.
+
+
+

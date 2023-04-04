@@ -1,0 +1,20 @@
+Add Step To Recipe
+
+Context: User is logged in.
+
+Primary Flow
+
+	5.	User selects recipe to view from recipes tab.
+	6.	Recipe Dialog opens to display information.
+	7.	User selects to add step.
+	8.	User inputs new step.
+	9.	User submits new step.
+	10.	System displays recipe information including new step.
+
+Alternative Flow(s)
+
+	Ingredient not selected
+
+		A1.	User inputs invalid step.
+		A2.	System prompts to enter valid step
+		A3.	Return to 8.

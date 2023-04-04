@@ -23,7 +23,7 @@ public class Server extends Communication {
 
 		// Socket to talk to server
 		Socket socket = context.socket(ZMQ.REQ);
-		socket.connect("tcp://127.0.0.1:5556"); // FIXME: Change back to 5555 here and in server
+		socket.connect("tcp://127.0.0.1:5555");
 
 		socket.send(message);
 

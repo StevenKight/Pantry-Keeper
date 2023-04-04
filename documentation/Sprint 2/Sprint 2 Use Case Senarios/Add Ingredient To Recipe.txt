@@ -1,0 +1,10 @@
+Add Ingredient to Recipe
+
+Context: User is logged in.
+
+Primary Flow
+
+	1. User selects recipe to view from recipes tab.
+	2. Recipe Dialog opens to display information.
+	3. User selects to add ingredient.
+	4. See Add Ingredient

@@ -4,23 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class to define a RecipeManager object. This is a wrapper for a list of
- * recipes.
+ * The Class RecipeManager.
  * 
  * @author Steven Kight
  * @version Spring 2023
- *
  */
 public class RecipeManager {
 
 	private ArrayList<Recipe> recipes;
 
 	/**
-	 * Initializes a new Recipe Manager.
-	 * 
-	 * @precondition none
-	 * @postcondition this.username == LoginManager.getUsername() &
-	 *                this.recipes.contains(all user's recipes)
+	 * Instantiates a new recipe manager.
 	 */
 	public RecipeManager() {
 		this.recipes = new ArrayList<Recipe>();
@@ -29,9 +23,9 @@ public class RecipeManager {
 	}
 
 	/**
-	 * Getter for the list of recipes.
-	 * 
-	 * @return The list of all a user's recipes.
+	 * Gets the recipes.
+	 *
+	 * @return the recipes
 	 */
 	public ArrayList<Recipe> getRecipes() {
 		return this.recipes;
@@ -44,6 +38,11 @@ public class RecipeManager {
 		this.recipes.addAll(response);
 	}
 
+	/**
+	 * Load makability.
+	 *
+	 * @param pantry the pantry
+	 */
 	public void loadMakability(IngredientManager pantry) {
 		for (Recipe current : this.recipes) {
 			current.checkMakable(pantry);
