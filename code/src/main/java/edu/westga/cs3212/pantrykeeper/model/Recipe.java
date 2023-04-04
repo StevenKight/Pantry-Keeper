@@ -16,9 +16,7 @@ public class Recipe {
 	private String recipeName;
 	private String recipeDescription;
 	private String recipeTotalTime;
-	private ArrayList<String> steps;
-	@SerializedName("recipeSteps")
-	private String recipeSteps;
+	private ArrayList<String> recipeSteps;
 	private IngredientManager ingredients;
 
 	/**
@@ -46,24 +44,17 @@ public class Recipe {
 
 		this.recipeName = recipeName;
 		this.recipeDescription = recipeDesc;
-		this.steps = new ArrayList<String>();
+		this.recipeSteps = new ArrayList<String>();
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
 		this.ingredients = new IngredientManager(recipeName);
 	}
 
-	public String getRecipeSteps() {
-		return this.recipeSteps;
-	}
-
-	public void setRecipeSteps(String steps) {
-		this.recipeSteps = steps;
-	}
-
 	public void setIngredientManager(IngredientManager ingMan) {
 		this.ingredients = ingMan;
 	}
+
 	/**
 	 * Gets the recipe name.
 	 * 
@@ -142,15 +133,15 @@ public class Recipe {
 			this.recipeTotalTime = "00:00";
 		}
 	}
-//
-//	/**
-//	 * Gets the steps fro the recipe.
-//	 * 
-//	 * @return the recipeSteps
-//	 */
-//	public ArrayList<String> getRecipeSteps() {
-//		return this.steps;
-//	}
+
+	/**
+	 * Gets the steps fro the recipe.
+	 * 
+	 * @return the recipeSteps
+	 */
+	public ArrayList<String> getRecipeSteps() {
+		return this.recipeSteps;
+	}
 
 	/**
 	 * Sets the steps for the recipe.
@@ -161,7 +152,7 @@ public class Recipe {
 		if (recipeSteps == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_STEPS);
 		}
-		this.steps = recipeSteps;
+		this.recipeSteps = recipeSteps;
 	}
 
 	/**
@@ -187,7 +178,7 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		this.steps.add(step);
+		this.recipeSteps.add(step);
 
 		return this.updateSteps();
 	}
@@ -206,14 +197,14 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		this.steps.remove(step);
+		this.recipeSteps.remove(step);
 
 		return this.updateSteps();
 	}
 
 	private boolean updateSteps() {
 		String steps = "";
-		for (String currStep : this.steps) {
+		for (String currStep : this.recipeSteps) {
 			steps += currStep + "::`::";
 		}
 
