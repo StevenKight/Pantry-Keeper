@@ -67,10 +67,6 @@ public class CreateAccountController extends BaseController {
 		this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
 	}
 
-	@FXML
-	void cancelAccountCreation(ActionEvent event) throws IOException {
-		this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
-	}
 
 	@FXML
 	void submitAccountCreation(ActionEvent event) throws SQLException, IOException {

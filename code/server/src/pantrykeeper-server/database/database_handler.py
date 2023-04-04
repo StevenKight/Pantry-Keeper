@@ -90,6 +90,22 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
+    def select_all_ingredients_for_user_and_recipe(conn, username, recipe):
+        try:
+            conn.row_factory = sqlite3.Row
+            db = conn.cursor()
+            rows = db.execute(
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?) and recipename = (?)""",
+                (username, recipe,)).fetchall()
+            conn.commit()
+            conn.close()
+
+            return [dict(ix) for ix in rows]
+
+        except Error as e:
+            print(e)
+
+    @staticmethod
     def add_user(conn, user, password):
         try:
             sql = """INSERT INTO Users(username, userPassword) VALUES (?, ?)"""
@@ -124,7 +140,20 @@ class DatabaseHandler:
             cur.execute(sql, (ingredient_name, quantity, ingredient_type, username))
             conn.commit()
             conn.close()
-            print("added apparently")
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def add_recipe(conn, username, recipe, description, time, steps):
+        try:
+            s = """INSERT INTO Recipes(recipename, recipeDescription, recipeTotalTime, recipeSteps) VALUES (?,?,?,?)"""
+            cur = conn.cursor()
+            cur.execute(s, (recipe, username, description, time, steps))
+            conn.commit()
+            conn.close()
             return True
 
         except Error as e:
