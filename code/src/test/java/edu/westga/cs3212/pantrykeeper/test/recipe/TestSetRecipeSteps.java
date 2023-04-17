@@ -21,9 +21,7 @@ class TestSetRecipeSteps {
 	@Test
 	void testValidRecipeSteps() {
 		Recipe recipe = new Recipe("Name", "desc", "1", "00");
-		ArrayList<String> steps = new ArrayList<String>();
-		steps.add("NewStep");
-		recipe.setRecipeSteps(steps);
+		recipe.setRecipeSteps("NewStep");
 		assertEquals(1, recipe.getRecipeSteps().size());
 	}
 

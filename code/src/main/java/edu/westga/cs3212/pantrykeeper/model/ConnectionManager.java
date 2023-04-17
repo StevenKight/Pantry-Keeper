@@ -680,13 +680,7 @@ public class ConnectionManager {
 
 			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
 
-			ArrayList<String> steps = new ArrayList<String>();
-			String[] split = recipeSteps.split("::`::");
-			for (String step : split) {
-				steps.add(step);
-			}
-
-			newRecipe.setRecipeSteps(steps);
+			newRecipe.setRecipeSteps(recipeSteps);
 			recipes.add(newRecipe);
 		}
 		return recipes;
