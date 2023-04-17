@@ -76,7 +76,7 @@ class TestRemoveIngredient {
 
 	@Test
 	void testRemoveOneRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		try {
 			testRemove(test, 1);
@@ -87,7 +87,7 @@ class TestRemoveIngredient {
 
 	@Test
 	void testRemoveTwoRecipeIngredients() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		try {
 			testRemove(test, 2);
@@ -98,7 +98,7 @@ class TestRemoveIngredient {
 
 	@Test
 	void testRemoveFourRecipeIngredients() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		try {
 			testRemove(test, 4);

@@ -48,7 +48,7 @@ public class Recipe {
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
-		this.ingredients = new IngredientManager(recipeName);
+		this.ingredients = new IngredientManager(LoginManager.getUsername(), recipeName);
 	}
 
 	/**

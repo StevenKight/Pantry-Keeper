@@ -47,7 +47,7 @@ class TestLoadMakability {
 	void testLoadOneMakeableRecipe() throws Exception {
 		ConnectionManager
 				.alterDataSQL(String.format(query, "Makeable Test Recipe", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipe = new IngredientManager("Makeable Test Recipe");
+		IngredientManager recipe = new IngredientManager(LoginManager.getUsername(), "Makeable Test Recipe");
 		recipe.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
 
@@ -65,8 +65,8 @@ class TestLoadMakability {
 				.alterDataSQL(String.format(query, "Makeable Test Recipe One", "t", "Description", "00:00", "Steps"));
 		ConnectionManager
 				.alterDataSQL(String.format(query, "Makeable Test Recipe Two", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipeOne = new IngredientManager("Makeable Test Recipe One");
-		IngredientManager recipeTwo = new IngredientManager("Makeable Test Recipe Two");
+		IngredientManager recipeOne = new IngredientManager(LoginManager.getUsername(), "Makeable Test Recipe One");
+		IngredientManager recipeTwo = new IngredientManager(LoginManager.getUsername(), "Makeable Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Pepper", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
@@ -84,7 +84,7 @@ class TestLoadMakability {
 	void testLoadOnePossibleRecipe() throws Exception {
 		ConnectionManager
 				.alterDataSQL(String.format(query, "Possible Test Recipe", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipe = new IngredientManager("Possible Test Recipe");
+		IngredientManager recipe = new IngredientManager(LoginManager.getUsername(), "Possible Test Recipe");
 		recipe.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 
@@ -102,8 +102,8 @@ class TestLoadMakability {
 				.alterDataSQL(String.format(query, "Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
 		ConnectionManager
 				.alterDataSQL(String.format(query, "Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipeOne = new IngredientManager("Possible Test Recipe One");
-		IngredientManager recipeTwo = new IngredientManager("Possible Test Recipe Two");
+		IngredientManager recipeOne = new IngredientManager(LoginManager.getUsername(), "Possible Test Recipe One");
+		IngredientManager recipeTwo = new IngredientManager(LoginManager.getUsername(), "Possible Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
@@ -121,7 +121,7 @@ class TestLoadMakability {
 	void testLoadOneNotPossibleRecipe() throws Exception {
 		ConnectionManager
 				.alterDataSQL(String.format(query, "Not Possible Test Recipe", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipe = new IngredientManager("Not Possible Test Recipe");
+		IngredientManager recipe = new IngredientManager(LoginManager.getUsername(), "Not Possible Test Recipe");
 		recipe.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));
 		recipe.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 
@@ -141,8 +141,8 @@ class TestLoadMakability {
 				String.format(query, "Not Possible Test Recipe One", "t", "Description", "00:00", "Steps"));
 		ConnectionManager.alterDataSQL(
 				String.format(query, "Not Possible Test Recipe Two", "t", "Description", "00:00", "Steps"));
-		IngredientManager recipeOne = new IngredientManager("Not Possible Test Recipe One");
-		IngredientManager recipeTwo = new IngredientManager("Not Possible Test Recipe Two");
+		IngredientManager recipeOne = new IngredientManager(LoginManager.getUsername(), "Not Possible Test Recipe One");
+		IngredientManager recipeTwo = new IngredientManager(LoginManager.getUsername(), "Not Possible Test Recipe Two");
 		recipeOne.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));
 		recipeOne.addIngredient(new Ingredient("Sugar", 12, Measurement.OUNCE));
 		recipeTwo.addIngredient(new Ingredient("Flour", 12, Measurement.OUNCE));

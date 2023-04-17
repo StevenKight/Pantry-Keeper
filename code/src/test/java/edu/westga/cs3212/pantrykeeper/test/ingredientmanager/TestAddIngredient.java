@@ -76,21 +76,21 @@ class TestAddIngredient {
 
 	@Test
 	void testAddOneRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 1);
 	}
 
 	@Test
 	void testAddTwoRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 2);
 	}
 
 	@Test
 	void testAddFoutRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 4);
 	}
