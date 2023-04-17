@@ -16,6 +16,7 @@ public class IngredientManager {
 
 	private ArrayList<Ingredient> ingredients;
 
+	private String username;
 	private String recipe;
 
 	/**
@@ -23,7 +24,8 @@ public class IngredientManager {
 	 * 
 	 * @param recipe The name of the recipe to retrieve ingredients for.
 	 */
-	public IngredientManager(String recipe) {
+	public IngredientManager(String username, String recipe) {
+		this.username = username;
 		this.recipe = recipe;
 		this.ingredients = new ArrayList<Ingredient>();
 
@@ -33,8 +35,8 @@ public class IngredientManager {
 	/**
 	 * Loads all ingredients in pantry for given user into class.
 	 */
-	public IngredientManager() {
-		this(null);
+	public IngredientManager(String username) {
+		this(username, null);
 	}
 
 	/**
@@ -51,9 +53,9 @@ public class IngredientManager {
 
 		List<Ingredient> ingredientsResponse = new ArrayList<Ingredient>();
 		if (this.recipe == null) {
-			ingredientsResponse = ConnectionManager.loadAllUserIngredients();
+			ingredientsResponse = ConnectionManager.loadAllUserIngredients(this.username);
 		} else {
-			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.recipe);
+			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.username, this.recipe);
 		}
 
 		this.ingredients.addAll(ingredientsResponse);
@@ -81,9 +83,9 @@ public class IngredientManager {
 
 		boolean added = false;
 		if (this.recipe == null) {
-			added = ConnectionManager.addUserIngredient(newIngredient);
+			added = ConnectionManager.addUserIngredient(this.username, newIngredient);
 		} else {
-			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
+			added = ConnectionManager.addRecipeIngredient(this.username, newIngredient, this.recipe);
 		}
 
 		this.loadAllIngredients();
@@ -98,9 +100,9 @@ public class IngredientManager {
 	 */
 	public boolean doesIngredientExist(Ingredient ingredient) {
 		if (this.recipe == null) {
-			return ConnectionManager.doesIngredientExist(ingredient);
+			return ConnectionManager.doesIngredientExist(this.username, ingredient);
 		} else {
-			return ConnectionManager.doesRecpeIngredientExist(ingredient, this.recipe);
+			return ConnectionManager.doesRecpeIngredientExist(this.username, ingredient, this.recipe);
 		}
 	}
 
@@ -122,9 +124,9 @@ public class IngredientManager {
 
 		boolean remove = false;
 		if (this.recipe == null) {
-			remove = ConnectionManager.removeUserIngredient(removeIngredient);
+			remove = ConnectionManager.removeUserIngredient(this.username, removeIngredient);
 		} else {
-			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);
+			remove = ConnectionManager.removeRecipeIngredient(this.username, removeIngredient, this.recipe);
 		}
 
 		this.loadAllIngredients();

@@ -42,13 +42,13 @@ class TestConstructor {
 
 		LoginManager.authorizeUser("t", "t");
 
-		assertThrows(IllegalArgumentException.class, () -> new IngredientManager());
+		assertThrows(IllegalArgumentException.class, () -> new IngredientManager(LoginManager.getUsername()));
 	}
 
 	@Test
 	void testLoadNoIngredients() throws SQLException {
 		LoginManager.authorizeUser("t", "t");
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		ArrayList<Ingredient> userData = test.getIngredients();
 
@@ -60,7 +60,7 @@ class TestConstructor {
 		this.validInsert(1);
 
 		LoginManager.authorizeUser("t", "t");
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		ArrayList<Ingredient> userData = test.getIngredients();
 
@@ -73,7 +73,7 @@ class TestConstructor {
 		this.validInsert(2);
 
 		LoginManager.authorizeUser("t", "t");
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		ArrayList<Ingredient> userData = test.getIngredients();
 
@@ -86,7 +86,7 @@ class TestConstructor {
 		this.validInsert(4);
 
 		LoginManager.authorizeUser("t", "t");
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		ArrayList<Ingredient> userData = test.getIngredients();
 

@@ -28,7 +28,7 @@ class TestContains {
 	void setUpBeforeEach() throws Exception {
 		LoginManager.authorizeUser("t", "t");
 
-		this.testPantry = new IngredientManager();
+		this.testPantry = new IngredientManager(LoginManager.getUsername());
 		this.testPantry.addIngredient(new Ingredient("Salt", 12, Measurement.OUNCE));
 		this.testPantry.addIngredient(new Ingredient("Pepper", 9, Measurement.GRAM));
 		this.testPantry.addIngredient(new Ingredient("Sugar", 26, Measurement.QUANTITY));

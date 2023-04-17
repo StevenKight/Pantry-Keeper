@@ -40,6 +40,7 @@ import javafx.stage.Stage;
 public class MainPageController extends BaseController implements EventHandler<ActionEvent> {
 
 	private IngredientManager usersPantry;
+	private IngredientManager usersShopping;
 	private RecipeManager usersRecipeBook;
 
 	@FXML
@@ -121,7 +122,8 @@ public class MainPageController extends BaseController implements EventHandler<A
 	}
 
 	private void loadPantry() {
-		this.usersPantry = new IngredientManager();
+		this.usersPantry = new IngredientManager(LoginManager.getUsername());
+		this.usersShopping = new IngredientManager(LoginManager.getUsername() + "_Shopping");
 	}
 
 	private void displayPantryIngredients() {

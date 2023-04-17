@@ -34,7 +34,7 @@ public class RecipeManager {
 	private void loadAllRecipes() {
 		this.recipes.clear();
 
-		List<Recipe> response = ConnectionManager.loadAllUserRecipes();
+		List<Recipe> response = ConnectionManager.loadAllUserRecipes(LoginManager.getUsername());
 		this.recipes.addAll(response);
 	}
 

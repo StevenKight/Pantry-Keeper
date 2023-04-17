@@ -204,7 +204,7 @@ public class Recipe {
 			steps += currStep + "::`::";
 		}
 
-		return ConnectionManager.updateRecipeStep(steps, this.recipeName);
+		return ConnectionManager.updateRecipeStep(LoginManager.getUsername(), steps, this.recipeName);
 	}
 
 	/**

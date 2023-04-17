@@ -46,7 +46,7 @@ class TestCheckMakable {
 	void testNoIngredientsCheckMakable() {
 		Recipe testRecipe1 = new Recipe("testRecipe", "Desc", null, null);
 		testRecipe1.getIngredients().addIngredient(new Ingredient("random", 2, Measurement.OUNCE));
-		IngredientManager testManager1 = new IngredientManager();
+		IngredientManager testManager1 = new IngredientManager(LoginManager.getUsername());
 		testRecipe1.checkMakable(testManager1);
 		assertEquals(-1, testRecipe1.getIsMakable());
 	}
@@ -57,7 +57,7 @@ class TestCheckMakable {
 		Ingredient ingredient = new Ingredient("fish", 1, Measurement.OUNCE);
 		testRecipe2.getIngredients().addIngredient(ingredient);
 		testRecipe2.getIngredients().addIngredient(new Ingredient("oranges", 1, Measurement.OUNCE));
-		IngredientManager testManager2 = new IngredientManager();
+		IngredientManager testManager2 = new IngredientManager(LoginManager.getUsername());
 		testManager2.addIngredient(ingredient);
 		testRecipe2.checkMakable(testManager2);
 		assertEquals(0, testRecipe2.getIsMakable());
@@ -68,7 +68,7 @@ class TestCheckMakable {
 		Recipe testRecipe3 = new Recipe("testRecipe", "Desc", null, null);
 		Ingredient testIngredient = new Ingredient("flavoring", 1, Measurement.OUNCE);
 		testRecipe3.getIngredients().addIngredient(testIngredient);
-		IngredientManager testManager3 = new IngredientManager();
+		IngredientManager testManager3 = new IngredientManager(LoginManager.getUsername());
 		testManager3.addIngredient(testIngredient);
 		testRecipe3.checkMakable(testManager3);
 
