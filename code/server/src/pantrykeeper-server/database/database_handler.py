@@ -105,11 +105,11 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def add_recipe_ingredient(conn, username, recipe, ingredient_name, quantity, ingredient_type):
+    def add_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type):
         try:
-            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, username, recipename) VALUES (?,?,?,?,?)"""
+            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename) VALUES (?,?,?,?)"""
             cur = conn.cursor()
-            cur.execute(sql, (ingredient_name, quantity, ingredient_type, username, recipe))
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe))
             conn.commit()
             conn.close()
             return True

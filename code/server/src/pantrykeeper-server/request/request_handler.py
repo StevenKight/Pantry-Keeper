@@ -177,6 +177,8 @@ class CheckIngredientRequest:
         }
         return json.dumps(response_dictionary)
 
+class CheckRecipeIngredientRequest:
+
 
 class AddRecipeRequest:
     def __init__(self, json_file):
@@ -227,10 +229,12 @@ class GetRecipesRequest:
                                                                               self.username)
 
     def format_response(self):
+        string = self._process_request()
         response_dictionary = {
             "code": f"{RESPONSE_CODES['success']}",
-            "content": self._process_request(),
+            "content": string,
         }
+        print(string)
         return json.dumps(response_dictionary)
 
 
@@ -274,7 +278,7 @@ class AddRecipeIngredientRequest:
 
     def _process_request(self):
         if database_handler.DatabaseHandler().add_recipe_ingredient(self.databaseConnection, self.recipe,
-                                                                    self.username, self.ingredient_name,
+                                                                    self.ingredient_name,
                                                                     self.ingredient_quantity, self.ingredient_type):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
