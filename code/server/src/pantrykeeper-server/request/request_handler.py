@@ -177,7 +177,35 @@ class CheckIngredientRequest:
         }
         return json.dumps(response_dictionary)
 
+
 class CheckRecipeIngredientRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        if data.get("username") is None and data.get("password") is None:
+            raise Exception("JSON data does not have required information")
+        self.username = data["username"]
+        self.recipe_name = data["recipe"]
+        self.ingredients = data["ingredient"]
+        self.ingredient_name = data["ingredient"]["ingredientName"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler.does_recipe_ingredient_exist(self.databaseConnection, self.recipe_name,
+                                                                         self.ingredient_name):
+            return RESPONSE_CODES["exists"]
+
+        return RESPONSE_CODES["unauthorized"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
 
 
 class AddRecipeRequest:
@@ -309,8 +337,9 @@ class RemoveRecipeIngredientRequest:
         self.ingredient_type = data["ingredient"]["ingredientType"]
 
     def _process_request(self):
-        if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection, self.recipe,
-                                                                       self.username, self.ingredient_name,
+        if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection, self.username,
+                                                                       self.recipe,
+                                                                       self.ingredient_name,
                                                                        self.ingredient_quantity, self.ingredient_type):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]

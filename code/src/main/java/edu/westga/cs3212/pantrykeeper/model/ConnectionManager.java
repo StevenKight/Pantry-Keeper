@@ -345,7 +345,24 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean doesRecipeIngredientExist(Ingredient ingredient, String recipename) {
-		return mockDoesRecipeIngredientExist(ingredient, recipename);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.CHECK_RECIPE_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(ingredient);
+		content.setRecipe(recipename);
+
+		Gson gson = new Gson();
+		String json = createJson(content, gson);
+
+		Response response = null;
+		if (isTest) {
+			response = mockDoesIngredientExist(ingredient);
+		} else {
+			response = gson.fromJson(sendAndRecieve(json), Response.class);
+		}
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+//		return mockDoesRecipeIngredientExist(ingredient, recipename);
 	}
 
 	/**
