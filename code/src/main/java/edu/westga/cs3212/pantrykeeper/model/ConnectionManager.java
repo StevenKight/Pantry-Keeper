@@ -216,17 +216,17 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeUserIngredient(Ingredient removeIngredient) {
-//		IngredientRequest content = new IngredientRequest();
-//		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
-//		content.setUser(LoginManager.getUsername());
-//		content.setIngredient(removeIngredient);
-//
-//		Gson gson = new Gson();
-//
-//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
-//
-//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		return mockRemoveUserIngredient(removeIngredient);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.REMOVE_USER_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(removeIngredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+//		return mockRemoveUserIngredient(removeIngredient);
 	}
 
 	/**

@@ -288,6 +288,7 @@ class AddRecipeIngredientRequest:
         }
         return json.dumps(response_dictionary)
 
+
 class RemoveRecipeIngredientRequest:
     def __init__(self, json_file):
         if json_file is None:
@@ -305,8 +306,8 @@ class RemoveRecipeIngredientRequest:
 
     def _process_request(self):
         if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection, self.recipe,
-                                                                    self.username, self.ingredient_name,
-                                                                    self.ingredient_quantity, self.ingredient_type):
+                                                                       self.username, self.ingredient_name,
+                                                                       self.ingredient_quantity, self.ingredient_type):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 
@@ -318,6 +319,7 @@ class RemoveRecipeIngredientRequest:
             },
         }
         return json.dumps(response_dictionary)
+
 
 class RemoveIngredientRequest:
     def __init__(self, json_file):
@@ -334,9 +336,9 @@ class RemoveIngredientRequest:
         self.ingredient_type = data["ingredient"]["ingredientType"]
 
     def _process_request(self):
-        if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection,
-                                                                       self.username, self.ingredient_name,
-                                                                       self.ingredient_quantity, self.ingredient_type):
+        if database_handler.DatabaseHandler().delete_ingredient(self.databaseConnection,
+                                                                self.username, self.ingredient_name,
+                                                                self.ingredient_quantity, self.ingredient_type):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 

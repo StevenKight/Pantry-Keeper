@@ -176,7 +176,7 @@ class DatabaseHandler:
     @staticmethod
     def delete_ingredient(conn, username, ingredient_name, quantity, ingredient_type):
         try:
-            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND username = (?) AND recipename = null"""
+            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND username = (?) AND recipename is null"""
             cur = conn.cursor()
             cur.execute(sql, (ingredient_name, quantity, ingredient_type, username,))
             conn.commit()
