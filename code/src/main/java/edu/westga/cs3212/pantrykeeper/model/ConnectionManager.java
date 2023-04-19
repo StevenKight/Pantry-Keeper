@@ -370,6 +370,16 @@ public class ConnectionManager {
 //		return recipeResponse;
 		return mockLoadAllUserRecipes();
 	}
+	
+	/**
+	 * Add a recipe for a user
+	 * 
+	 * @param newRecipe the recipe to add
+	 * @return true, if successful
+	 */
+	public static boolean addRecipeForUser(Recipe newRecipe) {
+		return mockAddRecipeForUser(newRecipe);
+	}
 
 	/**
 	 * Creates the json.
@@ -685,6 +695,19 @@ public class ConnectionManager {
 		}
 		return recipes;
 	}
+	
+	/**
+	 * Adds a recipe for a user.
+	 * 
+	 * @param newRecipe the recipe to add
+	 * @return true, if successful
+	 */
+	private static boolean mockAddRecipeForUser(Recipe newRecipe) {
+		String query = Utilities.SQLConstants.DELETE_RECIPE_FOR_USER;
+		query = String.format(query, newRecipe.getRecipeName(), LoginManager.getUsername());
+		
+		return ConnectionManager.runAlterCommand(query);
+	}
 
 	/**
 	 * Load the connection to the server.
@@ -778,22 +801,6 @@ public class ConnectionManager {
 	 * @param rs           the rs
 	 * @return the column
 	 * @throws SQLException the SQL exception
-	 */
-	/*
-	 * Gets the value in the given ResultSet at the given column index and next row.
-	 * 
-	 * @post columnNumber >= 1
-	 * 
-	 * @param columnNumber The column number.
-	 * 
-	 * @param rs The result set of the query.
-	 * 
-	 * @return The object within the given column.
-	 * 
-	 * @author Steven Kight
-	 * 
-	 * @version Spring 2023
-	 * 
 	 */
 	private static Object getColumn(int columnNumber, ResultSet rs) throws SQLException {
 		Object result = null;

@@ -181,7 +181,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
 
-		this.removeRecipe.setDisable(true);
+//		this.removeRecipe.setDisable(true);
 	}
 
 	@FXML
@@ -195,12 +195,18 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+		Recipe test = new Recipe("TESTING", "TESTING DESCRIPTION", "2", "4");
+		this.usersRecipeBook.addRecipe(test);
+		
+		this.loadDisplay();
 	}
 
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+		Recipe test = new Recipe("TESTING", "TESTING DESCRIPTION", "2", "4");
+		this.usersRecipeBook.removeRecipe(test);
+		
+		this.loadDisplay();
 	}
 
 	@FXML

@@ -45,7 +45,7 @@ class TestAddStep {
 		testRecipe.addStep("New step");
 
 		String steps = "";
-		for (String currStep : testRecipe.getRecipeSteps()) {
+		for (String currStep : testRecipe.getRecipeStepsList()) {
 			steps += currStep;
 		}
 

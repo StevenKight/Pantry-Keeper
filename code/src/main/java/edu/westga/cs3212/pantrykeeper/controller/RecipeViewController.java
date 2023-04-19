@@ -97,7 +97,7 @@ public class RecipeViewController extends BaseController {
 
 		this.ingredientsListView
 				.setItems(FXCollections.observableArrayList(this.recipeData.getIngredients().getIngredients()));
-		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeSteps()));
+		this.stepsListView.setItems(FXCollections.observableArrayList(this.recipeData.getRecipeStepsList()));
 	}
 
 	private void setupButtonBindings() {

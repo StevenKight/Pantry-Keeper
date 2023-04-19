@@ -48,7 +48,7 @@ class TestRemoveStep {
 		testRecipe.removeStep(step);
 
 		String steps = "";
-		for (String currStep : testRecipe.getRecipeSteps()) {
+		for (String currStep : testRecipe.getRecipeStepsList()) {
 			steps += currStep;
 		}
 

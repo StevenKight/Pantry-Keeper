@@ -135,12 +135,21 @@ public class Recipe {
 	}
 
 	/**
-	 * Gets the steps fro the recipe.
+	 * Gets the steps for the recipe as a list.
 	 * 
-	 * @return the recipeSteps
+	 * @return the recipeSteps as a list
 	 */
-	public List<String> getRecipeSteps() {
+	public List<String> getRecipeStepsList() {
 		return Arrays.asList(this.recipeSteps.split(DELIMETER));
+	}
+	
+	/**
+	 * Gets the steps for the recipe as a list.
+	 * 
+	 * @return the recipeSteps as a list
+	 */
+	public String getRecipeSteps() {
+		return this.recipeSteps;
 	}
 
 	/**
@@ -197,7 +206,7 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		ArrayList<String> steps = new ArrayList<String>(this.getRecipeSteps());
+		ArrayList<String> steps = new ArrayList<String>(this.getRecipeStepsList());
 		steps.remove(step);
 		
 		this.recipeSteps = String.join(DELIMETER, steps);
