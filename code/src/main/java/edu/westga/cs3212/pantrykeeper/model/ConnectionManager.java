@@ -380,6 +380,16 @@ public class ConnectionManager {
 	public static boolean addRecipeForUser(Recipe newRecipe) {
 		return mockAddRecipeForUser(newRecipe);
 	}
+	
+	/**
+	 * Add a recipe for a user
+	 * 
+	 * @param newRecipe the recipe to add
+	 * @return true, if successful
+	 */
+	public static boolean removeRecipeForUser(Recipe newRecipe) {
+		return mockRemoveRecipeForUser(newRecipe);
+	}
 
 	/**
 	 * Creates the json.
@@ -695,16 +705,31 @@ public class ConnectionManager {
 		}
 		return recipes;
 	}
+
+	/**
+	 * Adds a recipe for a user.
+	 * 
+	 * @param recipe the recipe to add
+	 * @return true, if successful
+	 */
+	private static boolean mockAddRecipeForUser(Recipe recipe) {
+		String query = Utilities.SQLConstants.INSERT_RECIPE_FOR_USER;
+		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername(),
+				recipe.getRecipeDescription(), recipe.getRecipeTotalTime(),
+				recipe.getRecipeSteps());
+		
+		return ConnectionManager.runAlterCommand(query);
+	}
 	
 	/**
 	 * Adds a recipe for a user.
 	 * 
-	 * @param newRecipe the recipe to add
+	 * @param recipe the recipe to add
 	 * @return true, if successful
 	 */
-	private static boolean mockAddRecipeForUser(Recipe newRecipe) {
+	private static boolean mockRemoveRecipeForUser(Recipe recipe) {
 		String query = Utilities.SQLConstants.DELETE_RECIPE_FOR_USER;
-		query = String.format(query, newRecipe.getRecipeName(), LoginManager.getUsername());
+		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername());
 		
 		return ConnectionManager.runAlterCommand(query);
 	}

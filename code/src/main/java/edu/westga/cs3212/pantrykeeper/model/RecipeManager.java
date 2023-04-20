@@ -64,17 +64,8 @@ public class RecipeManager {
 			throw new IllegalArgumentException("Recipe cannot be null");
 		}
 		
-		String query = Utilities.SQLConstants.INSERT_RECIPE_FOR_USER;
-		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername(),
-				recipe.getRecipeDescription(), recipe.getRecipeTotalTime(),
-				recipe.getRecipeSteps());
-		
-		try {
-			this.recipes.add(recipe);
-			return ConnectionManager.alterDataSQL(query);
-		} catch (SQLException e) {
-			return false;
-		}		
+		this.recipes.add(recipe);
+		return ConnectionManager.addRecipeForUser(recipe);	
 	}
 	
 	/*
@@ -98,6 +89,6 @@ public class RecipeManager {
 			}
 		}
 		
-		return ConnectionManager.addRecipeForUser(recipe);	
+		return ConnectionManager.removeRecipeForUser(recipe);	
 	}
 }
