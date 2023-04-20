@@ -74,7 +74,11 @@ def run_server():
             recipe = request_handler.RemoveIngredientRequest(json_message)
             response = recipe.format_response()
             socket.send_string(response)
-
+        if message["type"] == "alterrecipestep":
+            print("Removing user ingredient")
+            recipe = request_handler.AlterRecipeStepRequest(json_message)
+            response = recipe.format_response()
+            socket.send_string(response)
 
 if __name__ == "__main__":
     run_server()

@@ -119,16 +119,25 @@ class DatabaseHandler:
             return False
 
     @staticmethod
-    def delete_recipe_ingredient(conn, username, recipe, ingredient_name, quantity, ingredient_type):
+    def delete_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type):
         try:
-            print(recipe)
-            print(ingredient_name)
-            print(quantity)
-            print(ingredient_type)
             sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND recipename = (?) and username is null"""
-            print(sql)
             cur = conn.cursor()
             cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def alter_recipe_steps(conn, username, recipe, recipe_steps):
+        try:
+            sql = """UPDATE recipes set recipesteps = (?) where recipename = (?) and username = (?);"""
+            cur = conn.cursor()
+            cur.execute(sql, (recipe_steps, recipe, username))
             conn.commit()
             conn.close()
             return True
@@ -176,7 +185,6 @@ class DatabaseHandler:
 
         except Error as e:
             print(e)
-
 
     @staticmethod
     def add_ingredient(conn, username, ingredient_name, quantity, ingredient_type):

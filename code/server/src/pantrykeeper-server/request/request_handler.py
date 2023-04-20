@@ -337,7 +337,7 @@ class RemoveRecipeIngredientRequest:
         self.ingredient_type = data["ingredient"]["ingredientType"]
 
     def _process_request(self):
-        if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection, self.username,
+        if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection,
                                                                        self.recipe,
                                                                        self.ingredient_name,
                                                                        self.ingredient_quantity, self.ingredient_type):
@@ -372,6 +372,33 @@ class RemoveIngredientRequest:
         if database_handler.DatabaseHandler().delete_ingredient(self.databaseConnection,
                                                                 self.username, self.ingredient_name,
                                                                 self.ingredient_quantity, self.ingredient_type):
+            return RESPONSE_CODES["success"]
+        return RESPONSE_CODES["failure"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
+
+
+class AlterRecipeStepRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        self.username = data["username"]
+        self.recipe = data["recipe"]
+        self.recipe_steps = data["steps"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler().alter_recipe_steps(self.databaseConnection,
+                                                                 self.username,
+                                                                 self.recipe, self.recipe_steps):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 

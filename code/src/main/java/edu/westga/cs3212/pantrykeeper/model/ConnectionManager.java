@@ -208,7 +208,19 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean updateRecipeStep(String step, String recipeName) {
-		return mockUpdateRecipeStep(step, recipeName);
+		RecipeRequest content = new RecipeRequest();
+		content.setType(Utilities.RequestTypes.ALTER_RECIPE_STEP);
+		content.setUser(LoginManager.getUsername());
+		content.setRecipe(recipeName);
+		content.setSteps(step);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+		
+//		return mockUpdateRecipeStep(step, recipeName);
 	}
 
 	/**
@@ -719,34 +731,6 @@ public class ConnectionManager {
 		}
 		return recipes;
 	}
-
-	/**
-	 * Format recipes.
-	 *
-	 * @param response the response
-	 * @return the list
-	 */
-//	private static List<Recipe> formatRecipes(List<List<String>> response) {
-//		List<Recipe> recipes = new ArrayList<Recipe>();
-//		
-//		for(List list: response) {
-//			for(String attribute)
-//		}
-//		for (String[] curr : response) {
-//			String recipeName = (String) curr[0];
-//			String recipeDescription = (String) curr[2];
-//			String recipeTotalTime = (String) curr[3];
-//			String recipeSteps = (String) curr[4];
-//			String hours = recipeTotalTime.split(":")[0];
-//			String minutes = recipeTotalTime.split(":")[1];
-//
-//			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
-//
-//			newRecipe.setRecipeSteps(recipeSteps);
-//			recipes.add(newRecipe);
-//		}
-//		return recipes;
-//	}
 
 	/**
 	 * Load the connection to the server.
