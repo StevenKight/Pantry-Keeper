@@ -282,7 +282,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		Ingredient selected = this.shoppingListView.getSelectionModel().getSelectedItem();
 
 		if (selected == null) {
-			throw new NullPointerException("No ingredient selected");
+			throw new NullPointerException("No shopping item selected");
 		}
 
 		this.usersShopping.removeIngredient(selected);

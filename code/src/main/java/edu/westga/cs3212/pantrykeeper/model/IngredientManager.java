@@ -22,7 +22,8 @@ public class IngredientManager {
 	/**
 	 * Loads all ingredients in the given recipe for given user into class.
 	 * 
-	 * @param recipe The name of the recipe to retrieve ingredients for.
+	 * @param username the username
+	 * @param recipe   The name of the recipe to retrieve ingredients for.
 	 */
 	public IngredientManager(String username, String recipe) {
 		this.username = username;
@@ -34,6 +35,8 @@ public class IngredientManager {
 
 	/**
 	 * Loads all ingredients in pantry for given user into class.
+	 * 
+	 * @param username the username
 	 */
 	public IngredientManager(String username) {
 		this(username, null);

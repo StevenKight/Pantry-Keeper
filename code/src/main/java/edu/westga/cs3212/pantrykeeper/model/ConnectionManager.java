@@ -152,6 +152,7 @@ public class ConnectionManager {
 	/**
 	 * Adds the user ingredient.
 	 *
+	 * @param username      the username
 	 * @param newIngredient the new ingredient
 	 * @return true, if successful
 	 */
@@ -178,6 +179,7 @@ public class ConnectionManager {
 	/**
 	 * Adds the recipe ingredient.
 	 *
+	 * @param username      the username
 	 * @param newIngredient the new ingredient
 	 * @param recipeName    the recipe name
 	 * @return true, if successful
@@ -201,6 +203,7 @@ public class ConnectionManager {
 	/**
 	 * Adds the recipe step
 	 * 
+	 * @param username   the username
 	 * @param step       the new step
 	 * @param recipeName the recipe ame
 	 * @return true, if successful
@@ -212,6 +215,7 @@ public class ConnectionManager {
 	/**
 	 * Removes the user ingredient.
 	 *
+	 * @param username         the username
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
@@ -232,6 +236,7 @@ public class ConnectionManager {
 	/**
 	 * Removes the recipe ingredient.
 	 *
+	 * @param username         the username
 	 * @param removeIngredient the remove ingredient
 	 * @param recipeName       the recipe name
 	 * @return true, if successful
@@ -254,6 +259,8 @@ public class ConnectionManager {
 	/**
 	 * Load all user ingredients.
 	 *
+	 * @param username the username
+	 * 
 	 * @return the list
 	 */
 	public static List<Ingredient> loadAllUserIngredients(String username) {
@@ -284,6 +291,7 @@ public class ConnectionManager {
 	/**
 	 * Load all recipe ingredients.
 	 *
+	 * @param username   the username
 	 * @param recipeName the recipe name
 	 * @return the list
 	 */
@@ -311,6 +319,7 @@ public class ConnectionManager {
 	/**
 	 * Does ingredient exist.
 	 *
+	 * @param username   the username
 	 * @param ingredient the ingredient
 	 * @return true, if successful
 	 */
@@ -337,6 +346,7 @@ public class ConnectionManager {
 	/**
 	 * Does ingredient exist.
 	 *
+	 * @param username   the username
 	 * @param ingredient the ingredient
 	 * @param recipename the name of the recipe
 	 * @return true, if successful
@@ -348,6 +358,8 @@ public class ConnectionManager {
 	/**
 	 * Load all user recipes.
 	 *
+	 * @param username the username
+	 * 
 	 * @return the list
 	 */
 	public static List<Recipe> loadAllUserRecipes(String username) {
@@ -808,13 +820,13 @@ public class ConnectionManager {
 		int type = rsmd.getColumnType(columnNumber);
 
 		switch (type) {
-		case Types.INTEGER:
-			result = rs.getInt(columnNumber);
-			break;
+			case Types.INTEGER:
+				result = rs.getInt(columnNumber);
+				break;
 
-		default:
-			result = rs.getString(columnNumber);
-			break;
+			default:
+				result = rs.getString(columnNumber);
+				break;
 		}
 
 		return result;

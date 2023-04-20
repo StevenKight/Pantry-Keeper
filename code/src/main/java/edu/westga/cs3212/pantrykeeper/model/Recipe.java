@@ -171,7 +171,7 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
 		}
 		if (step.isBlank() | step.isEmpty()) {
-			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
+			return true;
 		}
 
 		this.recipeSteps.add(step);

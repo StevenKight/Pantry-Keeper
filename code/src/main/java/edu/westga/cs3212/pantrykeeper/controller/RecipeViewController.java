@@ -183,7 +183,10 @@ public class RecipeViewController extends BaseController {
 		inputDialog.setContentText("Step: ");
 		inputDialog.setHeaderText("Please enter the step.");
 		inputDialog.showAndWait();
-		return "- " + inputDialog.getEditor().getText();
+		if (inputDialog.getResult() != null) {
+			return "- " + inputDialog.getEditor().getText();
+		}
+		return "";
 	}
 
 	@FXML
