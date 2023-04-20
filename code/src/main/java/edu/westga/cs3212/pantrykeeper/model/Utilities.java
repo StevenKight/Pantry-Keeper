@@ -106,6 +106,8 @@ public class Utilities {
 		public static final String REMOVE_USER_INGREDIENT = "removeuseringredient";
 		public static final String CHECK_RECIPE_INGREDIENT = "checkrecipeingredient";
 		public static final String ALTER_RECIPE_STEP = "alterrecipestep";
+		public static final String ADD_RECIPE = "addrecipe";
+		public static final String REMOVE_RECIPE = "removerecipe";
 
 	}
 
