@@ -85,10 +85,10 @@ public class RecipeManager {
 		for (Recipe current : this.recipes) {
 			if (current.getRecipeName().equals(recipe.getRecipeName())) {
 				this.recipes.remove(current);
-				break;
+				return ConnectionManager.removeRecipeForUser(recipe);
 			}
 		}
 		
-		return ConnectionManager.removeRecipeForUser(recipe);	
+		return false;	
 	}
 }
