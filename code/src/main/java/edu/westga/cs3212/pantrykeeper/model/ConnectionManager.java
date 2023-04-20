@@ -144,10 +144,7 @@ public class ConnectionManager {
 			response = gson.fromJson(sendAndRecieve(json), Response.class);
 		}
 
-		if (Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS) {
-			return true;
-		}
-		return false;
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
 
 	}
 
@@ -193,11 +190,14 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		Response response = null;
+		if (isTest) {
+			response = mockAddRecipeIngredient(newIngredient, recipeName);
+		} else {
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		}
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-
-//		return mockAddRecipeIngredient(newIngredient, recipeName);
 	}
 
 	/**
@@ -216,11 +216,14 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		Response response = null;
+		if (isTest) {
+			response = mockUpdateRecipeStep(step, recipeName);
+		} else {
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		}
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		
-//		return mockUpdateRecipeStep(step, recipeName);
 	}
 
 	/**
@@ -237,11 +240,14 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		Response response = null;
+		if (isTest) {
+			response = mockRemoveUserIngredient(removeIngredient);
+		} else {
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		}
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-
-//	     return mockRemoveUserIngredient(removeIngredient);
 	}
 
 	/**
@@ -260,10 +266,14 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		Response response = null;
+		if (isTest) {
+			response = mockRemoveRecipeIngredient(removeIngredient, recipeName);
+		} else {
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+		}
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-//		return mockRemoveRecipeIngredient(removeIngredient, recipeName);
 	}
 
 	/**
@@ -310,8 +320,13 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
-				IngredientResponse.class);
+		IngredientResponse response = new IngredientResponse();
+		if (isTest) {
+			response = mockLoadAllRecipeIngredients(recipeName);
+		} else {
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+					IngredientResponse.class);
+		}
 
 		List<Ingredient> ingredientsResponse = response.getIngredients();
 
@@ -320,7 +335,6 @@ public class ConnectionManager {
 		}
 
 		return ingredientsResponse;
-//		return mockLoadAllRecipeIngredients(recipeName);
 	}
 
 	/**
@@ -368,13 +382,12 @@ public class ConnectionManager {
 
 		Response response = null;
 		if (isTest) {
-			response = mockDoesIngredientExist(ingredient);
+			response = mockDoesRecipeIngredientExist(ingredient, recipename);
 		} else {
 			response = gson.fromJson(sendAndRecieve(json), Response.class);
 		}
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
-//		return mockDoesRecipeIngredientExist(ingredient, recipename);
 	}
 
 	/**
@@ -389,32 +402,18 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 
-		RecipeResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)), RecipeResponse.class);
-
-		List<RecipeJson> recipeResponse = response.getRecipes();
-
-		return convertRecipes(recipeResponse);
-
-//		return mockLoadAllUserRecipes();
-	}
-
-	private static List<Recipe> convertRecipes(List<RecipeJson> serverRecipes) {
-		List<Recipe> recipes = new ArrayList<Recipe>();
-		for (RecipeJson curr : serverRecipes) {
-			String recipeName = curr.getRecipeName();
-			String recipeDescription = curr.getRecipeDescription();
-			String recipeTotalTime = curr.getRecipeTotalTime();
-			String recipeSteps = curr.getRecipeSteps();
-			String hours = recipeTotalTime.split(":")[0];
-			String minutes = recipeTotalTime.split(":")[1];
-
-			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
-
-			newRecipe.setRecipeSteps(recipeSteps);
-			recipes.add(newRecipe);
+		RecipeResponse response;
+		if (isTest) {
+			response = mockLoadAllUserRecipes();
+		} else{ 
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), RecipeResponse.class);
 		}
-		return recipes;
+		
+		for (Recipe currentRecipe : response.getRecipes()) {
+			currentRecipe.loadIngredients();
+		}
 
+		return response.getRecipes();
 	}
 	
 	/**
@@ -527,16 +526,9 @@ public class ConnectionManager {
 	 */
 	private static Response mockInsertUser(String username, String password) {
 		String query = Utilities.SQLConstants.INSERT_USER;
+		query = String.format(query, username, password);
 
-		Response response = new Response();
-
-		if (runAlterCommand(String.format(query, username, password))) {
-			response.setCode(Integer.toString(Utilities.ResponseCodes.SUCCESS));
-		} else {
-			response.setCode(Integer.toString(Utilities.ResponseCodes.FAILURE));
-		}
-
-		return response;
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -550,15 +542,7 @@ public class ConnectionManager {
 		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
 				newIngredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
 
-		Response response = new Response();
-
-		if (runAlterCommand(query)) {
-			response.setCode(Integer.toString(Utilities.ResponseCodes.SUCCESS));
-		} else {
-			response.setCode(Integer.toString(Utilities.ResponseCodes.FAILURE));
-		}
-
-		return response;
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -568,12 +552,12 @@ public class ConnectionManager {
 	 * @param recipeName    the recipe name
 	 * @return true, if successful
 	 */
-	private static boolean mockAddRecipeIngredient(Ingredient newIngredient, String recipeName) {
+	private static Response mockAddRecipeIngredient(Ingredient newIngredient, String recipeName) {
 		String query = Utilities.SQLConstants.INSERT_INGREDIENTS_FOR_RECIPE;
 		query = String.format(query, newIngredient.getName(), newIngredient.getQuantity(),
 				newIngredient.getIngredientMeasurementType().getAbbrev(), recipeName);
 
-		return runAlterCommand(query);
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -583,11 +567,11 @@ public class ConnectionManager {
 	 * @param recipeName the reciep name
 	 * @return true if successful
 	 */
-	private static boolean mockUpdateRecipeStep(String step, String recipeName) {
+	private static Response mockUpdateRecipeStep(String step, String recipeName) {
 		String query = Utilities.SQLConstants.INSERT_STEP_FOR_RECIPE;
 		query = String.format(query, step, recipeName, LoginManager.getUsername());
 
-		return runAlterCommand(query);
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -596,12 +580,12 @@ public class ConnectionManager {
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
-	private static boolean mockRemoveUserIngredient(Ingredient removeIngredient) {
+	private static Response mockRemoveUserIngredient(Ingredient removeIngredient) {
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_USER;
 		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
 				removeIngredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername());
 
-		return runAlterCommand(query);
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -611,12 +595,12 @@ public class ConnectionManager {
 	 * @param recipeName       the recipe name
 	 * @return true, if successful
 	 */
-	private static boolean mockRemoveRecipeIngredient(Ingredient removeIngredient, String recipeName) {
+	private static Response mockRemoveRecipeIngredient(Ingredient removeIngredient, String recipeName) {
 		String query = Utilities.SQLConstants.REMOVE_INGREDIENTS_FOR_RECIPE;
 		query = String.format(query, removeIngredient.getName(), removeIngredient.getQuantity(),
 				removeIngredient.getIngredientMeasurementType().getAbbrev(), recipeName);
 
-		return runAlterCommand(query);
+		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
 	}
 
 	/**
@@ -639,11 +623,14 @@ public class ConnectionManager {
 	 * @param recipeName the recipe name
 	 * @return the list
 	 */
-	private static List<Ingredient> mockLoadAllRecipeIngredients(String recipeName) {
+	private static IngredientResponse mockLoadAllRecipeIngredients(String recipeName) {
 		String query = Utilities.SQLConstants.SELECT_INGREDIENTS_FOR_USER_RECIPE;
 		query = String.format(query, recipeName);
 
-		return getIngredients(query);
+		IngredientResponse response = new IngredientResponse();
+		response.setIngredients(getIngredients(query));
+		
+		return response;
 	}
 
 	/**
@@ -706,12 +693,19 @@ public class ConnectionManager {
 	 * @param recipeName The name of the recipe.
 	 * @return true, if successful
 	 */
-	private static boolean mockDoesRecipeIngredientExist(Ingredient ingredient, String recipeName) {
+	private static Response mockDoesRecipeIngredientExist(Ingredient ingredient, String recipeName) {
 		String query = Utilities.SQLConstants.SELECT_SPECIFIC_INGREDIENTS_RECIPE;
 		query = String.format(query, ingredient.getName(), ingredient.getQuantity(),
 				ingredient.getIngredientMeasurementType().getAbbrev(), LoginManager.getUsername(), recipeName);
 
-		return retreiveDataSQL(query).size() >= 1;
+		Response response = new Response();
+		if (retreiveDataSQL(query).size() >= 1) {
+			response.setCode(Integer.toString(Utilities.ResponseCodes.EXISTS));
+		} else {
+			response.setCode(Integer.toString(Utilities.ResponseCodes.FAILURE));
+		}
+
+		return response;
 	}
 
 	/**
@@ -719,13 +713,16 @@ public class ConnectionManager {
 	 *
 	 * @return the list
 	 */
-	private static List<Recipe> mockLoadAllUserRecipes() {
+	private static RecipeResponse mockLoadAllUserRecipes() {
 		String query = Utilities.SQLConstants.SELECT_USERS_RECIPES;
 
 		ArrayList<Object[]> response;
 		response = ConnectionManager.retreiveDataSQL(String.format(query, LoginManager.getUsername()));
+		
+		RecipeResponse recipes = new RecipeResponse();
+		recipes.setRecipes(formatRecipes(response));
 
-		return formatRecipes(response);
+		return recipes;
 	}
 
 	/**
@@ -863,6 +860,24 @@ public class ConnectionManager {
 		} catch (SQLException exception) {
 			return false;
 		}
+	}
+	
+	/**
+	 * Run alter command.
+	 *
+	 * @param query the query
+	 * @return true, if successful
+	 */
+	private static Response responseFromQuery(String query, int codeOne, int codeTwo) {
+		Response response = new Response();
+
+		if (runAlterCommand(query)) {
+			response.setCode(Integer.toString(codeOne));
+		} else {
+			response.setCode(Integer.toString(codeTwo));
+		}
+
+		return response;
 	}
 
 	/**

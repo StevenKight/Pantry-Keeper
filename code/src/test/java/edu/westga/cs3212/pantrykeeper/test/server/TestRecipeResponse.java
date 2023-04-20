@@ -3,6 +3,7 @@ package edu.westga.cs3212.pantrykeeper.test.server;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
@@ -15,10 +16,10 @@ class TestRecipeResponse {
 	@Test
 	void testValidResponse() {
 		RecipeResponse test = new RecipeResponse();
-		ArrayList<Recipe> list = new ArrayList<Recipe>();
+		List<Recipe> list = new ArrayList<Recipe>();
 
 		test.setCode(Integer.toString(Utilities.ResponseCodes.AUTHORIZED));
-		test.setIngredients(list);
+		test.setRecipes(list);
 
 		assertAll(() -> {
 			assertEquals(list, test.getRecipes());

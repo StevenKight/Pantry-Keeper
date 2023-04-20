@@ -37,7 +37,7 @@ public class RecipeViewController extends BaseController {
 	private Label recipeNameLabel;
 
 	@FXML
-	private Label timeLabel;
+	private TextArea timeTextArea;
 
 	@FXML
 	private TextArea descriptionTextArea;
@@ -89,7 +89,10 @@ public class RecipeViewController extends BaseController {
 
 	private void loadDisplay() {
 		this.recipeNameLabel.setText(this.recipeData.getRecipeName());
-		this.timeLabel.setText(this.recipeData.getRecipeTotalTime());
+		
+		this.timeTextArea.setText(this.recipeData.getRecipeTotalTime());
+		this.timeTextArea.setStyle("-fx-text-alignment: center;");
+		
 		this.descriptionTextArea.setText(this.recipeData.getRecipeDescription());
 
 		this.stepsListView.getItems().clear();

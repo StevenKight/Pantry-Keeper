@@ -1,6 +1,5 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +63,10 @@ public class RecipeManager {
 			throw new IllegalArgumentException("Recipe cannot be null");
 		}
 		
+		if (this.findRecipe(recipe) != null) {
+			return false;
+		}
+		
 		this.recipes.add(recipe);
 		return ConnectionManager.addRecipeForUser(recipe);	
 	}
@@ -82,13 +85,27 @@ public class RecipeManager {
 			throw new IllegalArgumentException("Recipe cannot be null");
 		}
 		
+		Recipe foundRecipe = this.findRecipe(recipe);
+		if (foundRecipe != null) {
+			this.recipes.remove(foundRecipe);
+			return ConnectionManager.removeRecipeForUser(foundRecipe);
+		}
 		for (Recipe current : this.recipes) {
-			if (current.getRecipeName().equals(recipe.getRecipeName())) {
-				this.recipes.remove(current);
-				return ConnectionManager.removeRecipeForUser(recipe);
+			if (current.getRecipeName().equalsIgnoreCase(recipe.getRecipeName())) {
+				
 			}
 		}
 		
 		return false;	
+	}
+	
+	private Recipe findRecipe(Recipe recipe) {
+		for (Recipe current : this.recipes) {
+			if (current.getRecipeName().equalsIgnoreCase(recipe.getRecipeName())) {
+				return current;
+			}
+		}
+		
+		return null;
 	}
 }

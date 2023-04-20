@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.google.gson.annotations.SerializedName;
+
 /**
  * The Recipe class
  * 
@@ -15,9 +17,15 @@ public class Recipe {
 	
 	private static final String DELIMETER = "::`::";
 
+	@SerializedName("username")
+	private String username;
+	@SerializedName("recipename")
 	private String recipeName;
+	@SerializedName("recipeDescription")
 	private String recipeDescription;
+	@SerializedName("recipeTotalTime")
 	private String recipeTotalTime;
+	@SerializedName("recipeSteps")
 	private String recipeSteps;
 	private IngredientManager ingredients;
 	private int isMakable;
@@ -52,6 +60,13 @@ public class Recipe {
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
+		this.loadIngredients();
+	}
+	
+	/**
+	 * Loads the ingredients for a recipe.
+	 */
+	public void loadIngredients() {
 		this.ingredients = new IngredientManager(recipeName);
 	}
 
