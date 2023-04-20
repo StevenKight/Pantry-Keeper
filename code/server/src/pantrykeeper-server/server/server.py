@@ -89,6 +89,6 @@ def run_server():
             recipe = request_handler.RemoveRecipeRequest(json_message)
             response = recipe.format_response()
             socket.send_string(response)
-            
+
 if __name__ == "__main__":
     run_server()

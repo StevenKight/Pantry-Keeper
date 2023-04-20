@@ -215,11 +215,25 @@ class DatabaseHandler:
             return False
 
     @staticmethod
-    def add_recipe(conn, username, recipe, description, time, steps):
+    def add_recipe(conn, username, recipe):
         try:
-            s = """INSERT INTO Recipes(recipename, recipeDescription, recipeTotalTime, recipeSteps) VALUES (?,?,?,?)"""
+            s = """INSERT INTO Recipes(recipename, username) VALUES (?,?,)"""
             cur = conn.cursor()
-            cur.execute(s, (recipe, username, description, time, steps))
+            cur.execute(s, (recipe, username))
+            conn.commit()
+            conn.close()
+            return True
+
+        except Error as e:
+            print(e)
+            return False
+
+    @staticmethod
+    def remove_recipe(conn, username, recipe):
+        try:
+            s = """DELETE FROM Recipes WHERE recipename = (?) AND username = (?)"""
+            cur = conn.cursor()
+            cur.execute(s, (recipe, username))
             conn.commit()
             conn.close()
             return True
