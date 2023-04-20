@@ -1,0 +1,983 @@
+commit 4e9813b56c0d39867f09703724c47068838d8d71
+Merge: c8b35f7 820a8e4
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Tue Apr 4 07:20:54 2023 -0400
+
+    Merge pull request #22 from StevenKight/final-adjustments-feature
+    
+    Final adjustments feature
+
+commit 820a8e4628793159f9bb801890607a4f18a6053c
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 01:37:10 2023 -0400
+
+    Documentation finalization
+
+commit 6159736b589a9df97eafc38c12fe080a7043d9b4
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 00:59:45 2023 -0400
+
+    Finalize testing and fix MainPage loading error.
+
+commit 1087b4af9f09fca0da770d51dd341fc40c1cdc78
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 00:29:11 2023 -0400
+
+    Cleanup and formatting.
+
+commit d4d9d4ece80d180796f591ae52faf595306dcee9
+Merge: 584cb75 c8b35f7
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 00:20:15 2023 -0400
+
+    Merge branch 'main' into final-adjustments-feature
+
+commit c8b35f7a731c9c1fdf84248a10a64291221cd88e
+Merge: b1536a6 52038ac
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 00:19:30 2023 -0400
+
+    Merge branch 'python-recipes'
+    
+    # Conflicts:
+    #       code/server/sqlite/PantryKeeper.db
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/model/ConnectionManager.java
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/model/RecipeManager.java
+
+commit 584cb7548bd26afc086b6a2cdf9d9fc75c4e7e29
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Apr 4 00:10:43 2023 -0400
+
+    Update testing and improve coverage
+
+commit 52038ac40849a1b7c694a9a6823aa67b1d32f77b
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Tue Apr 4 00:06:23 2023 -0400
+
+    reverts Recipe model changes
+
+commit 064b48290f82d1bb25ce3e3c5fd7da0a37047a2f
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Tue Apr 4 00:03:51 2023 -0400
+
+    Adds remove both recipe/regular ingredients to server
+
+commit 5c71e0fe349ffd8ffc524d60d0168c218b904758
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Apr 3 23:45:02 2023 -0400
+
+    Adds recipe ingredient addition to the server
+
+commit 445021edd1fa51723895ff25154521110a7b47b7
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Apr 3 23:15:09 2023 -0400
+
+    Adds loadAllRecipeIngredient functionality
+
+commit d3b539332e4485b34a6f14c00cddcce43529f6f2
+Merge: 5369b9e b1536a6
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 22:52:26 2023 -0400
+
+    Merge remote-tracking branch 'origin/main' into final-adjustments-feature
+
+commit b1536a694ecbec8962bdc2cef4e5b21eadf84bef
+Merge: a2e79cc e839073
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Mon Apr 3 22:51:05 2023 -0400
+
+    Merge pull request sort-recipe-feature
+
+commit e8390737804fbf2f283b73e559cfcf41a42bdc83
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 22:42:49 2023 -0400
+
+    Fix testing bug.
+
+commit 2354923d86a35f3cd6168b0210aaae6150d25f9a
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Apr 3 22:36:55 2023 -0400
+
+    Added tests for checkMakable
+
+commit 2be32c3d1e352861c97dfe8b163617daf4ae85d0
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Apr 3 21:49:24 2023 -0400
+
+    adds recipe response/request and add/get recipe server implementation
+
+commit 8cd0b3279fca3774b10ed9250c788d28258e0c17
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Apr 3 21:33:55 2023 -0400
+
+    Added sorting by ingredients
+
+commit 17595cc2787cb63c94179174c131b6904777d142
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Mar 9 12:29:40 2023 -0500
+
+    Edit display slightly (add back button on create account, move login buttons)
+
+commit 149348de8af87e2f0c67ace7efb5a266030b4c5e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 18:50:06 2023 -0400
+
+    Implement color checking for ingredients in a recipe and pantry.
+
+commit 1da6d16fe889ee5f9cfb14b5adc8bd70bf988ee9
+Merge: a2e79cc 5369b9e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 18:05:58 2023 -0400
+
+    Merge branch 'final-adjustments-feature' into sort-recipe-feature
+
+commit 5369b9e3f8ff827c079e5e8ed06aea590f23db11
+Merge: be7f78f a2e79cc
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 18:02:16 2023 -0400
+
+    Merge commit 'a2e79cc7c378ce2e51f24b788e9bdd63482391dd' into final-adjustments-feature
+
+commit be7f78fc8ede3760abd473bda10266a72ef87fce
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 18:02:06 2023 -0400
+
+    Add communication class.
+
+commit 9f2d8a17a6cd8905ae4abb634f884dca1ffb9f61
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Apr 3 18:01:47 2023 -0400
+
+    Update testing.
+
+commit a2e79cc7c378ce2e51f24b788e9bdd63482391dd
+Merge: 482dc7e 98ee69f
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Mon Apr 3 17:40:24 2023 -0400
+
+    Merge pull request recipe-view-feature
+
+commit 98ee69f816f49e22087fd75f9fb675b1c0ad9682
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Apr 3 17:32:19 2023 -0400
+
+    Updated documentation in Recipe class
+
+commit 4dac5744f6e81f0b04ccfd7c2739fa7293c05bc2
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Apr 3 17:30:54 2023 -0400
+
+    Created tests for updating steps
+
+commit 6bfc2c5a6bdef285ee59b4d6364e59c2598a1af4
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Apr 3 17:19:36 2023 -0400
+
+    Added functionality to buttons
+
+commit 4a2d0d1d3545fe32901fa7120cd308b3f9a1f295
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Apr 1 14:37:35 2023 -0400
+
+    Removed unused imports
+
+commit eb1588e0886170a0b4509e5e12e77139a4939423
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Apr 1 14:36:15 2023 -0400
+
+    Add and remove step added
+
+commit 482dc7e99b3596a16b139d802497dfc6d03b0dc0
+Merge: c96de94 85b90ab
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Fri Mar 31 20:30:59 2023 -0400
+
+    Merge branch 'edit-ingredient-feature'
+
+commit 3ce461b0b9795c6f21a352baa34014b550fa6bf9
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Fri Mar 31 20:08:22 2023 -0400
+
+    Main page reload from recipe view change and button bindings on recipe view page.
+
+commit 9d95c07eead1031b5cbe2e7f65d2f6ebb18e6bed
+Merge: 42919e3 85b90ab
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Fri Mar 31 19:41:01 2023 -0400
+
+    Merge branch 'edit-ingredient-feature' into recipe-view-feature
+    
+    # Conflicts:
+    #       code/server/sqlite/PantryKeeper.db
+
+commit 42919e3ae73f639b7acca510aa3079b06708dec2
+Merge: a1fdac0 c96de94
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Fri Mar 31 19:35:47 2023 -0400
+
+    Merge branch 'main' into recipe-view-feature (Unintentionally fixes recipe display not reloading)
+    
+    # Conflicts:
+    #       code/server/sqlite/PantryKeeper.db
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/controller/RecipeControl.java
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/controller/RecipeViewController.java
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/model/Recipe.java
+
+commit a1fdac05d56636afae93ed8d6c227687f8331c22
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Mar 30 12:32:07 2023 -0400
+
+    Fix minor bug
+
+commit 58d3035bbe58d0b0ebed634eeba613edd9ba0bf4
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Thu Mar 30 11:03:11 2023 -0400
+
+    Added Button actions
+
+commit c96de94712e8de88d12f643631ef18107f098254
+Merge: 8dc374c 6e7bf9a
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 29 21:35:25 2023 -0400
+
+    Merge branch 'recipe-storage-feature'
+    
+    # Conflicts:
+    #       code/server/sqlite/PantryKeeper.db
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/Main.java
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/model/IngredientManager.java
+    #       code/src/main/java/edu/westga/cs3212/pantrykeeper/model/LoginManager.java
+
+commit 85b90ab088d9b9c43190bd75a9ff1036ce31d5e8
+Merge: c6d0477 6e7bf9a
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 29 01:13:52 2023 -0400
+
+    Merge branch 'recipe-storage-feature' into edit-ingredient-feature
+
+commit 6e7bf9ac01945124ee856886ea64f2cd852a71c2
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 29 00:43:52 2023 -0400
+
+    Cleanup
+
+commit e6bb7d7298416a0169afa125df9da422bd4b8b6d
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 29 00:25:04 2023 -0400
+
+    Test RecipeManager class
+
+commit 3d5910295b5a05a40ceca92f7fdae914599f87a8
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 29 00:05:48 2023 -0400
+
+    Test recipe portion of IngredientManager
+
+commit 981bf1dc621d8e86460a31553a92c1fb1d1d3ff1
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 20:34:48 2023 -0400
+
+    Major clean-up and formatting update.
+
+commit c6d0477d4645f4d91ab87303369561eaa0f85e3a
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 18:22:37 2023 -0400
+
+    Implement Edit Ingredient
+
+commit 25156bf340810f108ba7a1d60c602fa55ecbc53e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 18:10:40 2023 -0400
+
+    Clean-up and planning testing.
+
+commit 8dc374c5897574a5765d90daffc206f1c08dccfa
+Merge: f325059 3d406c6
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 13:40:50 2023 -0400
+
+    Merge branch 'python-ingredients'
+
+commit 2c1f262baff95d5edf5f9aea7bbd738e3d827691
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 13:35:26 2023 -0400
+
+    Link view and model recipe logic
+
+commit f747b81d816586321a79127f51cc9b4334f90247
+Merge: 97d997c ff77213
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 12:47:13 2023 -0400
+
+    Merge branch 'recipe-view-feature' into recipe-storage-feature
+
+commit 97d997cde1c94cd29f060997078e5a5d8307af9d
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 12:42:11 2023 -0400
+
+    Resolve bug in add, remove, and load recipe ingredients.
+
+commit ff77213580f516a35189f5b834a0ef625ebda445
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Tue Mar 28 12:41:11 2023 -0400
+
+    Created view page and controller for recipe
+
+commit 661f3ecfe182926b0a72c62849c588a9bc0e959e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 11:32:33 2023 -0400
+
+    Implement add and remove from ingredients in a recipe
+
+commit c21b251a4c84c3fe50f2d1f92388871481b656f0
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 10:10:05 2023 -0400
+
+    Fix recipe control duplication.
+
+commit bbca589a9c4dffe5d5f6956594e7f966e47127e8
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 10:04:58 2023 -0400
+
+    Implement base RecipeManager and integrate it in.
+
+commit 5da353b9ece77d63e60d1542cf44dceb2c610e81
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 28 09:52:42 2023 -0400
+
+    Clean up testing and allow use of mock instead of server for testing.
+
+commit e6c6988d22ac825df7b9bfacfc96eedd2b50bfc1
+Merge: f325059 3d406c6
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Mar 27 12:28:59 2023 -0400
+
+    Merge remote-tracking branch 'origin/python-ingredients' into recipe-storage-feature
+
+commit f325059bddbcb0756435097ad617091b373f2187
+Merge: 2014f8b fd49b78
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Mar 27 12:15:02 2023 -0400
+
+    Merge branch 'finalSprintOne-features'
+
+commit 2014f8bf114820d136bfe8ed444134b9b5f253d7
+Merge: a603940 e51380e
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Fri Mar 17 10:41:42 2023 -0400
+
+    Merge pull request recipeModelClass-Feature
+    
+    Adds recipe model class along with all tests fro the class
+
+commit fd49b78b31ac5ccf1e5a4f1e377651bcf05d9d1e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Fri Mar 17 09:51:14 2023 -0400
+
+    Fix missing documentation.
+
+commit e51380e14519cd8d9529944789e73d6d611ffed2
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Thu Mar 16 10:03:26 2023 -0400
+
+    Added tests for setters
+    
+    Recipe gets 100% coverage.
+
+commit ae5170984fe32b95f20b5fb36e2c36d85a1a6ba4
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 15 17:36:15 2023 -0400
+
+    Backlog updates
+
+commit 3d406c6c8f5563a758378cdc492990764d470bd9
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Mar 15 16:58:39 2023 -0400
+
+    Fix remove ingredient
+
+commit f3732fe63b518808f19f4a2eee00868a2f42603f
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Wed Mar 15 14:49:10 2023 -0400
+
+    Created the recipe class along with some tests
+
+commit 60d88134fa56c036f4ba2370f35645d38226f681
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Mar 13 21:22:08 2023 -0400
+
+    finalizes add ingredient functionality
+
+commit 3a98314f7741f4a5b3877acd3c721755fb2d2a2e
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Mar 13 18:59:54 2023 -0400
+
+    Extend Database to include Recipes.
+
+commit b1364e553d2327e8a2492a8a40174141de09a3d0
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sun Mar 12 19:30:48 2023 -0400
+
+    finalizes load ingredients
+
+commit 78f6954c6b06a5669f855436c23c72a4a86d4030
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Mar 9 12:29:40 2023 -0500
+
+    Edit display slightly (add back button on create account, move login buttons)
+
+commit a3535215de0e5cc02ce5abcc92e3fd09cf95bad2
+Merge: e2361cd a603940
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Mar 9 11:58:05 2023 -0500
+
+    Merge branch main into finalSprintOne-features to include new server information.
+
+commit 7c96b7d54ab0403ecd44e4be092b443169cad6b1
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 8 21:26:27 2023 -0500
+
+    Adds start of java getIngredients request for server
+
+commit 07e0c37710cb72a5872f375744d278ab5ee5341e
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 8 21:00:07 2023 -0500
+
+    refactors java request classes and their use in ConnectionManager
+
+commit d867a3b731e3f09092c3312c71d6e5f4b4bd749b
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 8 20:36:32 2023 -0500
+
+    Adds db query for select ingredients
+
+commit a6039406e0895b4bfe997d6a79cd080d373757a5
+Merge: 0d7d68b 2d63381
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Wed Mar 8 14:41:52 2023 -0500
+
+    Merge pull request #11 from StevenKight/python-add-user
+    
+    Python add user server side
+
+commit 2d63381f8f5954eb40d3dea1896e4bde79af6865
+Merge: 8be9a0b 0d7d68b
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 8 14:41:27 2023 -0500
+
+    fixes merge conflicts
+
+commit e2361cde47c65f76151fcb0544a536b8b1fee964
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Mar 7 17:41:43 2023 -0500
+
+    Implement Recipe Browsing.
+
+commit 8be9a0b071fe4f4cbb4a5cda43b673e22d93db99
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 1 20:02:58 2023 -0500
+
+    fixed burndown chart to reflect extra hours because of python server
+
+commit 1ade083ed48eafe51ebac1d8562f6960e0ae7b67
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Mar 1 19:56:58 2023 -0500
+
+    Adds final changes for add user functionality
+
+commit 0d7d68b1258aa3e364819c8a3e4998d3745a0d2d
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 28 21:55:13 2023 -0500
+
+    Fix fxml error message
+
+commit 4150eb7db0a2b83012af5dce47ed2430cca009f2
+Merge: 7a3067e 7a7a85a
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 28 21:51:56 2023 -0500
+
+    Merge branch 'add-remove-ingredient-feature'
+
+commit 7a7a85af8dc8fcadc09f2b3cdce09633c68614d8
+Author: Steven Kight <65129934+StevenKight@users.noreply.github.com>
+Date:   Tue Feb 28 21:13:41 2023 -0500
+
+    Fix link to Main.java in README.md
+
+commit 5afa4bcdbcaf5c3a2528f364adda24de4c6cf686
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 28 21:11:51 2023 -0500
+
+    Update README.md to include running instructions
+
+commit 1f6a7360d8050a6f9c54110db47549c0728a72bc
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 28 21:00:07 2023 -0500
+
+    Documentation Finalization
+
+commit abf35d86c4525b4482ca22a68f201d298671ee05
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 28 20:55:50 2023 -0500
+
+    Remove comments
+
+commit 12ea45eb58eb9dd19d01ff8bbf5f37849d6044e8
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 28 20:32:23 2023 -0500
+
+    Finalize testing and functionality
+
+commit 239e3a7042f806cd72bb89377f7d930ef1de3348
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Tue Feb 28 12:50:56 2023 -0500
+
+    Adds check username functionality
+
+commit 6804ed015cbef5504fc061d082bab92af74f2690
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Mon Feb 27 17:23:54 2023 -0500
+
+    Created tests for setters in Ingredient class
+
+commit 08eb32f90d8e79f596cd7f1a45792913b189ef89
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Sat Feb 25 18:43:43 2023 -0500
+
+    Implement add page and functionality and remove functionality.
+
+commit 18a22f282b9a40efdb13bca780a38eae6390de76
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Sat Feb 25 18:39:47 2023 -0500
+
+    Implement fixes and prepare for functions.
+
+commit 7a3067e1bf2945400954227b5792c1d31a4dc341
+Merge: 662c981 07e9c50
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Thu Feb 23 11:22:41 2023 -0500
+
+    Merge pull request main_window_display-feature
+    
+    Main window display feature implemented
+
+commit 07e9c50fc4d5c69e48b13ccb43f5278eee99c57b
+Merge: 7896071 662c981
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Thu Feb 23 11:22:06 2023 -0500
+
+    Merge branch 'main' into main_window_display-feature
+
+commit 7896071cf84c3b54ef896098b818d49cf105a934
+Author: GBrenner1 <gbrenne1@gmail.com>
+Date:   Thu Feb 23 11:17:14 2023 -0500
+
+    Review fix made
+
+commit 662c9817417ce81b65ed183aa99e7b7f6f878fbb
+Merge: e16b6b8 5bf00b0
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Wed Feb 22 15:29:07 2023 -0500
+
+    Merge pull request #8 from StevenKight/python-server-gavin
+    
+    Python server gavin (Authorize feature)
+
+commit 5bf00b0259fd6bfa7ee05be02a897016494998c1
+Merge: 5738416 e16b6b8
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Wed Feb 22 15:28:48 2023 -0500
+
+    Merge branch 'main' into python-server-gavin
+
+commit 5738416062dc6e8293ced15a9ce72a2ff4212124
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 22 10:59:35 2023 -0500
+
+    Adds java server capabilities and finalizes authorize functionality
+
+commit c9d913d14cbc100f2e21fc60190be2c74f6c91de
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Tue Feb 21 22:14:09 2023 -0500
+
+    Adds python implementation of authorized and sends proper response
+
+commit a8c0043600264734de7f520247fb23c79bb73b35
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Tue Feb 21 20:21:53 2023 -0500
+
+    Changes to fxid in fxml file
+
+commit 9e9e489e712c369bfd6dbb92e276eba5504a5779
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Tue Feb 21 20:15:43 2023 -0500
+
+    Update MainPage.fxml
+
+commit fda8e577cef9f7b1ef92b8b99c50499afcbbb926
+Merge: 2bc1573 40c267f
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Tue Feb 21 20:11:09 2023 -0500
+
+    Merge branch 'main_window_display-feature' of https://github.com/StevenKight/Pantry-Keeper into main_window_display-feature
+
+commit 9236b37bd66e9cf9b90d71e6b96e16a1b838fece
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Tue Feb 21 14:19:24 2023 -0500
+
+    Finishes Java server functionality
+
+commit 40c267fc35fd3b2e447b0900f02ca2639522c498
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 21 12:27:34 2023 -0500
+
+    Display and cleanup fixes
+
+commit 2bc1573f17c248b584e650fb8acfc3bc425a549e
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Mon Feb 20 12:03:01 2023 -0500
+
+    Added mainpage fxml file
+    
+    -Added mainpage.fxml
+    -changed some Utilities values
+
+commit e16b6b8ff39173c42a5a73cfd98307c81a525a26
+Merge: 0c182d1 3366d8d
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Mon Feb 20 11:16:22 2023 -0500
+
+    user_login_display-feature
+
+commit 3366d8d554a184f0199dfe1e919d4f6cf5de756a
+Merge: d6ad055 0c182d1
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Mon Feb 20 11:15:44 2023 -0500
+
+    Merge branch 'main' into user_login_display-feature
+
+commit d6ad0551e01ea530b29f9ce19470f7a8a06a8443
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Feb 18 12:43:09 2023 -0500
+
+    Login page set on launch
+    
+    -Login page set as launch page
+    -Fixed controller for create account page.fxml
+
+commit 0b859099cb9fbb857059b6b5f1df28ed4f7b85ba
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Feb 18 12:36:49 2023 -0500
+
+    Package rename
+
+commit 10ba388c4f3a60fb2c298cb114b6642d083482be
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Feb 18 12:10:20 2023 -0500
+
+    Added Login.fxml
+    
+    -added login page
+    -added constants from main to fix errors in branch.
+
+commit f54d1be7a13961292beda122bdd3214d554a3570
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Sat Feb 18 12:05:56 2023 -0500
+
+    Created Login controller class
+
+commit 0c182d14cc089e09e6685756b9cdf1b1549de379
+Merge: 80bf2b8 9e484fd
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Feb 16 12:59:30 2023 -0500
+
+    Merge branch 'SQL_Fix-feature'
+
+commit 9e484fd6a20768e25cc6d67375618d4f77b992b4
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Feb 16 12:58:45 2023 -0500
+
+    Fix missing SQL constants
+
+commit 80bf2b8c6286028ca84f3650d5a73a17d9a2c397
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Feb 16 12:49:05 2023 -0500
+
+    Fix missing SQL constants
+
+commit 28b863d77eb0262e96f370e5348b31e52e706106
+Merge: 9427e1d e9f7cf6
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Thu Feb 16 12:44:39 2023 -0500
+
+    Merge branch 'user-ingredients-feature'
+
+commit 885ddb95cc1fae9825a81c2668ec7530e5bc0bcd
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 15 22:00:20 2023 -0500
+
+    adds select_all_ingredients_for_user method in DatabaseHandler class
+
+commit be81bff3cc68b868fbb89d63ae951388ad6f2d2c
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 15 21:54:03 2023 -0500
+
+    creates select all users method in databasehandler class
+
+commit e9f7cf62e79daa52ef0c857c6813b218bf4e02ca
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Wed Feb 15 15:40:50 2023 -0500
+
+    Cleanup branch
+
+commit 5446fe873c061a031bd87ca1298d369e52d67fa1
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 15 15:16:12 2023 -0500
+
+    adds database_handler and connects to database server
+
+commit 8cf34925aeefdbf9729b9a468e239161ae93d40d
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 15 14:13:44 2023 -0500
+
+    intial commit for python server
+
+commit 7bdfe66f164e9b240f795653cf8c97f7358a0334
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 14 17:04:01 2023 -0500
+
+    Edit SQLException catching
+
+commit 7a79ef85f877facde2f2bdfff60a6bd9f4e7f620
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 14 17:00:07 2023 -0500
+
+    Document and test IngredientManager class
+
+commit 475e8a0164579eafc14b1720aaff067edeeae48c
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Mon Feb 13 17:52:15 2023 -0500
+
+    Create Ingredient Manager for adding, removing and loading ingredients.
+
+commit 9427e1d65356ab2a697394b0577f595ccd793d9a
+Merge: a5e7fb0 11f788c
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Mon Feb 13 16:13:36 2023 -0500
+
+    Merge pull request #3 from StevenKight/login-feature-gavin
+    
+    Login feature gavin
+
+commit 11f788cc1ac3e6c1a71fc94b37bff87f956e8f27
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Feb 13 15:40:37 2023 -0500
+
+    adds quick fix to for loop in authorize
+
+commit aa40ece33a51b401d73dd3b8e201dea4eb25b3af
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Mon Feb 13 15:37:07 2023 -0500
+
+    finalizes login changes
+
+commit 5faf78d481131345ed7546089839bb4150881664
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:40:02 2023 -0500
+
+    adds SELECT_ALL_USERS constant in Utilities
+
+commit 6b24420f9e527c6036ed9da4e5c2079d77c5df2f
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:36:30 2023 -0500
+
+    adds skeleton for authorize method in LoginManager
+
+commit 5abbd219b4595cc615cee6ac83fa37f5d6ee0796
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:34:37 2023 -0500
+
+    adds getter to measurment enum
+
+commit 357d75b831f7e7dcd8333fce29536ad19b3b0f90
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:23:16 2023 -0500
+
+    deletes wrong package name with fxml
+
+commit 22dd133cac43bc2efa1d418052d40754dce251bc
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:22:06 2023 -0500
+
+    adds createLogin fxml
+
+commit 80583c03197b02401d9bcd5917b73d64186e9aa9
+Merge: 3dc0ab7 a5e7fb0
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:18:50 2023 -0500
+
+    fixes conflicts
+
+commit 3dc0ab7f09805915e3f71f6a3aaab7a434627a6d
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Sat Feb 11 22:12:16 2023 -0500
+
+    Adds login capability
+
+commit a5e7fb0aef4949242b096bb0155ea6eb7f7fd2a8
+Merge: 8d2444c 919d272
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Fri Feb 10 09:59:03 2023 -0500
+
+    Merge pull request #2 from StevenKight/Ingredients
+    
+    Merge Ingredients branch
+
+commit 919d27284dbb9e9e00fc7b3633e95d9d078d2e53
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Thu Feb 9 15:40:56 2023 -0500
+
+    Tested Ingredient class
+    
+    -tests created for Ingredient class.
+    - Updated sprit backlog times for adding ingredient class.
+
+commit 54a91e6ebdd6d8cc728ae3ad0ee4040e0e946dd2
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Thu Feb 9 14:14:33 2023 -0500
+
+    Added Measurement Enum
+    
+    -Created Measurement enum class
+    -added ingredient test package
+    -updated sprint backlog to include Enum creation.
+
+commit e60a9b05b03a96a91a6a141baf8c1f431a457e93
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 8 20:43:16 2023 -0500
+
+    adds CreateUser FXML and the accompanying utility entries
+
+commit e42a792ff10822521ec6ed98e0cf534f40c322e7
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 8 15:25:59 2023 -0500
+
+    Adds barebones features for sqlconnection and logging in
+
+commit 56fcbb2de9b07766e76e6af8c34c65618250c227
+Author: Garrett Brenner <103289469+GBrenner1@users.noreply.github.com>
+Date:   Tue Feb 7 22:41:36 2023 -0500
+
+    Created the ingredients class
+    
+    -Created ingredients class
+    -Added error messages used in ingredients class
+
+commit 8d2444c6db856d80150a48d2a2fd7db7e3a63453
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 20:49:44 2023 -0500
+
+    Update Sprint 1 Backlog Burndown file
+
+commit acb6df10e96102b9a161c7107a3d89d4c7cfc636
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 7 19:46:19 2023 -0500
+
+    Implement insert and delete operations from database
+
+commit 11ca2845af3f3ad3eff85f37df63c5d8d5d970d4
+Author: StevenKight <sgk0711@gmail.com>
+Date:   Tue Feb 7 18:29:33 2023 -0500
+
+    Add SQL Builder dependency and implement base data retrieval connection.
+
+commit 9490d8c154331e560b4a24628db59f4f698f5fd0
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 13:31:20 2023 -0500
+
+    Update .gitignore
+
+commit b47f1a90c90b93f6c84fa8bdd9aa9476af42fed1
+Merge: 32ae75d 78924cb
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 13:29:36 2023 -0500
+
+    Merge .gitignore changes
+
+commit 32ae75d652ac49c2733d787e1be991c8398c0cee
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 13:28:19 2023 -0500
+
+    Server folder and python project setup using pyDev
+
+commit 78924cb811a748399dd9ecd89a98971448fec665
+Author: Coppola1739 <66189023+Coppola1739@users.noreply.github.com>
+Date:   Tue Feb 7 12:52:44 2023 -0500
+
+    updates gitignore for .pyc files
+
+commit a8d73d3718e8a50141d4453d054f94a345b6c354
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 10:02:52 2023 -0500
+
+    Update .gitignore
+
+commit a790e149e67a89f38dde1edf1cba05ba4671f892
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 10:01:02 2023 -0500
+
+    Add template files for all sprints
+
+commit 4acd88f4d9fb60bf8757f563d75368ed47ff6e6c
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Tue Feb 7 09:45:16 2023 -0500
+
+    Remove unneeded ~$ file
+
+commit f5829637ec75c8a612e501e561322b418eea6b6c
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Mon Feb 6 15:58:07 2023 -0500
+
+    Initial Sprint 1 backlog burndown and database
+
+commit 0d2c6d5fead2669f01e04c66ce05183b3e4de1ed
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Thu Feb 2 13:55:27 2023 -0500
+
+    Backlog changes during meeting
+
+commit 27bd6ff10595083ee27762c3643fc6cc2917330e
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Thu Feb 2 11:29:46 2023 -0500
+
+    Clear Sprint 1 Backlog
+
+commit bc7fcd0c71f2b76c76092e3b7aa52cb89d00d240
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Thu Feb 2 11:28:25 2023 -0500
+
+    Update documentation and gitignore
+
+commit 0c7215a964c5d060cb76e17ba2a1b32d819d2263
+Author: gavcop <gavin.coppola@outlook.com>
+Date:   Wed Feb 1 14:28:31 2023 -0500
+
+    Adds documentation
+
+commit bd4872281cf9ca043e9cf23f209c639a0fb5fd37
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Thu Jan 19 18:35:43 2023 -0500
+
+    Documentation setup
+
+commit f988200e89d6cc82e28d02dcdeced3243d1a0543
+Author: Steven Kight <sgk0711@gmail.com>
+Date:   Thu Jan 19 18:31:07 2023 -0500
+
+    Initial setup
+
+commit 2180e87a223a4ef31b9940596a3a1480b8e771a4
+Author: Steven Kight <65129934+StevenKight@users.noreply.github.com>
+Date:   Thu Jan 19 14:28:22 2023 -0500
+
+    Initial commit

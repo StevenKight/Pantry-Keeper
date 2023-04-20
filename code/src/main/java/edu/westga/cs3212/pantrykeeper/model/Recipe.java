@@ -1,6 +1,8 @@
 package edu.westga.cs3212.pantrykeeper.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The Recipe class
@@ -10,11 +12,13 @@ import java.util.ArrayList;
  * @version Spring 2023
  */
 public class Recipe {
+	
+	private static final String DELIMETER = "::`::";
 
 	private String recipeName;
 	private String recipeDescription;
 	private String recipeTotalTime;
-	private ArrayList<String> recipeSteps;
+	private String recipeSteps;
 	private IngredientManager ingredients;
 	private int isMakable;
 
@@ -44,7 +48,7 @@ public class Recipe {
 		this.isMakable = 0;
 		this.recipeName = recipeName;
 		this.recipeDescription = recipeDesc;
-		this.recipeSteps = new ArrayList<String>();
+		this.recipeSteps = "";
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
@@ -135,8 +139,8 @@ public class Recipe {
 	 * 
 	 * @return the recipeSteps
 	 */
-	public ArrayList<String> getRecipeSteps() {
-		return this.recipeSteps;
+	public List<String> getRecipeSteps() {
+		return Arrays.asList(this.recipeSteps.split(DELIMETER));
 	}
 
 	/**
@@ -144,7 +148,7 @@ public class Recipe {
 	 * 
 	 * @param recipeSteps the recipeSteps to set
 	 */
-	public void setRecipeSteps(ArrayList<String> recipeSteps) {
+	public void setRecipeSteps(String recipeSteps) {
 		if (recipeSteps == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_RECIPE_STEPS);
 		}
@@ -170,12 +174,12 @@ public class Recipe {
 		if (step == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_STEP_ERROR);
 		}
-		if (step.isBlank() | step.isEmpty()) {
-			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
+		if (step.isBlank()) {
+			return true;
 		}
 
-		this.recipeSteps.add(step);
-
+		this.recipeSteps += DELIMETER + step;
+		
 		return this.updateSteps();
 	}
 
@@ -193,18 +197,16 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		this.recipeSteps.remove(step);
-
+		ArrayList<String> steps = new ArrayList<String>(this.getRecipeSteps());
+		steps.remove(step);
+		
+		this.recipeSteps = String.join(DELIMETER, steps);
+		
 		return this.updateSteps();
 	}
 
 	private boolean updateSteps() {
-		String steps = "";
-		for (String currStep : this.recipeSteps) {
-			steps += currStep + "::`::";
-		}
-
-		return ConnectionManager.updateRecipeStep(steps, this.recipeName);
+		return ConnectionManager.updateRecipeStep(this.recipeSteps, this.recipeName);
 	}
 
 	/**

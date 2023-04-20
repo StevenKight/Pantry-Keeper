@@ -5,6 +5,7 @@ import java.util.List;
 import com.google.gson.annotations.SerializedName;
 
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
+import edu.westga.cs3212.pantrykeeper.model.RecipeJson;
 
 /**
  * Response class
@@ -18,7 +19,7 @@ public class RecipeResponse {
 	private String code;
 
 	@SerializedName("content")
-	private List<Recipe> recipes;
+	private List<RecipeJson> recipes;
 
 	/**
 	 * Gets the response code
@@ -43,7 +44,7 @@ public class RecipeResponse {
 	 * 
 	 * @return ingredient the ingredients
 	 */
-	public List<Recipe> getRecipes() {
+	public List<RecipeJson> getRecipes() {
 		return this.recipes;
 	}
 
@@ -52,7 +53,11 @@ public class RecipeResponse {
 	 * 
 	 * @param recipes the recipes to set
 	 */
-	public void setIngredients(List<Recipe> recipes) {
+	public void setRecipes(List<RecipeJson> recipes){
 		this.recipes = recipes;
 	}
+
+//	public void setIngredients(List<Recipe> recipes) {
+//		this.recipes = recipes;
+//	}
 }

@@ -100,7 +100,7 @@ public class IngredientManager {
 		if (this.recipe == null) {
 			return ConnectionManager.doesIngredientExist(ingredient);
 		} else {
-			return ConnectionManager.doesRecpeIngredientExist(ingredient, this.recipe);
+			return ConnectionManager.doesRecipeIngredientExist(ingredient, this.recipe);
 		}
 	}
 
