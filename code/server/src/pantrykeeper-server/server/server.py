@@ -79,6 +79,16 @@ def run_server():
             recipe = request_handler.AlterRecipeStepRequest(json_message)
             response = recipe.format_response()
             socket.send_string(response)
+        if message["type"] == "addrecipe":
+            print("Adding recipe")
+            recipe = request_handler.AddRecipeRequest(json_message)
+            response = recipe.format_response()
+            socket.send_string(response)
+        if message["type"] == "removerecipe":
+            print("Removing recipe")
+            recipe = request_handler.RemoveRecipeRequest(json_message)
+            response = recipe.format_response()
+            socket.send_string(response)
 
 if __name__ == "__main__":
     run_server()
