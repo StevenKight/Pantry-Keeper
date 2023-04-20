@@ -17,6 +17,8 @@ import edu.westga.cs3212.pantrykeeper.model.Utilities.SQLConstants;
 import edu.westga.cs3212.pantrykeeper.server.Communication;
 import edu.westga.cs3212.pantrykeeper.server.IngredientRequest;
 import edu.westga.cs3212.pantrykeeper.server.IngredientResponse;
+import edu.westga.cs3212.pantrykeeper.server.RecipeRequest;
+import edu.westga.cs3212.pantrykeeper.server.RecipeResponse;
 import edu.westga.cs3212.pantrykeeper.server.Request;
 import edu.westga.cs3212.pantrykeeper.server.Response;
 import edu.westga.cs3212.pantrykeeper.server.Server;
@@ -183,19 +185,19 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean addRecipeIngredient(Ingredient newIngredient, String recipeName) {
-//		IngredientRequest content = new IngredientRequest();
-//		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
-//		content.setUser(LoginManager.getUsername());
-//		content.setIngredient(newIngredient);
-//		content.setRecipe(recipeName);
-//
-//		Gson gson = new Gson();
-//
-//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
-//
-//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(newIngredient);
+		content.setRecipe(recipeName);
 
-		return mockAddRecipeIngredient(newIngredient, recipeName);
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+
+//		return mockAddRecipeIngredient(newIngredient, recipeName);
 	}
 
 	/**
@@ -206,7 +208,19 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean updateRecipeStep(String step, String recipeName) {
-		return mockUpdateRecipeStep(step, recipeName);
+		RecipeRequest content = new RecipeRequest();
+		content.setType(Utilities.RequestTypes.ALTER_RECIPE_STEP);
+		content.setUser(LoginManager.getUsername());
+		content.setRecipe(recipeName);
+		content.setSteps(step);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+		
+//		return mockUpdateRecipeStep(step, recipeName);
 	}
 
 	/**
@@ -216,17 +230,18 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeUserIngredient(Ingredient removeIngredient) {
-//		IngredientRequest content = new IngredientRequest();
-//		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
-//		content.setUser(LoginManager.getUsername());
-//		content.setIngredient(removeIngredient);
-//
-//		Gson gson = new Gson();
-//
-//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
-//
-//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		return mockRemoveUserIngredient(removeIngredient);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.REMOVE_USER_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(removeIngredient);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+
+//	     return mockRemoveUserIngredient(removeIngredient);
 	}
 
 	/**
@@ -237,18 +252,18 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeRecipeIngredient(Ingredient removeIngredient, String recipeName) {
-//		IngredientRequest content = new IngredientRequest();
-//		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
-//		content.setUser(LoginManager.getUsername());
-//		content.setIngredient(removeIngredient);
-//		content.setRecipe(recipeName);
-//
-//		Gson gson = new Gson();
-//
-//		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
-//
-//		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		return mockRemoveRecipeIngredient(removeIngredient, recipeName);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(removeIngredient);
+		content.setRecipe(recipeName);
+
+		Gson gson = new Gson();
+
+		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+//		return mockRemoveRecipeIngredient(removeIngredient, recipeName);
 	}
 
 	/**
@@ -288,24 +303,24 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	public static List<Ingredient> loadAllRecipeIngredients(String recipeName) {
-//		IngredientRequest content = new IngredientRequest();
-//		content.setType(Utilities.RequestTypes.GET_RECIPE_INGREDIENTS);
-//		content.setUser(LoginManager.getUsername());
-//		content.setRecipe(recipeName);
-//
-//		Gson gson = new Gson();
-//
-//		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
-//				IngredientResponse.class);
-//
-//		List<Ingredient> ingredientsResponse = response.getIngredients();
-//
-//		for (Ingredient curr : ingredientsResponse) {
-//			curr.updateIngredientMeasurementType();
-//		}
-//		
-//		return ingredientsResponse;
-		return mockLoadAllRecipeIngredients(recipeName);
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.GET_RECIPE_INGREDIENTS);
+		content.setUser(LoginManager.getUsername());
+		content.setRecipe(recipeName);
+
+		Gson gson = new Gson();
+
+		IngredientResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
+				IngredientResponse.class);
+
+		List<Ingredient> ingredientsResponse = response.getIngredients();
+
+		for (Ingredient curr : ingredientsResponse) {
+			curr.updateIngredientMeasurementType();
+		}
+
+		return ingredientsResponse;
+//		return mockLoadAllRecipeIngredients(recipeName);
 	}
 
 	/**
@@ -341,8 +356,25 @@ public class ConnectionManager {
 	 * @param recipename the name of the recipe
 	 * @return true, if successful
 	 */
-	public static boolean doesRecpeIngredientExist(Ingredient ingredient, String recipename) {
-		return mockDoesRecipeIngredientExist(ingredient, recipename);
+	public static boolean doesRecipeIngredientExist(Ingredient ingredient, String recipename) {
+		IngredientRequest content = new IngredientRequest();
+		content.setType(Utilities.RequestTypes.CHECK_RECIPE_INGREDIENT);
+		content.setUser(LoginManager.getUsername());
+		content.setIngredient(ingredient);
+		content.setRecipe(recipename);
+
+		Gson gson = new Gson();
+		String json = createJson(content, gson);
+
+		Response response = null;
+		if (isTest) {
+			response = mockDoesIngredientExist(ingredient);
+		} else {
+			response = gson.fromJson(sendAndRecieve(json), Response.class);
+		}
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+//		return mockDoesRecipeIngredientExist(ingredient, recipename);
 	}
 
 	/**
@@ -351,24 +383,38 @@ public class ConnectionManager {
 	 * @return the list
 	 */
 	public static List<Recipe> loadAllUserRecipes() {
-//		RecipeRequest content = new RecipeRequest();
-//		content.setType(Utilities.RequestTypes.GET_RECIPES);
-//		content.setUser(LoginManager.getUsername());
-//
-//		Gson gson = new Gson();
-//
-//		RecipeResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)), RecipeResponse.class);
-//		
-//		
-//		List<Recipe> recipeResponse = response.getRecipes();
-//		
-//		for(Recipe recipe: recipeResponse) {
-//			recipe.setIngredientManager(new IngredientManager(recipe.getRecipeName()));
-//		}
-//
-//
-//		return recipeResponse;
-		return mockLoadAllUserRecipes();
+		RecipeRequest content = new RecipeRequest();
+		content.setType(Utilities.RequestTypes.GET_RECIPES);
+		content.setUser(LoginManager.getUsername());
+
+		Gson gson = new Gson();
+
+		RecipeResponse response = gson.fromJson(sendAndRecieve(createJson(content, gson)), RecipeResponse.class);
+
+		List<RecipeJson> recipeResponse = response.getRecipes();
+
+		return convertRecipes(recipeResponse);
+
+//		return mockLoadAllUserRecipes();
+	}
+
+	private static List<Recipe> convertRecipes(List<RecipeJson> serverRecipes) {
+		List<Recipe> recipes = new ArrayList<Recipe>();
+		for (RecipeJson curr : serverRecipes) {
+			String recipeName = curr.getRecipeName();
+			String recipeDescription = curr.getRecipeDescription();
+			String recipeTotalTime = curr.getRecipeTotalTime();
+			String recipeSteps = curr.getRecipeSteps();
+			String hours = recipeTotalTime.split(":")[0];
+			String minutes = recipeTotalTime.split(":")[1];
+
+			Recipe newRecipe = new Recipe(recipeName, recipeDescription, hours, minutes);
+
+			newRecipe.setRecipeSteps(recipeSteps);
+			recipes.add(newRecipe);
+		}
+		return recipes;
+
 	}
 	
 	/**

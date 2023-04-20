@@ -64,7 +64,7 @@ public class Utilities {
 		public static final String SELECT_USERS_RECIPES = "SELECT * from Recipes WHERE username=\"%s\"";
 		public static final String INSERT_RECIPE_FOR_USER = "INSERT INTO Recipes(recipename, username, recipeDescription, recipeTotalTime, recipeSteps) VALUES (\"%1$s\",\"%2$s\",\"%3$s\",\"%4$s\",\"%5$s\")";
 		public static final String DELETE_RECIPE_FOR_USER = "DELETE FROM Recipes WHERE recipename=\"%1$s\" AND username=\"%2$s\"";
-		public static final String INSERT_STEP_FOR_RECIPE = "UPDATE recipes SET recipesteps = \"%1$s\" where recipename = \"%2$s\" and username = \"%3$s\";";
+		public static final String INSERT_STEP_FOR_RECIPE = "UPDATE recipes set recipesteps = \"%1$s\" where recipename = \"%2$s\" and username = \"%3$s\";";
 		public static final String DELETE_TEST_RECIPES = "DELETE FROM Recipes WHERE username=\"t\"";
 	}
 
@@ -104,6 +104,9 @@ public class Utilities {
 		public static final String GET_RECIPE_INGREDIENTS = "getrecipeingredients";
 		public static final String ADD_RECIPE_INGREDIENT = "addrecipeingredient";
 		public static final String REMOVE_RECIPE_INGREDIENT = "removerecipeingredient";
+		public static final String REMOVE_USER_INGREDIENT = "removeuseringredient";
+		public static final String CHECK_RECIPE_INGREDIENT = "checkrecipeingredient";
+		public static final String ALTER_RECIPE_STEP = "alterrecipestep";
 
 	}
 

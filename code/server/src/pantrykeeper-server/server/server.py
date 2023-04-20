@@ -41,6 +41,10 @@ def run_server():
             print("Checking for ingredient")
             ingredient = request_handler.CheckIngredientRequest(json_message)
             socket.send_string(ingredient.format_response())
+        if message["type"] == "checkrecipeingredient":
+            print("Checking for ingredient")
+            ingredient = request_handler.CheckRecipeIngredientRequest(json_message)
+            socket.send_string(ingredient.format_response())
         if message["type"] == "addrecipe":
             print("Adding recipe")
             recipe = request_handler.AddRecipeRequest(json_message)
@@ -61,16 +65,20 @@ def run_server():
             response = recipe.format_response()
             socket.send_string(response)
         if message["type"] == "removerecipeingredient":
-            print("Removing recipe ingredients")
+            print("Removing recipe ingredient")
             recipe = request_handler.RemoveRecipeIngredientRequest(json_message)
             response = recipe.format_response()
             socket.send_string(response)
-        if message["type"] == "removeingredient":
-            print("Removing recipe ingredients")
+        if message["type"] == "removeuseringredient":
+            print("Removing user ingredient")
             recipe = request_handler.RemoveIngredientRequest(json_message)
             response = recipe.format_response()
             socket.send_string(response)
-
+        if message["type"] == "alterrecipestep":
+            print("Removing user ingredient")
+            recipe = request_handler.AlterRecipeStepRequest(json_message)
+            response = recipe.format_response()
+            socket.send_string(response)
 
 if __name__ == "__main__":
     run_server()
