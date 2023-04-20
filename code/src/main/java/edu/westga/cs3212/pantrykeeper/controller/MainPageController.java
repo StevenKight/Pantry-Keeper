@@ -40,6 +40,7 @@ import javafx.stage.Stage;
 public class MainPageController extends BaseController implements EventHandler<ActionEvent> {
 
 	private IngredientManager usersPantry;
+	private IngredientManager usersShopping;
 	private RecipeManager usersRecipeBook;
 
 	@FXML
@@ -115,19 +116,27 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 		this.loadPantry();
 		this.displayPantryIngredients();
+		this.displayShoppingItems();
 
 		this.loadRecipes();
 		this.displayRecipes(this.createRecipeControls());
 	}
 
 	private void loadPantry() {
-		this.usersPantry = new IngredientManager();
+		this.usersPantry = new IngredientManager(LoginManager.getUsername());
+		this.usersShopping = new IngredientManager(LoginManager.getUsername() + "_Shopping");
 	}
 
 	private void displayPantryIngredients() {
 		ArrayList<Ingredient> userIngredients = this.usersPantry.getIngredients();
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
+	}
+	
+	private void displayShoppingItems() {
+		ArrayList<Ingredient> userShopping = this.usersShopping.getIngredients();
+		ObservableList<Ingredient> items = FXCollections.observableArrayList(userShopping);
+		this.shoppingListView.setItems(items);
 	}
 
 	private void loadRecipes() {
@@ -205,7 +214,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	@FXML
 	void addIngredientClicked(ActionEvent event) throws IOException {
-		this.displayIngredientDialog(null);
+		this.displayIngredientDialog(this.usersPantry, null);
 
 		this.loadDisplay();
 	}
@@ -227,12 +236,12 @@ public class MainPageController extends BaseController implements EventHandler<A
 		Ingredient selected = this.ingredientsListView.getSelectionModel().getSelectedItem();
 		this.usersPantry.removeIngredient(selected);
 
-		this.displayIngredientDialog(selected);
+		this.displayIngredientDialog(this.usersPantry, selected);
 
 		this.loadDisplay();
 	}
 
-	private void displayIngredientDialog(Ingredient current) throws IOException {
+	private void displayIngredientDialog(IngredientManager list, Ingredient current) throws IOException {
 		Stage mainStage = (Stage) this.welcomeUserLabel.getScene().getWindow();
 
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.ADD_GUI_FXML));
@@ -257,18 +266,27 @@ public class MainPageController extends BaseController implements EventHandler<A
 		Ingredient newIngredient = controller.getNewIngredient();
 
 		if (newIngredient != null) {
-			this.usersPantry.addIngredient(newIngredient);
+			list.addIngredient(newIngredient);
 		}
 	}
 
 	@FXML
 	void addShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+		this.displayIngredientDialog(this.usersShopping, null);
+
+		this.loadDisplay();
 	}
 
 	@FXML
-	void removeShoppingItemClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+	void removeShoppingItemClicked(ActionEvent event) throws IOException, SQLException {
+		Ingredient selected = this.shoppingListView.getSelectionModel().getSelectedItem();
+
+		if (selected == null) {
+			throw new NullPointerException("No shopping item selected");
+		}
+
+		this.usersShopping.removeIngredient(selected);
+		this.loadDisplay();
 	}
 
 	@FXML
@@ -309,6 +327,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 				sortedRecipes.add(new RecipeControl(currRecipe));
 			}
 		}
+		
 		this.recipeDisplayBox.getChildren().clear();
 		this.displayRecipes(sortedRecipes);
 	}

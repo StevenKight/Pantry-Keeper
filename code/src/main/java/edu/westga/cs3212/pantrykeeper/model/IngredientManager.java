@@ -16,14 +16,17 @@ public class IngredientManager {
 
 	private ArrayList<Ingredient> ingredients;
 
+	private String username;
 	private String recipe;
 
 	/**
 	 * Loads all ingredients in the given recipe for given user into class.
 	 * 
-	 * @param recipe The name of the recipe to retrieve ingredients for.
+	 * @param username the username
+	 * @param recipe   The name of the recipe to retrieve ingredients for.
 	 */
-	public IngredientManager(String recipe) {
+	public IngredientManager(String username, String recipe) {
+		this.username = username;
 		this.recipe = recipe;
 		this.ingredients = new ArrayList<Ingredient>();
 
@@ -32,9 +35,11 @@ public class IngredientManager {
 
 	/**
 	 * Loads all ingredients in pantry for given user into class.
+	 * 
+	 * @param username the username
 	 */
-	public IngredientManager() {
-		this(null);
+	public IngredientManager(String username) {
+		this(username, null);
 	}
 
 	/**
@@ -51,7 +56,7 @@ public class IngredientManager {
 
 		List<Ingredient> ingredientsResponse = new ArrayList<Ingredient>();
 		if (this.recipe == null) {
-			ingredientsResponse = ConnectionManager.loadAllUserIngredients();
+			ingredientsResponse = ConnectionManager.loadAllUserIngredients(this.username);
 		} else {
 			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.recipe);
 		}
@@ -81,7 +86,7 @@ public class IngredientManager {
 
 		boolean added = false;
 		if (this.recipe == null) {
-			added = ConnectionManager.addUserIngredient(newIngredient);
+			added = ConnectionManager.addUserIngredient(this.username, newIngredient);
 		} else {
 			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
 		}
@@ -98,7 +103,7 @@ public class IngredientManager {
 	 */
 	public boolean doesIngredientExist(Ingredient ingredient) {
 		if (this.recipe == null) {
-			return ConnectionManager.doesIngredientExist(ingredient);
+			return ConnectionManager.doesIngredientExist(this.username, ingredient);
 		} else {
 			return ConnectionManager.doesRecipeIngredientExist(ingredient, this.recipe);
 		}

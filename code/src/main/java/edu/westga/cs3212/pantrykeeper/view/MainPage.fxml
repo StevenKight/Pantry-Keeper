@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3212.pantrykeeper.controller.MainPageController">
+<AnchorPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3212.pantrykeeper.controller.MainPageController">
 	<children>
 		<Pane prefHeight="658.0" prefWidth="910.0">
 			<children>
@@ -36,7 +36,7 @@
                               </Label>
                               <Button layoutX="773.0" layoutY="14.0" mnemonicParsing="false" onAction="#addRecipeClicked" text="Add" />
                               <Button fx:id="removeRecipe" layoutX="825.0" layoutY="14.0" mnemonicParsing="false" onAction="#removeRecipeClicked" text="Remove" />
-                              <MenuButton layoutX="681.0" layoutY="14.0" mnemonicParsing="false" text="Sort by">
+                              <MenuButton layoutX="681.0" layoutY="14.0" mnemonicParsing="false" text="Filter by">
                                 <items>
                                   <MenuItem fx:id="allRecipesMenuItem" mnemonicParsing="false" onAction="#sortByAllRecipesngredients" text="All recipes" />
                                     <MenuItem fx:id="allIngredientsMenuItem1" mnemonicParsing="false" onAction="#sortByHasAllIngredients" text="All ingredients" />

@@ -38,14 +38,14 @@ class TestAddIngredient {
 
 	@Test
 	void testNullIngredient() {
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		assertThrows(NullPointerException.class, () -> test.addIngredient(null));
 	}
 
 	@Test
 	void testDuplicateIngredient() {
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		Ingredient testIngredient = new Ingredient("Test", 3, Measurement.QUANTITY);
 
@@ -55,42 +55,42 @@ class TestAddIngredient {
 
 	@Test
 	void testAddOneUserIngredient() {
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		this.testIngredients(test, 1);
 	}
 
 	@Test
 	void testAddTwoUserIngredients() {
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		this.testIngredients(test, 2);
 	}
 
 	@Test
 	void testAddFourUserIngredients() {
-		IngredientManager test = new IngredientManager();
+		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
 		this.testIngredients(test, 4);
 	}
 
 	@Test
 	void testAddOneRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 1);
 	}
 
 	@Test
 	void testAddTwoRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 2);
 	}
 
 	@Test
 	void testAddFoutRecipeIngredient() {
-		IngredientManager test = new IngredientManager("testRecipe");
+		IngredientManager test = new IngredientManager(LoginManager.getUsername(), "testRecipe");
 
 		this.testIngredients(test, 4);
 	}
