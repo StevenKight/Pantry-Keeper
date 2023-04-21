@@ -192,7 +192,7 @@ class CheckRecipeIngredientRequest:
 
     def _process_request(self):
         if database_handler.DatabaseHandler.does_recipe_ingredient_exist(self.databaseConnection, self.recipe_name,
-                                                                         self.ingredient_name):
+                                                                         self.ingredient_name, self.username):
             return RESPONSE_CODES["exists"]
 
         return RESPONSE_CODES["unauthorized"]
