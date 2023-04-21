@@ -2,7 +2,9 @@ package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
@@ -210,6 +212,40 @@ public class RecipeViewController extends BaseController {
 
 		this.loadDisplay();
 		this.updateMainPage();
+	}
+
+	@FXML
+	void addIngredientsToShoppingClicked(ActionEvent event) {
+		for (Ingredient ingredient : this.recipeData.getIngredients().getIngredients()) {
+			if (ConnectionManager.doesIngredientExist(Utilities.AppConstants.SHOPPING_USERNAME, ingredient)) {
+				this.updateShoppingIngredeint(ingredient);
+			} else {
+				ConnectionManager.addUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, ingredient);
+			}
+		}
+	}
+
+	private void updateShoppingIngredeint(Ingredient ingredient) {
+		List<Ingredient> userIngredients = ConnectionManager
+				.loadAllUserIngredients(Utilities.AppConstants.SHOPPING_USERNAME);
+		Ingredient originalIngredient = null;
+
+		for (Ingredient currIngredient : userIngredients) {
+			if (currIngredient.getName().equalsIgnoreCase(ingredient.getName())) {
+				originalIngredient = currIngredient;
+			}
+		}
+
+		Ingredient newIngredient = ingredient;
+		newIngredient.setQuantity(ingredient.getQuantity() + originalIngredient.getQuantity());
+
+		ConnectionManager.removeUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, originalIngredient);
+		ConnectionManager.addUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, newIngredient);
+	}
+
+	@FXML
+	void shareRecipeClicked(ActionEvent event) {
+		System.out.println("Not implemented yet.");
 	}
 
 	private void updateMainPage() {

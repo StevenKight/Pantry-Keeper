@@ -127,7 +127,7 @@ public class IngredientManager {
 
 		boolean remove = false;
 		if (this.recipe == null) {
-			remove = ConnectionManager.removeUserIngredient(removeIngredient);
+			remove = ConnectionManager.removeUserIngredient(LoginManager.getUsername(), removeIngredient);
 		} else {
 			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);
 		}

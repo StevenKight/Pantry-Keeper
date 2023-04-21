@@ -71,6 +71,9 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private Tab ingredientsTab;
 
 	@FXML
+	private Tab shoppingListTab;
+
+	@FXML
 	private ListView<Ingredient> ingredientsListView;
 
 	@FXML
@@ -124,7 +127,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	private void loadPantry() {
 		this.usersPantry = new IngredientManager(LoginManager.getUsername());
-		this.usersShopping = new IngredientManager(LoginManager.getUsername() + "_Shopping");
+		this.usersShopping = new IngredientManager(Utilities.AppConstants.SHOPPING_USERNAME);
 	}
 
 	private void displayPantryIngredients() {
@@ -132,7 +135,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userIngredients);
 		this.ingredientsListView.setItems(items);
 	}
-	
+
 	private void displayShoppingItems() {
 		ArrayList<Ingredient> userShopping = this.usersShopping.getIngredients();
 		ObservableList<Ingredient> items = FXCollections.observableArrayList(userShopping);
@@ -327,9 +330,14 @@ public class MainPageController extends BaseController implements EventHandler<A
 				sortedRecipes.add(new RecipeControl(currRecipe));
 			}
 		}
-		
+
 		this.recipeDisplayBox.getChildren().clear();
 		this.displayRecipes(sortedRecipes);
+	}
+	
+	@FXML
+	void shoppingListTabClicked(ActionEvent event) {
+		this.loadDisplay();
 	}
 
 	/**
