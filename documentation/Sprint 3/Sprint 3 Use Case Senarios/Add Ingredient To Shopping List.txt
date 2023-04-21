@@ -1,0 +1,21 @@
+Add Ingredient to Shopping List
+
+Context: User is logged in.
+
+Primary Flow
+	
+	1. User selects to view the shopping tab.
+	2. User selects to add a new ingredient.
+	3. User enters ingredient information (name, quantity, quantity type).
+	4. User submits ingredient information.
+	5. The system adds the ingredient to shopping list.
+	6. System displays user’s shopping list including the new ingredient.
+
+Alternative Flow(s)
+	
+	Incomplete ingredient information.
+
+		A3. User fails to enter all ingredient information.
+		A4. User submits incomplete ingredient information.
+		A5. System notifies user what information is missing and prompts to try again.
+		A6. Return to step 2.

@@ -1,0 +1,20 @@
+Add Ingredient
+
+Context: User is logged in.
+
+Primary Flow
+
+	1. User selects to add a new ingredient.
+	2. User enters ingredient information (name, quantity, quantity type).
+	3. User submits ingredient information.
+	4. System adds ingredient to pantry.
+	5. System displays user’s pantry including new ingredient.
+
+Alternative Flow(s)
+
+	Incomplete ingredient information
+
+		A2. User fails to enter all ingredient information.
+		A3. User submits incomplete ingredient information.
+		A4. System notifies user what information is missing and prompts to try again.
+		A5. Return to step 2.

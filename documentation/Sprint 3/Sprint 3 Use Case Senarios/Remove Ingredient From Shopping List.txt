@@ -1,0 +1,11 @@
+Remove Ingredient from Shopping List
+
+Context: User is logged in.
+
+Primary Flow
+	
+	1. User selects to view the shopping tab.
+	2. User selects an existing ingredient.
+	3. User selects to remove ingredient.
+	4. The system removes the ingredient from shopping list.
+	5. System displays user’s shopping list excluding the ingredient that was removed.

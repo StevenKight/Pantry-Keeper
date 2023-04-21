@@ -1,0 +1,20 @@
+Remove Ingredient
+
+Context: User is logged in.
+
+Primary Flow
+
+	1. User selects an existing ingredient.
+	2. User selects to remove ingredient.
+	3. System removes ingredient from pantry.
+	4. System displays user’s pantry excluding the ingredient that was removed.
+
+Alternative Flow(s)
+
+	Ingredient not selected
+
+		A1. User fails to select a ingredient.
+		A2. User selects to remove ingredient.
+		A3. System notifies User that no ingredient was selected and prompts to try again.
+		A4. Return to step 1.
+

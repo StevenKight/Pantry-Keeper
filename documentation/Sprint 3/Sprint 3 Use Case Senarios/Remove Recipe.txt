@@ -1,0 +1,24 @@
+Remove Recipe
+
+Context: User is logged in.
+
+Primary Flow
+
+	1. User selects to remove recipe.
+	2. User inputs a name for the recipe.
+	3. User clicks ok.
+	4. Go to main page without recipe.
+
+Alternative Flow(s)
+
+	User cancels.
+
+		A3. User clicks cancel.
+		A4. Closes to show main page again. 
+
+	Recipe doesn’t exist in recipe book.
+
+		A2. User inputs a recipe they don’t have.
+		A3. User clicks ok.
+		A4. System shows error alerting user to this.
+		A5. Return to 1.

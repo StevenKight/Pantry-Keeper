@@ -1,0 +1,28 @@
+Add Recipe
+
+Context: User is logged in.
+
+Primary Flow
+
+	1. User selects to add recipe.
+	2. User inputs a name for the recipe.
+	3. User clicks ok.
+	4. User inputs the description and time of the recipe.
+	5. Closes recipe view to show main page with new recipe.
+
+Alternative Flow(s)
+
+	User cancels.
+		A3. User clicks cancel.
+		A4. Closes to show main page again. 
+
+	Recipe already exists in recipe book.
+		A2. User inputs a recipe they already have.
+		A3. User clicks ok.
+		A4. System shows error alerting user to this.
+		A5. Return to 1.
+
+	Invalid time entered.
+		A4. User inputs an invalid time.
+		A5. System shows error alerting user to this.
+		A6. Return to 3.
