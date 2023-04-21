@@ -324,8 +324,7 @@ public class ConnectionManager {
 		if (isTest) {
 			response = mockLoadAllRecipeIngredients(recipeName);
 		} else {
-			response = gson.fromJson(sendAndRecieve(createJson(content, gson)),
-					IngredientResponse.class);
+			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), IngredientResponse.class);
 		}
 
 		List<Ingredient> ingredientsResponse = response.getIngredients();
@@ -405,17 +404,17 @@ public class ConnectionManager {
 		RecipeResponse response;
 		if (isTest) {
 			response = mockLoadAllUserRecipes();
-		} else{ 
+		} else {
 			response = gson.fromJson(sendAndRecieve(createJson(content, gson)), RecipeResponse.class);
 		}
-		
+
 		for (Recipe currentRecipe : response.getRecipes()) {
 			currentRecipe.loadIngredients();
 		}
 
 		return response.getRecipes();
 	}
-	
+
 	/**
 	 * Add a recipe for a user
 	 * 
@@ -425,7 +424,7 @@ public class ConnectionManager {
 	public static boolean addRecipeForUser(Recipe newRecipe) {
 		return mockAddRecipeForUser(newRecipe);
 	}
-	
+
 	/**
 	 * Add a recipe for a user
 	 * 
@@ -629,7 +628,7 @@ public class ConnectionManager {
 
 		IngredientResponse response = new IngredientResponse();
 		response.setIngredients(getIngredients(query));
-		
+
 		return response;
 	}
 
@@ -718,7 +717,7 @@ public class ConnectionManager {
 
 		ArrayList<Object[]> response;
 		response = ConnectionManager.retreiveDataSQL(String.format(query, LoginManager.getUsername()));
-		
+
 		RecipeResponse recipes = new RecipeResponse();
 		recipes.setRecipes(formatRecipes(response));
 
@@ -757,13 +756,12 @@ public class ConnectionManager {
 	 */
 	private static boolean mockAddRecipeForUser(Recipe recipe) {
 		String query = Utilities.SQLConstants.INSERT_RECIPE_FOR_USER;
-		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername(),
-				recipe.getRecipeDescription(), recipe.getRecipeTotalTime(),
-				recipe.getRecipeSteps());
-		
+		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername(), recipe.getRecipeDescription(),
+				recipe.getRecipeTotalTime(), recipe.getRecipeSteps());
+
 		return ConnectionManager.runAlterCommand(query);
 	}
-	
+
 	/**
 	 * Adds a recipe for a user.
 	 * 
@@ -773,7 +771,7 @@ public class ConnectionManager {
 	private static boolean mockRemoveRecipeForUser(Recipe recipe) {
 		String query = Utilities.SQLConstants.DELETE_RECIPE_FOR_USER;
 		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername());
-		
+
 		return ConnectionManager.runAlterCommand(query);
 	}
 
@@ -861,11 +859,13 @@ public class ConnectionManager {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * Run alter command.
 	 *
 	 * @param query the query
+	 * @param codeOne the code if true
+	 * @param codeTwo the code if false
 	 * @return true, if successful
 	 */
 	private static Response responseFromQuery(String query, int codeOne, int codeTwo) {

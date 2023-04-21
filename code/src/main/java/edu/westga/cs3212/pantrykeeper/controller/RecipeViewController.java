@@ -78,6 +78,15 @@ public class RecipeViewController extends BaseController {
 	}
 
 	/**
+	 * Getter for the recipe data.
+	 * 
+	 * @return the recipe data
+	 */
+	public Recipe getRecipeData() {
+		return this.recipeData;
+	}
+
+	/**
 	 * Initializes the controller
 	 * 
 	 * @throws SQLException
@@ -89,10 +98,10 @@ public class RecipeViewController extends BaseController {
 
 	private void loadDisplay() {
 		this.recipeNameLabel.setText(this.recipeData.getRecipeName());
-		
+
 		this.timeTextArea.setText(this.recipeData.getRecipeTotalTime());
 		this.timeTextArea.setStyle("-fx-text-alignment: center;");
-		
+
 		this.descriptionTextArea.setText(this.recipeData.getRecipeDescription());
 
 		this.stepsListView.getItems().clear();
@@ -110,6 +119,28 @@ public class RecipeViewController extends BaseController {
 				.bind(Bindings.isNull(this.stepsListView.getSelectionModel().selectedItemProperty()));
 		this.editIngredientButton.disableProperty()
 				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
+
+		this.descriptionTextArea.textProperty().addListener((obs, old, niu) -> {
+			this.recipeData.setRecipeDescription(this.descriptionTextArea.getText());
+		});
+
+		this.timeTextArea.textProperty().addListener((obs, old, niu) -> {
+			String value = this.timeTextArea.getText();
+			if (value.matches("(\\d?\\d?\\d?\\d)([:])(\\d?\\d?\\d?\\d)")) {
+				String[] split = value.split(":");
+				this.recipeData.setRecipeTotalTime(split[0], split[1]);
+			} else {
+				this.alertError(this.timeTextArea);
+			}
+		});
+	}
+
+	/**
+	 * Enables editing of the time and description text areas.
+	 */
+	public void enableEditing() {
+		this.timeTextArea.setEditable(true);
+		this.descriptionTextArea.setEditable(true);
 	}
 
 	@FXML
@@ -186,17 +217,17 @@ public class RecipeViewController extends BaseController {
 		inputDialog.setContentText("Step: ");
 		inputDialog.setHeaderText("Please enter the step.");
 		inputDialog.showAndWait();
-		
+
 		String result = inputDialog.getResult();
 		if (inputDialog.getResult() != null) {
 			return "- " + result;
 		}
-		
+
 		return "";
 	}
 
 	@FXML
-	void removeStepClicked(ActionEvent event) throws IOException, SQLException {
+	void removeStepClicked(ActionEvent event) throws IOException {
 		String step = this.stepsListView.getSelectionModel().getSelectedItem();
 
 		if (step == null) {

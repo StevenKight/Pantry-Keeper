@@ -14,7 +14,7 @@ import com.google.gson.annotations.SerializedName;
  * @version Spring 2023
  */
 public class Recipe {
-	
+
 	private static final String DELIMETER = "::`::";
 
 	@SerializedName("username")
@@ -62,12 +62,12 @@ public class Recipe {
 
 		this.loadIngredients();
 	}
-	
+
 	/**
 	 * Loads the ingredients for a recipe.
 	 */
 	public void loadIngredients() {
-		this.ingredients = new IngredientManager(recipeName);
+		this.ingredients = new IngredientManager(this.recipeName);
 	}
 
 	/**
@@ -157,7 +157,7 @@ public class Recipe {
 	public List<String> getRecipeStepsList() {
 		return Arrays.asList(this.recipeSteps.split(DELIMETER));
 	}
-	
+
 	/**
 	 * Gets the steps for the recipe as a list.
 	 * 
@@ -203,7 +203,7 @@ public class Recipe {
 		}
 
 		this.recipeSteps += DELIMETER + step;
-		
+
 		return this.updateSteps();
 	}
 
@@ -223,9 +223,9 @@ public class Recipe {
 
 		ArrayList<String> steps = new ArrayList<String>(this.getRecipeStepsList());
 		steps.remove(step);
-		
+
 		this.recipeSteps = String.join(DELIMETER, steps);
-		
+
 		return this.updateSteps();
 	}
 

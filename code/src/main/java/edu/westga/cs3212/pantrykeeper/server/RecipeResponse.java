@@ -52,7 +52,7 @@ public class RecipeResponse {
 	 * 
 	 * @param recipes the recipes to set
 	 */
-	public void setRecipes(List<Recipe> recipes){
+	public void setRecipes(List<Recipe> recipes) {
 		this.recipes = recipes;
 	}
 
