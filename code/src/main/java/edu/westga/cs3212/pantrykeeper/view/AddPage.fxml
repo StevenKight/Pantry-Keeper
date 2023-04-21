@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefHeight="290.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1">
+<DialogPane prefHeight="290.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
    <content>
       <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="307.0" prefWidth="420.0">
          <children>
-            <TextField fx:id="ingredientName" layoutX="217.0" layoutY="63.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Name" />
+            <TextField fx:id="ingredientName" layoutX="217.0" layoutY="63.0" prefHeight="26.0" prefWidth="110.0" />
             <Label layoutX="103.0" layoutY="168.0" text="Measurement:">
                <font>
                   <Font size="14.0" />
@@ -23,7 +23,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="quantity" layoutX="217.0" layoutY="113.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Name" />
+            <TextField fx:id="quantity" layoutX="217.0" layoutY="113.0" prefHeight="26.0" prefWidth="110.0" />
             <Label layoutX="115.0" layoutY="67.0" text="Ingredient:">
                <font>
                   <Font size="14.0" />
