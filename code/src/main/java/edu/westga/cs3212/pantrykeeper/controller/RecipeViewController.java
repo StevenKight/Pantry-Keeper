@@ -66,6 +66,12 @@ public class RecipeViewController extends BaseController {
 	@FXML
 	private AnchorPane stageBackground;
 
+	@FXML
+	private Button shareRecipeButton;
+
+	@FXML
+	private Button addToShoppingButton;
+
 	private Recipe recipeData;
 
 	/**
@@ -183,12 +189,12 @@ public class RecipeViewController extends BaseController {
 		inputDialog.setContentText("Step: ");
 		inputDialog.setHeaderText("Please enter the step.");
 		inputDialog.showAndWait();
-		
+
 		String result = inputDialog.getResult();
 		if (inputDialog.getResult() != null) {
 			return "- " + result;
 		}
-		
+
 		return "";
 	}
 

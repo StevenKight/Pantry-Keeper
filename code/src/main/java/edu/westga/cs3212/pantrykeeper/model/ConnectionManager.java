@@ -181,7 +181,6 @@ public class ConnectionManager {
 	/**
 	 * Adds the recipe ingredient.
 	 *
-	 * @param username      the username
 	 * @param newIngredient the new ingredient
 	 * @param recipeName    the recipe name
 	 * @return true, if successful
@@ -205,7 +204,6 @@ public class ConnectionManager {
 	/**
 	 * Adds the recipe step
 	 * 
-	 * @param username   the username
 	 * @param step       the new step
 	 * @param recipeName the recipe ame
 	 * @return true, if successful
@@ -222,14 +220,13 @@ public class ConnectionManager {
 		Response response = gson.fromJson(sendAndRecieve(createJson(content, gson)), Response.class);
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
-		
+
 //		return mockUpdateRecipeStep(step, recipeName);
 	}
 
 	/**
 	 * Removes the user ingredient.
 	 *
-	 * @param username         the username
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
@@ -251,7 +248,6 @@ public class ConnectionManager {
 	/**
 	 * Removes the recipe ingredient.
 	 *
-	 * @param username         the username
 	 * @param removeIngredient the remove ingredient
 	 * @param recipeName       the recipe name
 	 * @return true, if successful
@@ -306,7 +302,6 @@ public class ConnectionManager {
 	/**
 	 * Load all recipe ingredients.
 	 *
-	 * @param username   the username
 	 * @param recipeName the recipe name
 	 * @return the list
 	 */
@@ -361,7 +356,6 @@ public class ConnectionManager {
 	/**
 	 * Does ingredient exist.
 	 *
-	 * @param username   the username
 	 * @param ingredient the ingredient
 	 * @param recipename the name of the recipe
 	 * @return true, if successful
@@ -390,8 +384,6 @@ public class ConnectionManager {
 	/**
 	 * Load all user recipes.
 	 *
-	 * @param username the username
-	 * 
 	 * @return the list
 	 */
 	public static List<Recipe> loadAllUserRecipes() {
@@ -534,6 +526,7 @@ public class ConnectionManager {
 	/**
 	 * Mock add user ingredient.
 	 *
+	 * @param username      the username
 	 * @param newIngredient the new ingredient
 	 * @return true, if successful
 	 */
@@ -571,6 +564,7 @@ public class ConnectionManager {
 	/**
 	 * Mock add recipe Step
 	 * 
+	 * @param username   the username
 	 * @param step       the new Step
 	 * @param recipeName the reciep name
 	 * @return true if successful
@@ -585,6 +579,7 @@ public class ConnectionManager {
 	/**
 	 * Mock remove user ingredient.
 	 *
+	 * @param username         the username
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
@@ -613,6 +608,8 @@ public class ConnectionManager {
 
 	/**
 	 * Mock load all user ingredients.
+	 *
+	 * @param username the username
 	 *
 	 * @return the list
 	 */
@@ -672,6 +669,7 @@ public class ConnectionManager {
 	/**
 	 * Mock does ingredient exist.
 	 *
+	 * @param username   the username
 	 * @param ingredient the ingredient
 	 * @return true, if successful
 	 */
@@ -694,6 +692,7 @@ public class ConnectionManager {
 	/**
 	 * Mock does ingredient exist.
 	 *
+	 * @param username   the username
 	 * @param ingredient The ingredient.
 	 * @param recipeName The name of the recipe.
 	 * @return true, if successful
@@ -709,6 +708,7 @@ public class ConnectionManager {
 	/**
 	 * Mock load all user recipes.
 	 *
+	 * @param username the username
 	 * @return the list
 	 */
 	private static List<Recipe> mockLoadAllUserRecipes(String username) {
@@ -783,8 +783,8 @@ public class ConnectionManager {
 
 			while (rs.next()) {
 				Object[] row = new Object[columnCount];
-				for (int i = 1; i <= columnCount; i++) {
-					row[i - 1] = getColumn(i, rs);
+				for (int index = 1; index <= columnCount; index++) {
+					row[index - 1] = getColumn(index, rs);
 				}
 
 				rows.add(row);
@@ -860,13 +860,13 @@ public class ConnectionManager {
 		int type = rsmd.getColumnType(columnNumber);
 
 		switch (type) {
-			case Types.INTEGER:
-				result = rs.getInt(columnNumber);
-				break;
+		case Types.INTEGER:
+			result = rs.getInt(columnNumber);
+			break;
 
-			default:
-				result = rs.getString(columnNumber);
-				break;
+		default:
+			result = rs.getString(columnNumber);
+			break;
 		}
 
 		return result;

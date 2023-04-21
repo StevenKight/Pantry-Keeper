@@ -7,9 +7,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="stageBackground" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="stageBackground" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
 	<children>
-		<AnchorPane prefHeight="617.0" prefWidth="380.0">
+		<AnchorPane prefHeight="617.0" prefWidth="376.0">
 			<children>
 				<Label fx:id="recipeNameLabel" layoutX="14.0" layoutY="14.0" prefHeight="37.0" prefWidth="271.0" text="Recipe name">
 					<font>
@@ -21,14 +21,16 @@
 						<Font size="16.0" />
 					</font>
 				</Label>
+            <Button fx:id="shareRecipeButton" layoutX="255.0" layoutY="23.0" mnemonicParsing="false" text="Share recipe" />
+				<Button fx:id="addIngredientButton" layoutX="247.0" layoutY="202.0" mnemonicParsing="false" onAction="#addIngredientToRecipeClicked" text="Add Ingredient" />
+            <Button fx:id="editIngredientButton" layoutX="248.0" layoutY="237.0" mnemonicParsing="false" onAction="#editIngredientClicked" text="Edit Ingredient" />
+				<Button fx:id="removeIngredientButton" layoutX="237.0" layoutY="274.0" mnemonicParsing="false" onAction="#removeIngredientClicked" text="Remove Ingredient" />
+				<Button fx:id="addStepButton" layoutX="263.0" layoutY="311.0" mnemonicParsing="false" onAction="#addStepClicked" text="Add Step" />
+				<Button fx:id="removeStepButton" layoutX="252.0" layoutY="347.0" mnemonicParsing="false" onAction="#removeStepClicked" text="Remove Step" />
+            <Button fx:id="addToShoppingButton" layoutX="95.0" layoutY="578.0" mnemonicParsing="false" text="Add ingredients to shopping list" />
 				<TextArea fx:id="descriptionTextArea" editable="false" layoutX="14.0" layoutY="82.0" prefHeight="103.0" prefWidth="348.0" />
-				<ListView fx:id="stepsListView" layoutX="14.0" layoutY="388.0" prefHeight="215.0" prefWidth="348.0" />
+				<ListView fx:id="stepsListView" layoutX="14.0" layoutY="388.0" prefHeight="181.0" prefWidth="348.0" />
 				<ListView fx:id="ingredientsListView" layoutX="14.0" layoutY="188.0" prefHeight="197.0" prefWidth="200.0" />
-				<Button fx:id="addIngredientButton" layoutX="231.0" layoutY="203.0" mnemonicParsing="false" onAction="#addIngredientToRecipeClicked" text="Add Ingredient" />
-				<Button fx:id="removeIngredientButton" layoutX="218.0" layoutY="269.0" mnemonicParsing="false" onAction="#removeIngredientClicked" text="Remove Ingredient" />
-				<Button fx:id="addStepButton" layoutX="247.0" layoutY="319.0" mnemonicParsing="false" onAction="#addStepClicked" text="Add Step" />
-				<Button fx:id="removeStepButton" layoutX="236.0" layoutY="352.0" mnemonicParsing="false" onAction="#removeStepClicked" text="Remove Step" />
-            <Button fx:id="editIngredientButton" layoutX="232.0" layoutY="236.0" mnemonicParsing="false" onAction="#editIngredientClicked" text="Edit Ingredient" />
 			</children>
 		</AnchorPane>
 	</children>
