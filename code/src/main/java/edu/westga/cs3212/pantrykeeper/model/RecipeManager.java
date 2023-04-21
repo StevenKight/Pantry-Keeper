@@ -48,4 +48,69 @@ public class RecipeManager {
 			current.checkMakable(pantry);
 		}
 	}
+
+	/**
+	 * Add a new recipe to the users list.
+	 * 
+	 * @precondition recipe != null
+	 * 
+	 * @postcondition this.recipes.contains(recipe)
+	 * 
+	 * @param recipe the recipe to add to the users list.
+	 * 
+	 * @return true if the item was added
+	 */
+	public boolean addRecipe(Recipe recipe) {
+		if (recipe == null) {
+			throw new IllegalArgumentException("Recipe cannot be null");
+		}
+
+		if (this.findRecipe(recipe.getRecipeName()) != null) {
+			return false;
+		}
+
+		this.recipes.add(recipe);
+		return ConnectionManager.addRecipeForUser(recipe);
+	}
+
+	/**
+	 * Remove a recipe to the users list.
+	 * 
+	 * @precondition recipe != null
+	 * 
+	 * @postcondition !this.recipes.contains(recipe)
+	 * 
+	 * @param recipe the recipe to remove from the users list.
+	 * 
+	 * @return true if the item was remove
+	 */
+	public boolean removeRecipe(Recipe recipe) {
+		if (recipe == null) {
+			throw new IllegalArgumentException("Recipe cannot be null");
+		}
+
+		Recipe foundRecipe = this.findRecipe(recipe.getRecipeName());
+		if (foundRecipe != null) {
+			this.recipes.remove(foundRecipe);
+			return ConnectionManager.removeRecipeForUser(foundRecipe);
+		}
+
+		return false;
+	}
+
+	/**
+	 * Finds a recipe matching the name of the given recipe. Ignores case
+	 * 
+	 * @param recipeName The recipe to find
+	 * @return the recipe by that name or null if none
+	 */
+	public Recipe findRecipe(String recipeName) {
+		for (Recipe current : this.recipes) {
+			if (current.getRecipeName().equalsIgnoreCase(recipeName)) {
+				return current;
+			}
+		}
+
+		return null;
+	}
 }

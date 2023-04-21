@@ -2,8 +2,6 @@ package edu.westga.cs3212.pantrykeeper.test.recipe;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +20,7 @@ class TestSetRecipeSteps {
 	void testValidRecipeSteps() {
 		Recipe recipe = new Recipe("Name", "desc", "1", "00");
 		recipe.setRecipeSteps("NewStep");
-		assertEquals(1, recipe.getRecipeSteps().size());
+		assertEquals(1, recipe.getRecipeStepsList().size());
 	}
 
 	@Test

@@ -33,7 +33,7 @@ class TestCreateAccount {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "'', 'password'", "'TestUserName', ''", "'', ''", "'Test', 'test" })
+	@CsvSource({ "'', 'password'", "'TestUserName', ''", "'', ''", "'t', 't" })
 	void testInvalidInput(String user, String pass) throws SQLException {
 		assertFalse(LoginManager.createAccount(user, pass));
 	}

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.google.gson.annotations.SerializedName;
+
 /**
  * The Recipe class
  * 
@@ -12,12 +14,18 @@ import java.util.List;
  * @version Spring 2023
  */
 public class Recipe {
-	
+
 	private static final String DELIMETER = "::`::";
 
+	@SerializedName("username")
+	private String username;
+	@SerializedName("recipename")
 	private String recipeName;
+	@SerializedName("recipeDescription")
 	private String recipeDescription;
+	@SerializedName("recipeTotalTime")
 	private String recipeTotalTime;
+	@SerializedName("recipeSteps")
 	private String recipeSteps;
 	private IngredientManager ingredients;
 	private int isMakable;
@@ -52,7 +60,14 @@ public class Recipe {
 
 		this.setRecipeTotalTime(recipeHours, recipeMins);
 
-		this.ingredients = new IngredientManager(recipeName);
+		this.loadIngredients();
+	}
+
+	/**
+	 * Loads the ingredients for a recipe.
+	 */
+	public void loadIngredients() {
+		this.ingredients = new IngredientManager(LoginManager.getUsername(), this.recipeName);
 	}
 
 	/**
@@ -135,12 +150,21 @@ public class Recipe {
 	}
 
 	/**
-	 * Gets the steps fro the recipe.
+	 * Gets the steps for the recipe as a list.
 	 * 
-	 * @return the recipeSteps
+	 * @return the recipeSteps as a list
 	 */
-	public List<String> getRecipeSteps() {
+	public List<String> getRecipeStepsList() {
 		return Arrays.asList(this.recipeSteps.split(DELIMETER));
+	}
+
+	/**
+	 * Gets the steps for the recipe as a list.
+	 * 
+	 * @return the recipeSteps as a list
+	 */
+	public String getRecipeSteps() {
+		return this.recipeSteps;
 	}
 
 	/**
@@ -177,9 +201,12 @@ public class Recipe {
 		if (step.isBlank()) {
 			return true;
 		}
+		if (this.recipeSteps.isBlank()) {
+			this.recipeSteps += step;
+		} else {
+			this.recipeSteps += DELIMETER + step;
+		}
 
-		this.recipeSteps += DELIMETER + step;
-		
 		return this.updateSteps();
 	}
 
@@ -197,11 +224,11 @@ public class Recipe {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_OR_EMPTY_STEP_ERROR);
 		}
 
-		ArrayList<String> steps = new ArrayList<String>(this.getRecipeSteps());
+		ArrayList<String> steps = new ArrayList<String>(this.getRecipeStepsList());
 		steps.remove(step);
-		
+
 		this.recipeSteps = String.join(DELIMETER, steps);
-		
+
 		return this.updateSteps();
 	}
 

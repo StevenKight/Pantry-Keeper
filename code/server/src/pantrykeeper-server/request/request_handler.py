@@ -1,5 +1,4 @@
 import json
-import pprint
 
 from database import database_handler
 
@@ -208,40 +207,6 @@ class CheckRecipeIngredientRequest:
         return json.dumps(response_dictionary)
 
 
-class AddRecipeRequest:
-    def __init__(self, json_file):
-        if json_file is None:
-            raise Exception("Must be provided JSON data")
-        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
-        data = json.loads(json_file)
-        self.username = data["username"]
-        self.recipe = data["recipe"]
-        self.recipe_description = data["description"]
-        self.recipe_time = data["time"]
-        self.recipe_steps = data["steps"]
-
-    def _process_request(self):
-        if database_handler.DatabaseHandler.does_recipe_exist(self.databaseConnection, self.username,
-                                                              self.recipe):
-            return RESPONSE_CODES["unauthorized"]
-
-        elif database_handler.DatabaseHandler().add_recipe(self.databaseConnection,
-                                                           self.username, self.recipe,
-                                                           self.recipe_description, self.recipe_time,
-                                                           self.recipe_steps):
-            return RESPONSE_CODES["success"]
-        return RESPONSE_CODES["info_not_found"]
-
-    def format_response(self):
-        response_dictionary = {
-            "code": f"{self._process_request()}",
-            "content": {
-                "none": "none",
-            },
-        }
-        return json.dumps(response_dictionary)
-
-
 class GetRecipesRequest:
     def __init__(self, json_file):
         if json_file is None:
@@ -262,7 +227,6 @@ class GetRecipesRequest:
             "code": f"{RESPONSE_CODES['success']}",
             "content": string,
         }
-        print(string)
         return json.dumps(response_dictionary)
 
 
@@ -399,6 +363,61 @@ class AlterRecipeStepRequest:
         if database_handler.DatabaseHandler().alter_recipe_steps(self.databaseConnection,
                                                                  self.username,
                                                                  self.recipe, self.recipe_steps):
+            return RESPONSE_CODES["success"]
+        return RESPONSE_CODES["failure"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
+
+
+class AddRecipeRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        self.username = data["username"]
+        self.recipe = data["recipe"]
+        self.description = data["description"]
+        self.time = data["time"]
+        self.steps = data["steps"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler().add_recipe(self.databaseConnection,
+                                                         self.username,
+                                                         self.recipe, self.description, self.time, self.steps):
+            return RESPONSE_CODES["success"]
+        return RESPONSE_CODES["failure"]
+
+    def format_response(self):
+        response_dictionary = {
+            "code": f"{self._process_request()}",
+            "content": {
+                "none": "none",
+            },
+        }
+        return json.dumps(response_dictionary)
+
+
+class RemoveRecipeRequest:
+    def __init__(self, json_file):
+        if json_file is None:
+            raise Exception("Must be provided JSON data")
+        self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
+        data = json.loads(json_file)
+        self.username = data["username"]
+        self.recipe = data["recipe"]
+
+    def _process_request(self):
+        if database_handler.DatabaseHandler().remove_recipe(self.databaseConnection,
+                                                            self.username,
+                                                            self.recipe):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 

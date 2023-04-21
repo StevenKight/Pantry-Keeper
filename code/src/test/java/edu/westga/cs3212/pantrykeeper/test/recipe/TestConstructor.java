@@ -22,7 +22,7 @@ class TestConstructor {
 		assertAll(() -> assertEquals("Name", recipe.getRecipeName()),
 				() -> assertEquals("desc", recipe.getRecipeDescription()),
 				() -> assertEquals("1:10", recipe.getRecipeTotalTime()),
-				() -> assertEquals(0, recipe.getRecipeSteps().size()),
+				() -> assertEquals("", recipe.getRecipeSteps()),
 				() -> assertEquals(0, recipe.getIngredients().getIngredients().size()));
 	}
 

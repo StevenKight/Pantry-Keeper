@@ -26,17 +26,27 @@ class TestAddStep {
 	@Test
 	void testBlankStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
-		assertThrows(IllegalArgumentException.class, () -> {
-			testRecipe.addStep("");
-		});
+		testRecipe.addStep("");
+		
+		String steps = "";
+		for (String currStep : testRecipe.getRecipeStepsList()) {
+			steps += currStep;
+		}
+
+		assertEquals("", steps);
 	}
 
 	@Test
 	void testEmptyStepString() {
 		Recipe testRecipe = new Recipe("Name", "Description", null, null);
-		assertThrows(IllegalArgumentException.class, () -> {
-			testRecipe.addStep(" ");
-		});
+		testRecipe.addStep(" ");
+		
+		String steps = "";
+		for (String currStep : testRecipe.getRecipeStepsList()) {
+			steps += currStep;
+		}
+
+		assertEquals("", steps);
 	}
 
 	@Test
@@ -45,7 +55,7 @@ class TestAddStep {
 		testRecipe.addStep("New step");
 
 		String steps = "";
-		for (String currStep : testRecipe.getRecipeSteps()) {
+		for (String currStep : testRecipe.getRecipeStepsList()) {
 			steps += currStep;
 		}
 
