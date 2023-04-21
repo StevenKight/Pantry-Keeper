@@ -20,7 +20,7 @@ class TestContainsUsername {
 
 	@Test
 	void testContainsUsername() throws SQLException {
-		assertTrue(LoginManager.containsUsername("Test"));
+		assertTrue(LoginManager.containsUsername("t"));
 	}
 
 	@Test

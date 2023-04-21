@@ -49,8 +49,8 @@ class TestAddIngredient {
 
 		Ingredient testIngredient = new Ingredient("Test", 3, Measurement.QUANTITY);
 
-		assertAll(() -> assertTrue(test.addIngredient(testIngredient)),
-				() -> assertFalse(test.addIngredient(testIngredient)));
+		assertTrue(test.addIngredient(testIngredient));
+		assertFalse(test.addIngredient(testIngredient));
 	}
 
 	@Test

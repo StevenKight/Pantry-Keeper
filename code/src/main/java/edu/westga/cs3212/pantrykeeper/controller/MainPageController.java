@@ -25,10 +25,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 /**
  * The controller to handle the main application page
@@ -189,8 +192,6 @@ public class MainPageController extends BaseController implements EventHandler<A
 				.bind(Bindings.isNull(this.ingredientsListView.getSelectionModel().selectedItemProperty()));
 		this.removeShoppingItem.disableProperty()
 				.bind(Bindings.isNull(this.shoppingListView.getSelectionModel().selectedItemProperty()));
-
-		this.removeRecipe.setDisable(true);
 	}
 
 	@FXML
@@ -204,12 +205,71 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	@FXML
 	void addRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+
+		String recipeName = this.recipeNameDialog();
+
+		Recipe newRecipe = new Recipe(recipeName, "", "0", "0");
+
+		if (this.usersRecipeBook.findRecipe(newRecipe.getRecipeName()) == null) {
+			newRecipe = this.displayNewRecipe(newRecipe);
+			this.usersRecipeBook.addRecipe(newRecipe);
+
+			this.loadDisplay();
+		} else {
+			Alert error = new Alert(AlertType.ERROR);
+			error.setContentText("Recipe already exists");
+			error.show();
+		}
+	}
+
+	private Recipe displayNewRecipe(Recipe newRecipe) throws IOException {
+		Stage mainStage = (Stage) this.welcomeUserLabel.getScene().getWindow();
+
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../" + Utilities.AppConstants.VIEW_RECIPE_FXML));
+		RecipeViewController controller = new RecipeViewController(newRecipe);
+		loader.setController(controller);
+		Node root = loader.load();
+		controller.enableEditing();
+
+		Stage dialog = new Stage();
+		dialog.setScene(new Scene((Parent) root));
+		dialog.setTitle("New recipe.");
+		dialog.initModality(Modality.WINDOW_MODAL);
+		dialog.initOwner(mainStage);
+
+		dialog.showAndWait();
+
+		return controller.getRecipeData();
 	}
 
 	@FXML
 	void removeRecipeClicked(ActionEvent event) throws IOException {
-		System.out.println("Not yet Implemented");
+
+		String recipeName = this.recipeNameDialog();
+
+		Recipe removeRecipe = new Recipe(recipeName, "", "0", "0");
+
+		if (!this.usersRecipeBook.removeRecipe(removeRecipe)) {
+			Alert error = new Alert(AlertType.ERROR);
+			error.setContentText("Recipe does not exists");
+			error.show();
+		}
+
+		this.loadDisplay();
+	}
+
+	private String recipeNameDialog() {
+		TextInputDialog inputDialog = new TextInputDialog();
+		inputDialog.setContentText("Recipe Name: ");
+		inputDialog.setHeaderText("Please enter the recipe name.");
+		inputDialog.showAndWait();
+
+		String recipeName = "";
+		String result = inputDialog.getResult();
+		if (inputDialog.getResult() != null) {
+			recipeName = result;
+		}
+		return recipeName;
 	}
 
 	@FXML

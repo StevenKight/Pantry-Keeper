@@ -33,12 +33,8 @@ class TestRemoveIngredient {
 	void testNullIngredient() {
 		IngredientManager test = new IngredientManager(LoginManager.getUsername());
 
-		try {
-			assertFalse(test.removeIngredient(null));
-			assertEquals(0, test.getIngredients().size());
-		} catch (SQLException e) {
-			fail("SQLException thrown.");
-		}
+		assertFalse(test.removeIngredient(null));
+		assertEquals(0, test.getIngredients().size());
 	}
 
 	@Test
