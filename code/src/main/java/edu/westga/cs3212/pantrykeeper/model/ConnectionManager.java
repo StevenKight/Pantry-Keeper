@@ -435,7 +435,7 @@ public class ConnectionManager {
 		
 		RecipeResponse response = gson.fromJson(sendAndRecieve(json), RecipeResponse.class);
 
-		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
 
 //		return mockAddRecipeForUser(newRecipe);
 	}
@@ -447,6 +447,12 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeRecipeForUser(Recipe newRecipe) {
+//		RecipeRequest content = new RecipeRequest();
+//		content.setType(Utilities.RequestTypes.ADD_RECIPE);
+//		content.setUser(LoginManager.getUsername());
+//		content.setRecipe(newRecipe.getRecipeName());
+		
+		
 		return mockRemoveRecipeForUser(newRecipe);
 	}
 
