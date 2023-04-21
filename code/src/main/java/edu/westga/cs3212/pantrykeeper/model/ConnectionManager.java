@@ -431,7 +431,6 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 		String json = createJson(content, gson);
-		System.out.println(json);
 		
 		Response response = gson.fromJson(sendAndRecieve(json), Response.class);
 
@@ -447,13 +446,19 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean removeRecipeForUser(Recipe newRecipe) {
-//		RecipeRequest content = new RecipeRequest();
-//		content.setType(Utilities.RequestTypes.ADD_RECIPE);
-//		content.setUser(LoginManager.getUsername());
-//		content.setRecipe(newRecipe.getRecipeName());
+		RecipeRequest content = new RecipeRequest();
+		content.setType(Utilities.RequestTypes.REMOVE_RECIPE);
+		content.setUser(LoginManager.getUsername());
+		content.setRecipe(newRecipe.getRecipeName());
 		
+		Gson gson = new Gson();
+		String json = createJson(content, gson);
 		
-		return mockRemoveRecipeForUser(newRecipe);
+		RecipeResponse response = gson.fromJson(sendAndRecieve(json), RecipeResponse.class);
+
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
+//		return mockRemoveRecipeForUser(newRecipe);
 	}
 
 	/**

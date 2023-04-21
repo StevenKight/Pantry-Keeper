@@ -230,6 +230,8 @@ class DatabaseHandler:
 
     @staticmethod
     def remove_recipe(conn, username, recipe):
+        print(username)
+        print(recipe)
         try:
             s = """DELETE FROM Recipes WHERE recipename = (?) AND username = (?)"""
             cur = conn.cursor()
