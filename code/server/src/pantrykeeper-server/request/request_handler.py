@@ -1,5 +1,4 @@
 import json
-import pprint
 
 from database import database_handler
 
@@ -228,7 +227,6 @@ class GetRecipesRequest:
             "code": f"{RESPONSE_CODES['success']}",
             "content": string,
         }
-        print(string)
         return json.dumps(response_dictionary)
 
 
