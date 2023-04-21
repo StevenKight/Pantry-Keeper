@@ -201,8 +201,11 @@ public class Recipe {
 		if (step.isBlank()) {
 			return true;
 		}
-
-		this.recipeSteps += DELIMETER + step;
+		if (this.recipeSteps.isBlank()) {
+			this.recipeSteps += step;
+		} else {
+			this.recipeSteps += DELIMETER + step;
+		}
 
 		return this.updateSteps();
 	}
