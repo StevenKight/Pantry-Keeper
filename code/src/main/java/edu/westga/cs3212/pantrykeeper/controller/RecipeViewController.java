@@ -3,7 +3,6 @@ package edu.westga.cs3212.pantrykeeper.controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
@@ -254,7 +253,7 @@ public class RecipeViewController extends BaseController {
 		
 		for (Ingredient ingredient : this.recipeData.getIngredients().getIngredients()) {
 			if (usersShoppingList.doesIngredientExist(ingredient)) {
-				this.updateShoppingIngredeint(usersShoppingList, ingredient);
+				this.updateShoppingIngredient(usersShoppingList, ingredient);
 			} else {
 				usersShoppingList.addIngredient(ingredient);
 			}
@@ -263,7 +262,7 @@ public class RecipeViewController extends BaseController {
 		this.updateMainPage();
 	}
 
-	private void updateShoppingIngredeint(IngredientManager usersShoppingList, Ingredient ingredient) {
+	private void updateShoppingIngredient(IngredientManager usersShoppingList, Ingredient ingredient) {
 		Ingredient originalIngredient = null;
 		for (Ingredient currIngredient : usersShoppingList.getIngredients()) {
 			if (currIngredient.getName().equalsIgnoreCase(ingredient.getName())) {

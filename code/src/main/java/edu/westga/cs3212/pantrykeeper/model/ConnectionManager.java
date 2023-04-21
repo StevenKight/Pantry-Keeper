@@ -237,7 +237,7 @@ public class ConnectionManager {
 	public static boolean removeUserIngredient(String username, Ingredient removeIngredient) {
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.REMOVE_USER_INGREDIENT);
-		content.setUser(LoginManager.getUsername());
+		content.setUser(username);
 		content.setIngredient(removeIngredient);
 
 		Gson gson = new Gson();
