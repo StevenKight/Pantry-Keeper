@@ -27,8 +27,6 @@ public class Utilities {
 		public static final String VIEW_RECIPE_FXML = "view/RecipeViewPage.fxml";
 
 		public static final String RECIPE_CONTROL_FXML = "../view/RecipeControl.fxml";
-		
-		public static final String SHOPPING_USERNAME = LoginManager.getUsername() + "_Shopping";
 
 		public static final double RECIPE_ROW_HEIGHT = 300.0;
 		public static final double RECIPE_SPACING = 35.0;

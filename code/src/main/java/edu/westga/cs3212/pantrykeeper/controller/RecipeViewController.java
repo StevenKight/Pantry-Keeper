@@ -253,8 +253,8 @@ public class RecipeViewController extends BaseController {
 
 	@FXML
 	void addIngredientsToShoppingClicked(ActionEvent event) {
-		IngredientManager usersShoppingList = new IngredientManager(Utilities.AppConstants.SHOPPING_USERNAME);
-		
+		IngredientManager usersShoppingList = new IngredientManager(LoginManager.getUsername() + "_Shopping");
+
 		for (Ingredient ingredient : this.recipeData.getIngredients().getIngredients()) {
 			if (usersShoppingList.doesIngredientExist(ingredient)) {
 				this.updateShoppingIngredient(usersShoppingList, ingredient);
@@ -262,7 +262,7 @@ public class RecipeViewController extends BaseController {
 				usersShoppingList.addIngredient(ingredient);
 			}
 		}
-		
+
 		this.updateMainPage();
 	}
 
@@ -287,11 +287,11 @@ public class RecipeViewController extends BaseController {
 		String username = "invalid";
 		while (username.equals("invalid")) {
 			username = this.promptForUsername();
-			
+
 			if (username.isEmpty()) {
 				break;
 			}
-			
+
 			if (!LoginManager.containsUsername(username)) {
 				username = "invalid";
 				Alert error = new Alert(AlertType.ERROR);
@@ -299,11 +299,10 @@ public class RecipeViewController extends BaseController {
 				error.showAndWait();
 			}
 		}
-		
-		ConnectionManager.addRecipeForUser(username, this.recipeData);
 
+		ConnectionManager.addRecipeForUser(username, this.recipeData);
 	}
-	
+
 	private String promptForUsername() {
 		TextInputDialog inputDialog = new TextInputDialog();
 		inputDialog.setContentText("Username: ");

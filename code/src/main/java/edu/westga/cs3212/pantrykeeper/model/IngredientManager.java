@@ -58,7 +58,7 @@ public class IngredientManager {
 		if (this.recipe == null) {
 			ingredientsResponse = ConnectionManager.loadAllUserIngredients(this.username);
 		} else {
-			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.recipe);
+			ingredientsResponse = ConnectionManager.loadAllRecipeIngredients(this.username, this.recipe);
 		}
 
 		this.ingredients.addAll(ingredientsResponse);
@@ -88,7 +88,7 @@ public class IngredientManager {
 		if (this.recipe == null) {
 			added = ConnectionManager.addUserIngredient(this.username, newIngredient);
 		} else {
-			added = ConnectionManager.addRecipeIngredient(newIngredient, this.recipe);
+			added = ConnectionManager.addRecipeIngredient(this.username, newIngredient, this.recipe);
 		}
 
 		this.loadAllIngredients();
@@ -129,7 +129,7 @@ public class IngredientManager {
 		if (this.recipe == null) {
 			remove = ConnectionManager.removeUserIngredient(this.username, removeIngredient);
 		} else {
-			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);
+			remove = ConnectionManager.removeRecipeIngredient(this.username, removeIngredient, this.recipe);
 		}
 
 		this.loadAllIngredients();

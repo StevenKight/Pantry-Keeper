@@ -243,7 +243,7 @@ class GetRecipeIngredientsRequest:
 
     def _process_request(self):
         return database_handler.DatabaseHandler().select_all_ingredients_for_recipe(self.databaseConnection,
-                                                                                    self.recipe)
+                                                                                    self.recipe, self.username)
 
     def format_response(self):
         response_dictionary = {
@@ -271,7 +271,8 @@ class AddRecipeIngredientRequest:
     def _process_request(self):
         if database_handler.DatabaseHandler().add_recipe_ingredient(self.databaseConnection, self.recipe,
                                                                     self.ingredient_name,
-                                                                    self.ingredient_quantity, self.ingredient_type):
+                                                                    self.ingredient_quantity, self.ingredient_type,
+                                                                    self.username):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 
@@ -304,7 +305,8 @@ class RemoveRecipeIngredientRequest:
         if database_handler.DatabaseHandler().delete_recipe_ingredient(self.databaseConnection,
                                                                        self.recipe,
                                                                        self.ingredient_name,
-                                                                       self.ingredient_quantity, self.ingredient_type):
+                                                                       self.ingredient_quantity, self.ingredient_type,
+                                                                       self.username):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 

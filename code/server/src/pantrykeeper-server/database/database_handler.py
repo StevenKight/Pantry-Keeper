@@ -64,7 +64,7 @@ class DatabaseHandler:
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute(
-                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?)""",
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE username = (?) AND recipename IS NULL""",
                 (username,)).fetchall()
             conn.commit()
             conn.close()
@@ -89,13 +89,14 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def select_all_ingredients_for_recipe(conn, recipe):
+    def select_all_ingredients_for_recipe(conn, recipe, username):
         try:
+            sql = """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = (?) AND username = (?)"""
             conn.row_factory = sqlite3.Row
             db = conn.cursor()
             rows = db.execute(
-                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = (?)""",
-                (recipe,)).fetchall()
+                """SELECT ingredientName, quantity, ingredientType FROM Ingredients WHERE recipename = (?) AND username = (?)""",
+                (recipe,username)).fetchall()
             conn.commit()
             conn.close()
 
@@ -105,11 +106,11 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def add_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type):
+    def add_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type, username):
         try:
-            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename) VALUES (?,?,?,?)"""
+            sql = """INSERT INTO Ingredients(ingredientName, quantity, ingredientType, recipename, username) VALUES (?,?,?,?,?)"""
             cur = conn.cursor()
-            cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe))
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe, username))
             conn.commit()
             conn.close()
             return True
@@ -119,11 +120,11 @@ class DatabaseHandler:
             return False
 
     @staticmethod
-    def delete_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type):
+    def delete_recipe_ingredient(conn, recipe, ingredient_name, quantity, ingredient_type, username):
         try:
-            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND recipename = (?) and username is null"""
+            sql = """DELETE FROM Ingredients WHERE ingredientName = (?) AND quantity = (?) AND ingredientType = (?) AND recipename = (?) AND username = (?)"""
             cur = conn.cursor()
-            cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe))
+            cur.execute(sql, (ingredient_name, quantity, ingredient_type, recipe, username))
             conn.commit()
             conn.close()
             return True
@@ -164,7 +165,7 @@ class DatabaseHandler:
     def does_ingredient_exist(conn, username, ingredient_name):
         try:
             db = conn.cursor()
-            rows = db.execute("""SELECT * FROM Ingredients where username = (?) and ingredientName = (?)""",
+            rows = db.execute("""SELECT * FROM Ingredients WHERE username = (?) AND ingredientName = (?) AND recipename IS NULL""",
                               (username, ingredient_name)).fetchall()
             if len(rows) == 0:
                 return False
@@ -174,11 +175,11 @@ class DatabaseHandler:
             print(e)
 
     @staticmethod
-    def does_recipe_ingredient_exist(conn, recipe_name, ingredient_name):
+    def does_recipe_ingredient_exist(conn, recipe_name, ingredient_name, username):
         try:
             db = conn.cursor()
-            rows = db.execute("""SELECT * FROM Ingredients where recipename = (?) and ingredientName = (?)""",
-                              (recipe_name, ingredient_name)).fetchall()
+            rows = db.execute("""SELECT * FROM Ingredients WHERE recipename = (?) AND ingredientName = (?) AND username = (?)""",
+                              (recipe_name, ingredient_name, username)).fetchall()
             if len(rows) == 0:
                 return False
             return True

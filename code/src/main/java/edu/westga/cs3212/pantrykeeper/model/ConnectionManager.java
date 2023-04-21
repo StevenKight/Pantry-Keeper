@@ -151,7 +151,7 @@ public class ConnectionManager {
 	/**
 	 * Adds the user ingredient.
 	 *
-	 * @param username the username to add to
+	 * @param username      the username to add to
 	 * @param newIngredient the new ingredient
 	 * @return true, if successful
 	 */
@@ -178,14 +178,15 @@ public class ConnectionManager {
 	/**
 	 * Adds the recipe ingredient.
 	 *
+	 * @param username      the user to add to
 	 * @param newIngredient the new ingredient
 	 * @param recipeName    the recipe name
 	 * @return true, if successful
 	 */
-	public static boolean addRecipeIngredient(Ingredient newIngredient, String recipeName) {
+	public static boolean addRecipeIngredient(String username, Ingredient newIngredient, String recipeName) {
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.ADD_RECIPE_INGREDIENT);
-		content.setUser(LoginManager.getUsername());
+		content.setUser(username);
 		content.setIngredient(newIngredient);
 		content.setRecipe(recipeName);
 
@@ -230,7 +231,7 @@ public class ConnectionManager {
 	/**
 	 * Removes the user ingredient.
 	 *
-	 * @param username the username to remove from
+	 * @param username         the username to remove from
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
@@ -255,14 +256,15 @@ public class ConnectionManager {
 	/**
 	 * Removes the recipe ingredient.
 	 *
+	 * @param username         the user to remove from
 	 * @param removeIngredient the remove ingredient
 	 * @param recipeName       the recipe name
 	 * @return true, if successful
 	 */
-	public static boolean removeRecipeIngredient(Ingredient removeIngredient, String recipeName) {
+	public static boolean removeRecipeIngredient(String username, Ingredient removeIngredient, String recipeName) {
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.REMOVE_RECIPE_INGREDIENT);
-		content.setUser(LoginManager.getUsername());
+		content.setUser(username);
 		content.setIngredient(removeIngredient);
 		content.setRecipe(recipeName);
 
@@ -312,13 +314,14 @@ public class ConnectionManager {
 	/**
 	 * Load all recipe ingredients.
 	 *
+	 * @param username   the user to load
 	 * @param recipeName the recipe name
 	 * @return the list
 	 */
-	public static List<Ingredient> loadAllRecipeIngredients(String recipeName) {
+	public static List<Ingredient> loadAllRecipeIngredients(String username, String recipeName) {
 		IngredientRequest content = new IngredientRequest();
 		content.setType(Utilities.RequestTypes.GET_RECIPE_INGREDIENTS);
-		content.setUser(LoginManager.getUsername());
+		content.setUser(username);
 		content.setRecipe(recipeName);
 
 		Gson gson = new Gson();
@@ -342,7 +345,7 @@ public class ConnectionManager {
 	/**
 	 * Does ingredient exist.
 	 *
-	 * @param username the username to check
+	 * @param username   the username to check
 	 * @param ingredient the ingredient
 	 * @return true, if successful
 	 */
@@ -421,7 +424,7 @@ public class ConnectionManager {
 	/**
 	 * Add a recipe for a user
 	 * 
-	 * @param username the user to add to
+	 * @param username  the user to add to
 	 * @param newRecipe the recipe to add
 	 * @return true, if successful
 	 */
@@ -436,7 +439,7 @@ public class ConnectionManager {
 
 		Gson gson = new Gson();
 		String json = createJson(content, gson);
-		
+
 		Response response = null;
 		if (isTest) {
 			response = mockAddRecipeForUser(username, newRecipe);
@@ -458,10 +461,10 @@ public class ConnectionManager {
 		content.setType(Utilities.RequestTypes.REMOVE_RECIPE);
 		content.setUser(LoginManager.getUsername());
 		content.setRecipe(newRecipe.getRecipeName());
-		
+
 		Gson gson = new Gson();
 		String json = createJson(content, gson);
-		
+
 		Response response = null;
 		if (isTest) {
 			response = mockRemoveRecipeForUser(newRecipe);
@@ -570,7 +573,7 @@ public class ConnectionManager {
 	/**
 	 * Mock add user ingredient.
 	 *
-	 *@param username the username to add to
+	 * @param username      the username to add to
 	 * @param newIngredient the new ingredient
 	 * @return true, if successful
 	 */
@@ -614,7 +617,7 @@ public class ConnectionManager {
 	/**
 	 * Mock remove user ingredient.
 	 *
-	 * @param username the username to remove from
+	 * @param username         the username to remove from
 	 * @param removeIngredient the remove ingredient
 	 * @return true, if successful
 	 */
@@ -706,7 +709,7 @@ public class ConnectionManager {
 	/**
 	 * Mock does ingredient exist.
 	 *
-	 * @param username the username to check
+	 * @param username   the username to check
 	 * @param ingredient the ingredient
 	 * @return true, if successful
 	 */
@@ -721,7 +724,7 @@ public class ConnectionManager {
 		} else {
 			response.setCode(Integer.toString(Utilities.ResponseCodes.FAILURE));
 		}
-		
+
 		return response;
 	}
 
@@ -743,7 +746,7 @@ public class ConnectionManager {
 		} else {
 			response.setCode(Integer.toString(Utilities.ResponseCodes.FAILURE));
 		}
-		
+
 		return response;
 	}
 
@@ -792,7 +795,7 @@ public class ConnectionManager {
 	 * Adds a recipe for a user.
 	 * 
 	 * @param username the username to add to
-	 * @param recipe the recipe to add
+	 * @param recipe   the recipe to add
 	 * @return true, if successful
 	 */
 	private static Response mockAddRecipeForUser(String username, Recipe recipe) {
@@ -855,8 +858,8 @@ public class ConnectionManager {
 
 			while (rs.next()) {
 				Object[] row = new Object[columnCount];
-				for (int i = 1; i <= columnCount; i++) {
-					row[i - 1] = getColumn(i, rs);
+				for (int index = 1; index <= columnCount; index++) {
+					row[index - 1] = getColumn(index, rs);
 				}
 
 				rows.add(row);
@@ -904,7 +907,7 @@ public class ConnectionManager {
 	/**
 	 * Run alter command.
 	 *
-	 * @param query the query
+	 * @param query   the query
 	 * @param codeOne the code if true
 	 * @param codeTwo the code if false
 	 * @return true, if successful
@@ -936,13 +939,13 @@ public class ConnectionManager {
 		int type = rsmd.getColumnType(columnNumber);
 
 		switch (type) {
-			case Types.INTEGER:
-				result = rs.getInt(columnNumber);
-				break;
+		case Types.INTEGER:
+			result = rs.getInt(columnNumber);
+			break;
 
-			default:
-				result = rs.getString(columnNumber);
-				break;
+		default:
+			result = rs.getString(columnNumber);
+			break;
 		}
 
 		return result;

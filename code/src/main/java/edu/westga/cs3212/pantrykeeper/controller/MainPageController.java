@@ -127,7 +127,7 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 	private void loadPantry() {
 		this.usersPantry = new IngredientManager(LoginManager.getUsername());
-		this.usersShopping = new IngredientManager(Utilities.AppConstants.SHOPPING_USERNAME);
+		this.usersShopping = new IngredientManager(LoginManager.getUsername() + "_Shopping");
 	}
 
 	private void displayPantryIngredients() {
@@ -153,13 +153,13 @@ public class MainPageController extends BaseController implements EventHandler<A
 		int numberRows = (int) Math.ceil(recipes.size() / Utilities.AppConstants.RECIPES_PER_ROW);
 
 		int recipeIndex = 0;
-		for (int i = 0; i < numberRows; i++) {
+		for (int index = 0; index < numberRows; index++) {
 			HBox row = new HBox(Utilities.AppConstants.RECIPE_SPACING);
 			row.setMinSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
 			row.setMaxSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
 			row.setPrefSize(vboxWidth, Utilities.AppConstants.RECIPE_ROW_HEIGHT);
 
-			for (int j = 0; j < Utilities.AppConstants.RECIPES_PER_ROW; j++) {
+			for (int jIndex = 0; jIndex < Utilities.AppConstants.RECIPES_PER_ROW; jIndex++) {
 				if (recipeIndex >= recipes.size()) {
 					break;
 				}
