@@ -3,8 +3,10 @@ package edu.westga.cs3212.pantrykeeper.controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
+import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
 import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
+import edu.westga.cs3212.pantrykeeper.model.LoginManager;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.beans.binding.Bindings;
@@ -15,11 +17,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -279,7 +283,39 @@ public class RecipeViewController extends BaseController {
 
 	@FXML
 	void shareRecipeClicked(ActionEvent event) {
-		System.out.println("Not implemented yet.");
+
+		String username = "invalid";
+		while (username.equals("invalid")) {
+			username = this.promptForUsername();
+			
+			if (username.isEmpty()) {
+				break;
+			}
+			
+			if (!LoginManager.containsUsername(username)) {
+				username = "invalid";
+				Alert error = new Alert(AlertType.ERROR);
+				error.setContentText("Could not find user with that username.");
+				error.showAndWait();
+			}
+		}
+		
+		ConnectionManager.addRecipeForUser(username, this.recipeData);
+
+	}
+	
+	private String promptForUsername() {
+		TextInputDialog inputDialog = new TextInputDialog();
+		inputDialog.setContentText("Username: ");
+		inputDialog.setHeaderText("Please enter the username to share with.");
+		inputDialog.showAndWait();
+
+		String username = "";
+		String result = inputDialog.getResult();
+		if (inputDialog.getResult() != null) {
+			username = result;
+		}
+		return username;
 	}
 
 	private void updateMainPage() {

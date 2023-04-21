@@ -70,7 +70,7 @@ public class RecipeManager {
 		}
 
 		this.recipes.add(recipe);
-		return ConnectionManager.addRecipeForUser(recipe);
+		return ConnectionManager.addRecipeForUser(LoginManager.getUsername(), recipe);
 	}
 
 	/**

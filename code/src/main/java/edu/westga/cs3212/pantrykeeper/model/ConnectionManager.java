@@ -421,13 +421,14 @@ public class ConnectionManager {
 	/**
 	 * Add a recipe for a user
 	 * 
+	 * @param username the user to add to
 	 * @param newRecipe the recipe to add
 	 * @return true, if successful
 	 */
-	public static boolean addRecipeForUser(Recipe newRecipe) {
+	public static boolean addRecipeForUser(String username, Recipe newRecipe) {
 		RecipeRequest content = new RecipeRequest();
 		content.setType(Utilities.RequestTypes.ADD_RECIPE);
-		content.setUser(LoginManager.getUsername());
+		content.setUser(username);
 		content.setRecipe(newRecipe.getRecipeName());
 		content.setDescription(newRecipe.getRecipeDescription());
 		content.setTime(newRecipe.getRecipeTotalTime());
@@ -438,7 +439,7 @@ public class ConnectionManager {
 		
 		Response response = null;
 		if (isTest) {
-			response = mockAddRecipeForUser(newRecipe);
+			response = mockAddRecipeForUser(username, newRecipe);
 		} else {
 			response = gson.fromJson(sendAndRecieve(json), Response.class);
 		}
@@ -790,12 +791,13 @@ public class ConnectionManager {
 	/**
 	 * Adds a recipe for a user.
 	 * 
+	 * @param username the username to add to
 	 * @param recipe the recipe to add
 	 * @return true, if successful
 	 */
-	private static Response mockAddRecipeForUser(Recipe recipe) {
+	private static Response mockAddRecipeForUser(String username, Recipe recipe) {
 		String query = Utilities.SQLConstants.INSERT_RECIPE_FOR_USER;
-		query = String.format(query, recipe.getRecipeName(), LoginManager.getUsername(), recipe.getRecipeDescription(),
+		query = String.format(query, recipe.getRecipeName(), username, recipe.getRecipeDescription(),
 				recipe.getRecipeTotalTime(), recipe.getRecipeSteps());
 
 		return responseFromQuery(query, Utilities.ResponseCodes.SUCCESS, Utilities.ResponseCodes.FAILURE);
