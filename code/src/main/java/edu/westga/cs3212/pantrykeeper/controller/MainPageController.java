@@ -71,9 +71,6 @@ public class MainPageController extends BaseController implements EventHandler<A
 	private Tab ingredientsTab;
 
 	@FXML
-	private Tab shoppingListTab;
-
-	@FXML
 	private ListView<Ingredient> ingredientsListView;
 
 	@FXML
@@ -333,11 +330,6 @@ public class MainPageController extends BaseController implements EventHandler<A
 
 		this.recipeDisplayBox.getChildren().clear();
 		this.displayRecipes(sortedRecipes);
-	}
-	
-	@FXML
-	void shoppingListTabClicked(ActionEvent event) {
-		this.loadDisplay();
 	}
 
 	/**

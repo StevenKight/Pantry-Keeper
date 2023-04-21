@@ -241,6 +241,8 @@ public class RecipeViewController extends BaseController {
 
 		ConnectionManager.removeUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, originalIngredient);
 		ConnectionManager.addUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, newIngredient);
+		
+		this.updateMainPage();
 	}
 
 	@FXML
