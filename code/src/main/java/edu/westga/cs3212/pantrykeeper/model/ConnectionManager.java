@@ -454,7 +454,7 @@ public class ConnectionManager {
 		Gson gson = new Gson();
 		String json = createJson(content, gson);
 		
-		RecipeResponse response = gson.fromJson(sendAndRecieve(json), RecipeResponse.class);
+		Response response = gson.fromJson(sendAndRecieve(json), Response.class);
 
 
 		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.SUCCESS;
