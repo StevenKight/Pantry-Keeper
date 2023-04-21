@@ -119,7 +119,7 @@ public class IngredientManager {
 	 * @return true if this list contained the specified element
 	 * @throws SQLException
 	 */
-	public boolean removeIngredient(Ingredient removeIngredient) throws SQLException {
+	public boolean removeIngredient(Ingredient removeIngredient) {
 
 		if (removeIngredient == null) {
 			return false;
@@ -127,7 +127,7 @@ public class IngredientManager {
 
 		boolean remove = false;
 		if (this.recipe == null) {
-			remove = ConnectionManager.removeUserIngredient(LoginManager.getUsername(), removeIngredient);
+			remove = ConnectionManager.removeUserIngredient(this.username, removeIngredient);
 		} else {
 			remove = ConnectionManager.removeRecipeIngredient(removeIngredient, this.recipe);
 		}

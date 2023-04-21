@@ -2,10 +2,10 @@ package edu.westga.cs3212.pantrykeeper.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.List;
 
 import edu.westga.cs3212.pantrykeeper.model.ConnectionManager;
 import edu.westga.cs3212.pantrykeeper.model.Ingredient;
+import edu.westga.cs3212.pantrykeeper.model.IngredientManager;
 import edu.westga.cs3212.pantrykeeper.model.Recipe;
 import edu.westga.cs3212.pantrykeeper.model.Utilities;
 import javafx.beans.binding.Bindings;
@@ -216,21 +216,22 @@ public class RecipeViewController extends BaseController {
 
 	@FXML
 	void addIngredientsToShoppingClicked(ActionEvent event) {
+		IngredientManager usersShoppingList = new IngredientManager(Utilities.AppConstants.SHOPPING_USERNAME);
+		
 		for (Ingredient ingredient : this.recipeData.getIngredients().getIngredients()) {
-			if (ConnectionManager.doesIngredientExist(Utilities.AppConstants.SHOPPING_USERNAME, ingredient)) {
-				this.updateShoppingIngredeint(ingredient);
+			if (usersShoppingList.doesIngredientExist(ingredient)) {
+				this.updateShoppingIngredeint(usersShoppingList, ingredient);
 			} else {
-				ConnectionManager.addUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, ingredient);
+				usersShoppingList.addIngredient(ingredient);
 			}
 		}
+		
+		this.updateMainPage();
 	}
 
-	private void updateShoppingIngredeint(Ingredient ingredient) {
-		List<Ingredient> userIngredients = ConnectionManager
-				.loadAllUserIngredients(Utilities.AppConstants.SHOPPING_USERNAME);
+	private void updateShoppingIngredeint(IngredientManager usersShoppingList, Ingredient ingredient) {
 		Ingredient originalIngredient = null;
-
-		for (Ingredient currIngredient : userIngredients) {
+		for (Ingredient currIngredient : usersShoppingList.getIngredients()) {
 			if (currIngredient.getName().equalsIgnoreCase(ingredient.getName())) {
 				originalIngredient = currIngredient;
 			}
@@ -239,10 +240,8 @@ public class RecipeViewController extends BaseController {
 		Ingredient newIngredient = ingredient;
 		newIngredient.setQuantity(ingredient.getQuantity() + originalIngredient.getQuantity());
 
-		ConnectionManager.removeUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, originalIngredient);
-		ConnectionManager.addUserIngredient(Utilities.AppConstants.SHOPPING_USERNAME, newIngredient);
-		
-		this.updateMainPage();
+		usersShoppingList.removeIngredient(originalIngredient);
+		usersShoppingList.addIngredient(newIngredient);
 	}
 
 	@FXML
