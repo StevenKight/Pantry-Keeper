@@ -384,13 +384,17 @@ class AddRecipeRequest:
             raise Exception("Must be provided JSON data")
         self.databaseConnection = database_handler.DatabaseHandler().connect_to_database()
         data = json.loads(json_file)
+        print(data)
         self.username = data["username"]
         self.recipe = data["recipe"]
+        self.description = data["description"]
+        self.time = data["time"]
+        self.steps = data["steps"]
 
     def _process_request(self):
         if database_handler.DatabaseHandler().add_recipe(self.databaseConnection,
                                                          self.username,
-                                                         self.recipe):
+                                                         self.recipe, self.description, self.time, self.steps):
             return RESPONSE_CODES["success"]
         return RESPONSE_CODES["failure"]
 
@@ -401,6 +405,7 @@ class AddRecipeRequest:
                 "none": "none",
             },
         }
+        print(response_dictionary)
         return json.dumps(response_dictionary)
 
 

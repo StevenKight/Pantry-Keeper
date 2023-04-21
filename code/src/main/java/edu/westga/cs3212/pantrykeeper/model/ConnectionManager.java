@@ -375,7 +375,6 @@ public class ConnectionManager {
 		content.setUser(LoginManager.getUsername());
 		content.setIngredient(ingredient);
 		content.setRecipe(recipename);
-
 		Gson gson = new Gson();
 		String json = createJson(content, gson);
 
@@ -422,7 +421,23 @@ public class ConnectionManager {
 	 * @return true, if successful
 	 */
 	public static boolean addRecipeForUser(Recipe newRecipe) {
-		return mockAddRecipeForUser(newRecipe);
+		RecipeRequest content = new RecipeRequest();
+		content.setType(Utilities.RequestTypes.ADD_RECIPE);
+		content.setUser(LoginManager.getUsername());
+		content.setRecipe(newRecipe.getRecipeName());
+		content.setDescription(newRecipe.getRecipeDescription());
+		content.setTime(newRecipe.getRecipeTotalTime());
+		content.setSteps(newRecipe.getRecipeSteps());
+
+		Gson gson = new Gson();
+		String json = createJson(content, gson);
+		System.out.println(json);
+		
+		RecipeResponse response = gson.fromJson(sendAndRecieve(json), RecipeResponse.class);
+
+		return Integer.parseInt(response.getCode()) == Utilities.ResponseCodes.EXISTS;
+
+//		return mockAddRecipeForUser(newRecipe);
 	}
 
 	/**

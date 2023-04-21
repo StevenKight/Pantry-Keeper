@@ -215,11 +215,11 @@ class DatabaseHandler:
             return False
 
     @staticmethod
-    def add_recipe(conn, username, recipe):
+    def add_recipe(conn, username, recipe, description, time, steps):
         try:
-            s = """INSERT INTO Recipes(recipename, username) VALUES (?,?,)"""
+            s = """INSERT INTO Recipes(recipename, username, recipeDescription, recipeTotalTime, recipeSteps) VALUES (?,?,?,?,?)"""
             cur = conn.cursor()
-            cur.execute(s, (recipe, username))
+            cur.execute(s, (recipe, username, description, time, steps))
             conn.commit()
             conn.close()
             return True
